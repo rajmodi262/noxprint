@@ -2,6 +2,8 @@
 
 <p align="center"><b>Every diesel engine has its own normal.<br>NOxPrint learns it from the engine's own recording, flags a lasting change and says what to check first.</b></p>
 
+<p align="center"><a href="https://github.com/rajmodi262/noxprint/releases/latest"><b>Download for Windows</b></a></p>
+
 <p align="center">
 <img alt="Python" src="https://img.shields.io/badge/Python-3.10-F3BF4C?style=flat-square&logo=python&logoColor=white&labelColor=2C2830">
 <img alt="MATLAB" src="https://img.shields.io/badge/MATLAB-R2026b-F3BF4C?style=flat-square&labelColor=2C2830">
@@ -89,6 +91,8 @@ raw public data ──► PostgreSQL ──► clean tables + 33 views ──►
 <p align="center"><img alt="The MATLAB demo scoring a real truck trip in MATLAB Online" src="matlab/matlab_online_demo.jpg" width="560"></p>
 
 ## Run it
+
+**Download the Windows program:** [NOxPrint 1.3](https://github.com/rajmodi262/noxprint/releases/latest) (133 MB). Unzip it, open `NOxPrint.exe`, choose Engine C and press "Follow the exhaust". No Python or internet needed.
 
 From source, on Windows:
 
