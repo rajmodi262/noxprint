@@ -1,0 +1,332 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "cylinders.cylinder": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "cylinders",
+			          "ConceptualProperty": "cylinder"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "months.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "months",
+			          "ConceptualProperty": "year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ship_log.speed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ship_log",
+			          "ConceptualProperty": "speed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Engine speed, rpm": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "detection.by_noxprint": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "detection",
+			          "ConceptualProperty": "By NOxPrint"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "NOxPrint": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "detection.by_the_limit": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "detection",
+			          "ConceptualProperty": "By the limit"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fixed limit": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bench.fault_alarms": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bench",
+			          "ConceptualProperty": "Fault alarms"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Found": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bench.fault_runs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bench",
+			          "ConceptualProperty": "Fault runs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Runs": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bench.right_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bench",
+			          "ConceptualProperty": "Right name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Right part": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bench.wrong_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bench",
+			          "ConceptualProperty": "Wrong name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Wrong part": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bench.missed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bench",
+			          "ConceptualProperty": "Missed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Missed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bench.fault": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bench",
+			          "ConceptualProperty": "fault"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "bench.load": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bench",
+			          "ConceptualProperty": "load"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Engine load": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "trucks.with_the_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "trucks",
+			          "ConceptualProperty": "With the score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "With my score": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "trucks.by_chance": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "trucks",
+			          "ConceptualProperty": "By chance"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "By chance": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "trucks.your_choice": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "trucks",
+			          "ConceptualProperty": "Your choice"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Your choice": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "trucks.service": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "trucks",
+			          "ConceptualProperty": "service"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "trucks.truck_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "trucks",
+			          "ConceptualProperty": "truck_type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Truck type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,78 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "smoke_12",
+ "position": {
+  "x": 28,
+  "y": 184,
+  "z": 12000,
+  "width": 196,
+  "height": 70,
+  "tabOrder": 12000
+ },
+ "visual": {
+  "visualType": "textbox",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "of recalled engines are above the limit",
+          "textStyle": {
+           "fontSize": "11pt",
+           "color": "#EAF2F6"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'of recalled engines are above the limit'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

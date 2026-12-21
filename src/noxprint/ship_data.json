@@ -1,0 +1,628 @@
+{
+ "gap": {
+  "2022": [
+   28,
+   -3,
+   -17,
+   -22,
+   5,
+   8
+  ],
+  "2023": [
+   14,
+   0,
+   1,
+   -21,
+   3,
+   3
+  ],
+  "2024": [
+   17,
+   0,
+   0,
+   -24,
+   3,
+   3
+  ],
+  "2025": [
+   1,
+   5,
+   7,
+   1,
+   6,
+   -21
+  ]
+ },
+ "parts": {
+  "turbo": [
+   {
+    "words": "Exhaust gas temperature",
+    "unit": "°C",
+    "usual": "150 to 390",
+    "value": {
+     "2022": 240.0,
+     "2023": 220.0,
+     "2024": 220.0,
+     "2025": 310.0
+    }
+   }
+  ],
+  "cooler": [
+   {
+    "words": "Air before the cooler",
+    "unit": "°C",
+    "usual": "18 to 40",
+    "value": {
+     "2022": 30.0,
+     "2023": 30.0,
+     "2024": 20.0,
+     "2025": 32.0
+    }
+   },
+   {
+    "words": "Air after the cooler",
+    "unit": "°C",
+    "usual": "18 to 40",
+    "value": {
+     "2022": 32.0,
+     "2023": 31.0,
+     "2024": 22.0,
+     "2025": 33.0
+    }
+   },
+   {
+    "words": "Charge air",
+    "unit": "°C",
+    "usual": "35 to 55",
+    "value": {
+     "2022": 39.0,
+     "2023": 38.0,
+     "2024": 32.0,
+     "2025": 40.0
+    }
+   }
+  ],
+  "sea_pump": [
+   {
+    "words": "Sea water pressure",
+    "unit": "bar",
+    "usual": "0.4 to 3.8",
+    "value": {
+     "2022": 2.3,
+     "2023": 2.4,
+     "2024": 2.7,
+     "2025": 2.5
+    }
+   },
+   {
+    "words": "Sea water leaving",
+    "unit": "°C",
+    "usual": "up to 48",
+    "value": {
+     "2022": 42.0,
+     "2023": 40.0,
+     "2024": 36.0,
+     "2025": 40.0
+    }
+   }
+  ],
+  "water_pump": [
+   {
+    "words": "Fresh water pressure",
+    "unit": "bar",
+    "usual": "0.4 to 3.0",
+    "value": {
+     "2022": 2.2,
+     "2023": 2.6,
+     "2024": 1.9,
+     "2025": 1.5
+    }
+   },
+   {
+    "words": "Fresh water leaving",
+    "unit": "°C",
+    "usual": "76 to 84",
+    "value": {
+     "2022": 72.0,
+     "2023": 75.0,
+     "2024": 74.0,
+     "2025": 76.0
+    }
+   }
+  ],
+  "oil_filter": [
+   {
+    "words": "Oil before the filter",
+    "unit": "bar",
+    "usual": "2.3 to 4.8",
+    "value": {
+     "2022": 2.5,
+     "2023": 2.5,
+     "2024": 2.5,
+     "2025": 2.6
+    }
+   },
+   {
+    "words": "Oil after the filter",
+    "unit": "bar",
+    "usual": "2.0 to 4.2",
+    "value": {
+     "2022": 2.3,
+     "2023": 2.3,
+     "2024": 2.3,
+     "2025": 2.4
+    }
+   }
+  ],
+  "oil_cooler": [
+   {
+    "words": "Oil entering",
+    "unit": "°C",
+    "usual": "45 to 60",
+    "value": {
+     "2022": 62.0,
+     "2023": 61.0,
+     "2024": 60.0,
+     "2025": 62.0
+    }
+   },
+   {
+    "words": "Oil leaving",
+    "unit": "°C",
+    "usual": "65 to 75",
+    "value": {
+     "2022": 65.0,
+     "2023": 65.0,
+     "2024": 64.0,
+     "2025": 68.0
+    }
+   }
+  ],
+  "fuel": [
+   {
+    "words": "Fuel pressure",
+    "unit": "bar",
+    "usual": "1.2 to 2.4",
+    "value": {
+     "2022": 2.4,
+     "2023": 2.4,
+     "2024": 2.3,
+     "2025": 1.6
+    }
+   }
+  ],
+  "air_bottles": [
+   {
+    "words": "Starting air pressure",
+    "unit": "bar",
+    "usual": "20 to 32",
+    "value": {
+     "2022": 26.0,
+     "2023": 25.0,
+     "2024": 26.0,
+     "2025": 27.0
+    }
+   }
+  ],
+  "day_tank": [
+   {
+    "words": "Fuel in the tank",
+    "unit": "gal",
+    "usual": "75 to 200",
+    "value": {
+     "2022": 200.0,
+     "2023": 180.0,
+     "2024": 200.0,
+     "2025": 190.0
+    }
+   }
+  ],
+  "clutch": [
+   {
+    "words": "Clutch pressure",
+    "unit": "bar",
+    "usual": "18 to 26",
+    "value": {
+     "2022": 20.0,
+     "2023": 20.0,
+     "2024": 21.0,
+     "2025": 20.0
+    }
+   }
+  ],
+  "gearbox": [
+   {
+    "words": "Gearbox oil pressure",
+    "unit": "bar",
+    "usual": "1.0 to 2.5",
+    "value": {
+     "2022": 1.8,
+     "2023": 1.6,
+     "2024": 1.7,
+     "2025": 1.9
+    }
+   }
+  ],
+  "servo": [
+   {
+    "words": "Servo pressure",
+    "unit": "bar",
+    "usual": "23 to 35",
+    "value": {
+     "2022": 28.0,
+     "2023": 28.0,
+     "2024": 30.0,
+     "2025": 20.0
+    }
+   },
+   {
+    "words": "Propeller pitch",
+    "unit": "%",
+    "usual": "-100 to 100",
+    "value": {
+     "2022": 70.0,
+     "2023": 65.0,
+     "2024": 65.0,
+     "2025": 50.0
+    }
+   }
+  ],
+  "shaft": [
+   {
+    "words": "Shaft speed",
+    "unit": "rpm",
+    "usual": "115 to 207",
+    "value": {
+     "2022": 170.0,
+     "2023": 170.0,
+     "2024": 165.0,
+     "2025": 155.0
+    }
+   }
+  ],
+  "thrust": [
+   {
+    "words": "Bearing temperature",
+    "unit": "°C",
+    "usual": "up to 70",
+    "value": {
+     "2022": 52.4,
+     "2023": 45.3,
+     "2024": 42.0,
+     "2025": 51.2
+    }
+   }
+  ],
+  "bearing1": [
+   {
+    "words": "Bearing temperature",
+    "unit": "°C",
+    "usual": "up to 60",
+    "value": {
+     "2022": 36.2,
+     "2023": 35.4,
+     "2024": 31.5,
+     "2025": 40.2
+    }
+   }
+  ],
+  "bearing2": [
+   {
+    "words": "Bearing temperature",
+    "unit": "°C",
+    "usual": "up to 60",
+    "value": {
+     "2022": 41.3,
+     "2023": 42.2,
+     "2024": 36.4,
+     "2025": 44.5
+    }
+   }
+  ],
+  "panel": [
+   {
+    "words": "Engine speed",
+    "unit": "rpm",
+    "usual": "500 to 900",
+    "value": {
+     "2022": 720.0,
+     "2023": 720.0,
+     "2024": 720.0,
+     "2025": 680.0
+    }
+   }
+  ],
+  "head1": [
+   {
+    "words": "Exhaust temperature",
+    "unit": "°C",
+    "usual": "120 to 390",
+    "value": {
+     "2022": 285.0,
+     "2023": 280.0,
+     "2024": 280.0,
+     "2025": 270.0
+    }
+   }
+  ],
+  "head2": [
+   {
+    "words": "Exhaust temperature",
+    "unit": "°C",
+    "usual": "120 to 390",
+    "value": {
+     "2022": 260.0,
+     "2023": 265.0,
+     "2024": 265.0,
+     "2025": 280.0
+    }
+   }
+  ],
+  "head3": [
+   {
+    "words": "Exhaust temperature",
+    "unit": "°C",
+    "usual": "120 to 390",
+    "value": {
+     "2022": 250.0,
+     "2023": 265.0,
+     "2024": 260.0,
+     "2025": 285.0
+    }
+   }
+  ],
+  "head4": [
+   {
+    "words": "Exhaust temperature",
+    "unit": "°C",
+    "usual": "120 to 390",
+    "value": {
+     "2022": 245.0,
+     "2023": 250.0,
+     "2024": 245.0,
+     "2025": 275.0
+    }
+   }
+  ],
+  "head5": [
+   {
+    "words": "Exhaust temperature",
+    "unit": "°C",
+    "usual": "120 to 390",
+    "value": {
+     "2022": 270.0,
+     "2023": 270.0,
+     "2024": 265.0,
+     "2025": 280.0
+    }
+   }
+  ],
+  "head6": [
+   {
+    "words": "Exhaust temperature",
+    "unit": "°C",
+    "usual": "120 to 390",
+    "value": {
+     "2022": 275.0,
+     "2023": 270.0,
+     "2024": 270.0,
+     "2025": 250.0
+    }
+   }
+  ],
+  "gen_port": [
+   {
+    "words": "Oil pressure",
+    "unit": "PSI",
+    "usual": "40 to 88",
+    "value": {
+     "2021": 60.0,
+     "2023": 65.0,
+     "2024": 64.0,
+     "2025": 62.0
+    }
+   },
+   {
+    "words": "Fuel pressure",
+    "unit": "PSI",
+    "usual": "25 to 45",
+    "value": {
+     "2021": 42.0,
+     "2023": 40.0,
+     "2024": 40.0,
+     "2025": 40.0
+    }
+   },
+   {
+    "words": "Exhaust gas temperature",
+    "unit": "°C",
+    "usual": "220 to 360",
+    "value": {
+     "2021": 290.0,
+     "2023": 300.0,
+     "2024": 300.0,
+     "2025": 300.0
+    }
+   }
+  ],
+  "gen_starboard": [
+   {
+    "words": "Oil pressure",
+    "unit": "PSI",
+    "usual": "40 to 88",
+    "value": {
+     "2021": 72.0,
+     "2023": 61.0,
+     "2024": 61.0,
+     "2025": 60.0
+    }
+   },
+   {
+    "words": "Fuel pressure",
+    "unit": "PSI",
+    "usual": "25 to 45",
+    "value": {
+     "2021": 42.0,
+     "2023": 42.0,
+     "2024": 40.0,
+     "2025": 40.0
+    }
+   },
+   {
+    "words": "Exhaust gas temperature",
+    "unit": "°C",
+    "usual": "220 to 360",
+    "value": {
+     "2021": 340.0,
+     "2023": 305.0,
+     "2024": 305.0,
+     "2025": 300.0
+    }
+   }
+  ]
+ },
+ "bench": {
+  "cooler": [
+   "Air cooler dirty",
+   4,
+   4,
+   4
+  ],
+  "filter": [
+   "Air filter blocked",
+   1,
+   4,
+   4
+  ],
+  "turbo": [
+   "Turbine worn",
+   3,
+   3,
+   3
+  ],
+  "sea_pump": [
+   "Water pump fault",
+   2,
+   2,
+   2
+  ]
+ },
+ "tests": {
+  "first": [
+   10,
+   6,
+   13,
+   2
+  ],
+  "injector": [
+   9,
+   9,
+   0,
+   26
+  ],
+  "second": [
+   39,
+   22,
+   40
+  ],
+  "shortlist": [
+   18,
+   17
+  ],
+  "wear_wrong": [
+   14,
+   28
+  ],
+  "second_fault": 11,
+  "parts": {
+   "turbo": [
+    [
+     "Compressor fouled",
+     "Turbine fouled"
+    ],
+    8,
+    3,
+    8
+   ],
+   "cooler": [
+    [
+     "Air cooler blocked"
+    ],
+    3,
+    1,
+    4
+   ],
+   "fuel": [
+    [
+     "Injection too early",
+     "Injector nozzle blocked",
+     "One weak cylinder",
+     "Combustion too late"
+    ],
+    16,
+    6,
+    16
+   ],
+   "head1": [
+    [
+     "Exhaust valve closes early",
+     "Cylinder leaks",
+     "Low compression"
+    ],
+    12,
+    12,
+    12
+   ],
+   "head2": [
+    [
+     "Exhaust valve closes early",
+     "Cylinder leaks",
+     "Low compression"
+    ],
+    12,
+    12,
+    12
+   ],
+   "head3": [
+    [
+     "Exhaust valve closes early",
+     "Cylinder leaks",
+     "Low compression"
+    ],
+    12,
+    12,
+    12
+   ],
+   "head4": [
+    [
+     "Exhaust valve closes early",
+     "Cylinder leaks",
+     "Low compression"
+    ],
+    12,
+    12,
+    12
+   ],
+   "head5": [
+    [
+     "Exhaust valve closes early",
+     "Cylinder leaks",
+     "Low compression"
+    ],
+    12,
+    12,
+    12
+   ],
+   "head6": [
+    [
+     "Exhaust valve closes early",
+     "Cylinder leaks",
+     "Low compression"
+    ],
+    12,
+    12,
+    12
+   ]
+  }
+ }
+}

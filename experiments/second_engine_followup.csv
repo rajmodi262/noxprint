@@ -1,0 +1,19 @@
+fault,added,alarm,seconds,named,measured
+Intercooler pressure sensor,-15,True,51.0,Intercooler pressure sensor,-14.655001974192361
+Intercooler pressure sensor,-10,True,45.0,Intercooler pressure sensor,-9.651143596032652
+Intercooler pressure sensor,-5,True,44.0,Intercooler pressure sensor,-4.682910722947242
+Intercooler pressure sensor,5,True,46.0,Intercooler pressure sensor,4.65731288618596
+Intercooler pressure sensor,10,True,45.0,Intercooler pressure sensor,9.360380243144583
+Intercooler pressure sensor,15,True,52.0,Intercooler pressure sensor,14.343073082029312
+Manifold pressure sensor,-15,True,51.0,Manifold pressure sensor,-15.991874114146354
+Manifold pressure sensor,-10,True,51.0,Manifold pressure sensor,-14.475592009657024
+Manifold pressure sensor,-5,True,278.0,Manifold pressure sensor,-5.626974565449149
+Manifold pressure sensor,5,False,,no alarm,1.6299714130796783
+Manifold pressure sensor,10,True,53.0,Manifold pressure sensor,7.251000475785729
+Manifold pressure sensor,15,True,44.0,Manifold pressure sensor,13.636825827173693
+Air flow sensor,-15,True,241.0,Air flow sensor,-12.154343346047225
+Air flow sensor,-10,True,272.0,Air flow sensor,-7.220131173678867
+Air flow sensor,-5,False,,no alarm,-3.5992828462672155
+Air flow sensor,5,True,497.0,Air flow sensor,7.2469426972916695
+Air flow sensor,10,True,438.0,Air flow sensor,10.913202437095615
+Air flow sensor,15,True,46.0,Air flow sensor,13.942863127980543

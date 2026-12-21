@@ -1,0 +1,90 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "smoke_8",
+ "position": {
+  "x": 904,
+  "y": 596,
+  "z": 8000,
+  "width": 178,
+  "height": 64,
+  "tabOrder": 8000
+ },
+ "visual": {
+  "visualType": "textbox",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Training data",
+          "textStyle": {
+           "fontSize": "12pt",
+           "color": "#43D6E6",
+           "fontWeight": "bold"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "2016 and 2018",
+          "textStyle": {
+           "fontSize": "10pt",
+           "color": "#9FB4C0"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Training data'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

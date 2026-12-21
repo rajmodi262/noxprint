@@ -1,0 +1,21 @@
+             fault  load  limit  normal_score  fault_score  false_alarm  alarm  minutes_to_alarm  alarm_same_time              named  fixed_false_alarm  fixed_alarm
+Air filter blocked    40    3.3           2.5          3.4        False   True              85.0            False       Turbine worn               True         True
+Air filter blocked    60    3.4           1.6          2.1        False  False               NaN            False   Water pump fault               True         True
+Air filter blocked    75    3.3           1.0          2.1        False  False               NaN            False       Turbine worn               True         True
+Air filter blocked    85    3.3           1.1          2.7        False  False               NaN            False       Turbine worn               True         True
+  Air cooler dirty    40    3.6           2.7          8.8        False   True              15.0             True   Air cooler dirty               True         True
+  Air cooler dirty    60    3.3           1.3         12.4        False   True              65.0            False   Air cooler dirty               True         True
+  Air cooler dirty    75    3.1           5.2         19.6         True   True              10.0             True   Air cooler dirty               True         True
+  Air cooler dirty    85    3.4           1.5         11.9        False   True              55.0            False   Air cooler dirty               True         True
+      Turbine worn    40    3.1           2.0          3.6        False   True              75.0            False       Turbine worn               True         True
+      Turbine worn    60    3.3           2.4          8.2        False   True              25.0             True Air filter blocked               True         True
+      Turbine worn    85    3.3           1.5         10.3        False   True              45.0            False       Turbine worn               True         True
+  Water pump fault    60    3.8           3.6          4.7        False   True              10.0             True Air filter blocked               True         True
+  Water pump fault    85    3.4           3.9          4.8         True   True              10.0             True       Turbine worn               True         True
+
+B1 faults found       10/13  PASS
+B2 normal parts alarm 2/13  PASS
+B3 fault named right  6/13  FAIL
+Found when watched only as long as the normal part: 5/13
+Middle time to alarm: 35 minutes
+Fixed limits: 13/13 found, 13/13 normal parts alarm

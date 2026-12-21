@@ -1,0 +1,121 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+ "name": "ship_engine",
+ "displayName": "Ship engine",
+ "displayOption": "FitToPage",
+ "height": 720,
+ "width": 1280,
+ "filterConfig": {
+  "filters": [
+   {
+    "name": "ship_engine_ship_years_year",
+    "displayName": "Choose a year",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "ship_years"
+       }
+      },
+      "Property": "year"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   },
+   {
+    "name": "ship_engine_ship_trend_no",
+    "displayName": "Cylinders in the chart",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "ship_trend"
+       }
+      },
+      "Property": "no"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   }
+  ]
+ },
+ "objects": {
+  "background": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     },
+     "image": {
+      "image": {
+       "name": {
+        "expr": {
+         "Literal": {
+          "Value": "'ship_xray.png'"
+         }
+        }
+       },
+       "url": {
+        "expr": {
+         "ResourcePackageItem": {
+          "PackageName": "RegisteredResources",
+          "PackageType": 1,
+          "ItemName": "ship_xray.png"
+         }
+        }
+       },
+       "scaling": {
+        "expr": {
+         "Literal": {
+          "Value": "'Fit'"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "outspace": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+table fleet
+	lineageTag: 87d497ef-ce4e-4fb6-8b46-e6a99c11fab7
+
+	measure 'Hours out per year' = VAR n = SELECTEDVALUE(fleet[generators], 100) VAR c = SELECTEDVALUE(hour_cost[cost_per_hour], 500) VAR p = SELECTEDVALUE(prevented[prevented_pct], 30) / 100 RETURN n * 305 / 2420 * 33.9
+		formatString: #,0
+		lineageTag: fd886933-ac39-40cc-90f9-0f6c847a907c
+
+	measure 'Cost per year' = VAR n = SELECTEDVALUE(fleet[generators], 100) VAR c = SELECTEDVALUE(hour_cost[cost_per_hour], 500) VAR p = SELECTEDVALUE(prevented[prevented_pct], 30) / 100 RETURN n * 305 / 2420 * 33.9 * c
+		formatString: #,0
+		lineageTag: 690365f5-7b0d-49fd-8e90-f9e930bd07f9
+
+	measure 'Saving per year' = VAR n = SELECTEDVALUE(fleet[generators], 100) VAR c = SELECTEDVALUE(hour_cost[cost_per_hour], 500) VAR p = SELECTEDVALUE(prevented[prevented_pct], 30) / 100 RETURN n * 305 / 2420 * 33.9 * c * p
+		formatString: #,0
+		lineageTag: f3d91ec2-7139-4d57-b57b-ebcd8a2a8602
+
+	measure 'Worth per generator' = VAR n = SELECTEDVALUE(fleet[generators], 100) VAR c = SELECTEDVALUE(hour_cost[cost_per_hour], 500) VAR p = SELECTEDVALUE(prevented[prevented_pct], 30) / 100 RETURN n * 305 / 2420 * 33.9 * c * p / n
+		formatString: #,0
+		lineageTag: 9d30731d-3a36-4473-a2f2-d91c1dc17cca
+
+	measure Shown = VAR n = SELECTEDVALUE(fleet[generators], 100) VAR c = SELECTEDVALUE(hour_cost[cost_per_hour], 500) VAR p = SELECTEDVALUE(prevented[prevented_pct], 30) / 100 RETURN "Shown: " & n & " generators, " & FORMAT(c, "#,0") & " per hour, " & FORMAT(p, "0%") & " prevented"
+		lineageTag: 1da37955-6930-4c7a-91a3-f0e4781cc7f9
+
+	measure 'Filters on Downtime' = VAR s = IF(ISFILTERED(fleet[generators]), "Generators: " & IF(COUNTROWS(VALUES(fleet[generators])) > 3, COUNTROWS(VALUES(fleet[generators])) & " chosen", CONCATENATEX(VALUES(fleet[generators]), fleet[generators], ", ")) & ". ", "") & IF(ISFILTERED(hour_cost[cost_per_hour]), "Cost of one hour out of service, your currency: " & IF(COUNTROWS(VALUES(hour_cost[cost_per_hour])) > 3, COUNTROWS(VALUES(hour_cost[cost_per_hour])) & " chosen", CONCATENATEX(VALUES(hour_cost[cost_per_hour]), hour_cost[cost_per_hour], ", ")) & ". ", "") & IF(ISFILTERED(prevented[prevented_pct]), "Failures prevented: " & IF(COUNTROWS(VALUES(prevented[prevented_pct])) > 3, COUNTROWS(VALUES(prevented[prevented_pct])) & " chosen", CONCATENATEX(VALUES(prevented[prevented_pct]), prevented[prevented_pct], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: 905d2042-f9c2-4dff-96fb-bc3dba0ccff1
+
+	column generators
+		dataType: int64
+		lineageTag: 9934b153-edf7-4aab-9a4f-0952c63a44fe
+		summarizeBy: none
+		sourceColumn: generators
+
+	partition fleet = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="fleet"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "fleet.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"generators", Int64.Type}}, "en-US")
+				in
+					Typed
+

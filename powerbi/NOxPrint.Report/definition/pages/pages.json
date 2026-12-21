@@ -1,0 +1,23 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+ "pageOrder": [
+  "break_it",
+  "used_or_not",
+  "sql",
+  "guess",
+  "ship_engine",
+  "ship_sensors",
+  "real_faults",
+  "injector",
+  "new_engine",
+  "more_engines",
+  "mtu_engines",
+  "fleet",
+  "downtime",
+  "smoke",
+  "x_ray",
+  "nox_prints",
+  "lamp_wall"
+ ],
+ "activePageName": "break_it"
+}

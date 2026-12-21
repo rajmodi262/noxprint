@@ -1,0 +1,40 @@
+table parts
+	lineageTag: 54864449-bf48-4ead-b44e-be400a83ba07
+
+	measure Across = MAX(parts[x])
+		formatString: 0.00
+		lineageTag: 2fb563f2-d218-4d1e-84c0-bed4afb5b66f
+
+	measure Up = MAX(parts[y])
+		formatString: 0.00
+		lineageTag: a1facb78-3dc6-43e6-9bfc-eb2957c91979
+
+	column part
+		dataType: string
+		lineageTag: 9c15d0e1-f06d-4c3d-9c3a-ef5eb667d43b
+		summarizeBy: none
+		sourceColumn: part
+
+	column x
+		dataType: double
+		isHidden
+		lineageTag: 14c1abc3-94e8-4ab0-bb2a-ac8bbe0bd685
+		summarizeBy: none
+		sourceColumn: x
+
+	column y
+		dataType: double
+		isHidden
+		lineageTag: 9ad110ff-eb32-4089-89b6-1985d885910f
+		summarizeBy: none
+		sourceColumn: y
+
+	partition parts = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="parts"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "parts.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"part", type text}, {"x", type number}, {"y", type number}}, "en-US")
+				in
+					Typed
+

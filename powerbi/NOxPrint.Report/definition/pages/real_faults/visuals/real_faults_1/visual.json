@@ -1,0 +1,90 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "real_faults_1",
+ "position": {
+  "x": 690,
+  "y": 8,
+  "z": 1000,
+  "width": 580,
+  "height": 130,
+  "tabOrder": 1000
+ },
+ "visual": {
+  "visualType": "textbox",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Real faults: 10 of 13 found",
+          "textStyle": {
+           "fontSize": "22pt",
+           "color": "#EAF2F6",
+           "fontWeight": "bold"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Engineers damaged a marine test engine. Red is above the alarm limit. 2 of 13 normal parts also raised an alarm. The fault was named in only 6 of 13. A second method, made after seeing these runs, names all 13.",
+          "textStyle": {
+           "fontSize": "12pt",
+           "color": "#9FB4C0"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Real faults: 10 of 13 found'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

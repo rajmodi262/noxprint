@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0.0",
+  "author": {
+    "name": "Raj Modi",
+    "email": ""
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/engineScene3D7F21A9.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "name": "engine3d",
+    "displayName": "Engine in 3D",
+    "guid": "engineScene3D7F21A9",
+    "visualClassName": "Scene",
+    "version": "1.0.0.0",
+    "description": "Live 3D scenes of NOxPrint",
+    "supportUrl": "",
+    "gitHubUrl": ""
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}

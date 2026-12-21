@@ -1,0 +1,24 @@
+table guesses
+	lineageTag: a0f13c19-2137-465e-9638-5481e92e4b3b
+
+	column guess
+		dataType: string
+		lineageTag: 33aed879-12f1-41af-9c5f-f1993dc0fb36
+		summarizeBy: none
+		sourceColumn: guess
+
+	column place
+		dataType: int64
+		lineageTag: c7025d50-015c-4ab7-b227-dc64218666aa
+		summarizeBy: none
+		sourceColumn: place
+
+	partition guesses = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="guesses"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "guesses.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"guess", type text}, {"place", Int64.Type}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,90 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+ "themeCollection": {
+  "customTheme": {
+   "name": "theme.json",
+   "reportVersionAtImport": "5.55",
+   "type": "RegisteredResources"
+  }
+ },
+ "layoutOptimization": "None",
+ "filterConfig": {
+  "filters": [
+   {
+    "name": "engines_test_group",
+    "displayName": "Group of truck engines",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "engines"
+       }
+      },
+      "Property": "test_group"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   },
+   {
+    "name": "families_recalled",
+    "displayName": "Recalled truck family",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "families"
+       }
+      },
+      "Property": "recalled"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   }
+  ]
+ },
+ "resourcePackages": [
+  {
+   "name": "RegisteredResources",
+   "type": "RegisteredResources",
+   "items": [
+    {
+     "name": "theme.json",
+     "path": "theme.json",
+     "type": "CustomTheme"
+    },
+    {
+     "name": "xray.png",
+     "path": "xray.png",
+     "type": "Image"
+    },
+    {
+     "name": "ship_xray.png",
+     "path": "ship_xray.png",
+     "type": "Image"
+    },
+    {
+     "name": "ship_parts.png",
+     "path": "ship_parts.png",
+     "type": "Image"
+    },
+    {
+     "name": "ship_fleet.png",
+     "path": "ship_fleet.png",
+     "type": "Image"
+    },
+    {
+     "name": "smoke.png",
+     "path": "smoke.png",
+     "type": "Image"
+    },
+    {
+     "name": "xray.png",
+     "path": "xray.png",
+     "type": "Image"
+    }
+   ]
+  }
+ ]
+}

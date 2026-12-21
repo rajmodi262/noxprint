@@ -1,0 +1,10 @@
+# Layout only. The locked files keep their first form, because their hashes were saved before the tests were opened.
+line-length = 120
+extend-exclude = [
+    "data", "dist",
+    "src/noxprint/method.py", "src/noxprint/features.py", "src/noxprint/coldkey.py",
+    "experiments/fleet_test.py", "experiments/injector_test.py", "experiments/marine_test.py",
+    "experiments/recall_test.py", "experiments/sealed.py", "experiments/second_engine_test.py",
+    "experiments/ship_recent_normal.py", "experiments/ship_sensor_test.py", "experiments/ship_test.py",
+    "experiments/unseen_engine_test.py", "experiments/ship_later_years.py",
+]

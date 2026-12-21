@@ -1,0 +1,26 @@
+relationship engine_family
+	fromColumn: engines.family
+	toColumn: families.family
+
+relationship code_engine
+	crossFilteringBehavior: bothDirections
+	fromColumn: codes.engine
+	toColumn: engines.engine
+
+relationship code_part
+	fromColumn: codes.part
+	toColumn: parts.part
+
+relationship log_month
+	fromColumn: ship_log.month
+	toColumn: months.month
+
+relationship log_cylinder
+	fromColumn: ship_log.no
+	toColumn: cylinders.no
+
+relationship eeaa2657-7927-49bd-83d9-0dcff5ddfa20
+	joinOnDateBehavior: datePartOnly
+	fromColumn: months.month
+	toColumn: LocalDateTable_1ce7e6c9-a5c7-4a0a-9450-756b38d9eda7.Date
+

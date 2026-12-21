@@ -1,0 +1,78 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "mtu_engines_9",
+ "position": {
+  "x": 944,
+  "y": 312,
+  "z": 9000,
+  "width": 310,
+  "height": 54,
+  "tabOrder": 9000
+ },
+ "visual": {
+  "visualType": "textbox",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "g of NOx per kg of CO2 after the loss (calculated)",
+          "textStyle": {
+           "fontSize": "11pt",
+           "color": "#9FB4C0"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'g of NOx per kg of CO2 after the loss (calculated)'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

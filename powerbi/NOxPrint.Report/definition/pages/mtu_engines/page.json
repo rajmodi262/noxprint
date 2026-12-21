@@ -1,0 +1,127 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+ "visualInteractions": [
+  {
+   "source": "mtu_engines_2",
+   "target": "mtu_engines_12",
+   "type": "NoFilter"
+  },
+  {
+   "source": "mtu_engines_4",
+   "target": "mtu_engines_12",
+   "type": "NoFilter"
+  },
+  {
+   "source": "mtu_engines_7",
+   "target": "mtu_engines_12",
+   "type": "NoFilter"
+  }
+ ],
+ "name": "mtu_engines",
+ "displayName": "mtu engines",
+ "displayOption": "FitToPage",
+ "height": 720,
+ "width": 1280,
+ "filterConfig": {
+  "filters": [
+   {
+    "name": "mtu_engines_mtu_series",
+    "displayName": "Engine series",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "mtu"
+       }
+      },
+      "Property": "series"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   },
+   {
+    "name": "mtu_engines_mtu_tier",
+    "displayName": "Emission stage",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "mtu"
+       }
+      },
+      "Property": "tier"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   },
+   {
+    "name": "mtu_engines_loss_points_lost",
+    "displayName": "Choose how many points the catalyst loses",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "loss"
+       }
+      },
+      "Property": "points_lost"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   }
+  ]
+ },
+ "objects": {
+  "background": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "outspace": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

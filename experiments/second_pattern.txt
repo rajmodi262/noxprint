@@ -1,0 +1,23 @@
+When to name a second pattern. Made after the sealed test was opened. Not a new test.
+
+Choosing on 173 trips of 8 engine families
+      trips  first_right  with_second  shown_two  wrong_and_sure
+0.50    173         97.1         97.7        0.6             2.3
+0.55    173         97.1         98.3        3.5             1.7
+0.60    173         97.1         98.3        7.5             1.7
+0.65    173         97.1         98.3       12.1             1.7
+0.70    173         97.1         98.8       17.3             1.2
+0.75    173         97.1         99.4       21.4             0.6
+0.80    173         97.1         99.4       28.9             0.6
+0.85    173         97.1        100.0       39.3             0.0
+0.90    173         97.1        100.0       50.9             0.0
+0.95    173         97.1        100.0       64.2             0.0
+
+Margin chosen: 0.75
+
+Other 7 families
+trips             146.0
+first_right        99.3
+with_second       100.0
+shown_two           7.5
+wrong_and_sure      0.0

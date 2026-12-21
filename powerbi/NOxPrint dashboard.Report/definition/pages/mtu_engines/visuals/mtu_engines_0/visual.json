@@ -1,0 +1,149 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "mtu_engines_0",
+  "position": {
+    "x": 200,
+    "y": 0,
+    "z": 0,
+    "width": 1080,
+    "height": 720,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "engineScene3D7F21A9",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mtu"
+                    }
+                  },
+                  "Property": "model"
+                }
+              },
+              "queryRef": "mtu.model",
+              "nativeQueryRef": "model"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mtu"
+                    }
+                  },
+                  "Property": "tier"
+                }
+              },
+              "queryRef": "mtu.tier",
+              "nativeQueryRef": "tier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "mtu"
+                    }
+                  },
+                  "Property": "g_per_kg"
+                }
+              },
+              "queryRef": "mtu.g_per_kg",
+              "nativeQueryRef": "g_per_kg"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'3D engine that builds itself with the number of cylinders of the chosen type'"
+                }
+              }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "scene": [
+        {
+          "properties": {
+            "page": {
+              "expr": {
+                "Literal": {
+                  "Value": "'mtu'"
+                }
+              }
+            },
+            "ground": {
+              "expr": {
+                "Literal": {
+                  "Value": "'#141216'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

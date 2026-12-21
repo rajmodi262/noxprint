@@ -1,0 +1,606 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "ship_sensors_10",
+ "position": {
+  "x": 648,
+  "y": 416,
+  "z": 10000,
+  "width": 608,
+  "height": 246,
+  "tabOrder": 10000
+ },
+ "visual": {
+  "visualType": "lineChart",
+  "drillFilterOtherVisuals": true,
+  "query": {
+   "queryState": {
+    "Category": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "sensor_hours"
+          }
+         },
+         "Property": "speed_20"
+        }
+       },
+       "queryRef": "sensor_hours.speed_20",
+       "nativeQueryRef": "speed_20"
+      }
+     ]
+    },
+    "Y": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "sensor_hours"
+          }
+         },
+         "Property": "Temperature"
+        }
+       },
+       "queryRef": "sensor_hours.Temperature",
+       "nativeQueryRef": "Temperature"
+      }
+     ]
+    },
+    "Series": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "sensor_hours"
+          }
+         },
+         "Property": "cylinder"
+        }
+       },
+       "queryRef": "sensor_hours.cylinder",
+       "nativeQueryRef": "cylinder"
+      }
+     ]
+    }
+   },
+   "sortDefinition": {
+    "sort": [
+     {
+      "field": {
+       "Column": {
+        "Expression": {
+         "SourceRef": {
+          "Entity": "sensor_hours"
+         }
+        },
+        "Property": "speed_20"
+       }
+      },
+      "direction": "Ascending"
+     }
+    ],
+    "isDefaultSort": false
+   }
+  },
+  "objects": {
+   "categoryAxis": [
+    {
+     "properties": {
+      "showAxisTitle": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "labelColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#9FB4C0'"
+          }
+         }
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "9D"
+        }
+       }
+      },
+      "gridlineShow": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "maxMarginFactor": {
+       "expr": {
+        "Literal": {
+         "Value": "45D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "valueAxis": [
+    {
+     "properties": {
+      "showAxisTitle": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "labelColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#9FB4C0'"
+          }
+         }
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "9D"
+        }
+       }
+      },
+      "gridlineShow": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "gridlineColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#1C2E39'"
+          }
+         }
+        }
+       }
+      },
+      "start": {
+       "expr": {
+        "Literal": {
+         "Value": "100D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "legend": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "position": {
+       "expr": {
+        "Literal": {
+         "Value": "'Right'"
+        }
+       }
+      },
+      "labelColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#EAF2F6'"
+          }
+         }
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "9D"
+        }
+       }
+      },
+      "showTitle": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "labels": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "color": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#EAF2F6'"
+          }
+         }
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "9D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "lineStyles": [
+    {
+     "properties": {
+      "strokeWidth": {
+       "expr": {
+        "Literal": {
+         "Value": "2D"
+        }
+       }
+      },
+      "showMarker": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "dataPoint": [
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#338ced'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "sensor_hours"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 1'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#e76624'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "sensor_hours"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 2'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#00a888'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "sensor_hours"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 3'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#d28e05'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "sensor_hours"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 4'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#e24d8b'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "sensor_hours"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 5'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#0aac23'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "sensor_hours"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 6'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Exhaust temperature by engine speed (rpm), °C'"
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "12D"
+        }
+       }
+      },
+      "bold": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#EAF2F6'"
+          }
+         }
+        }
+       }
+      },
+      "titleWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Exhaust temperature by engine speed (rpm), °C'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

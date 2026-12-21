@@ -1,0 +1,294 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "used_or_not_7",
+ "position": {
+  "x": 930,
+  "y": 346,
+  "z": 7000,
+  "width": 326,
+  "height": 314,
+  "tabOrder": 7000
+ },
+ "visual": {
+  "visualType": "donutChart",
+  "drillFilterOtherVisuals": true,
+  "query": {
+   "queryState": {
+    "Category": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "inventory"
+          }
+         },
+         "Property": "status"
+        }
+       },
+       "queryRef": "inventory.status",
+       "nativeQueryRef": "status"
+      }
+     ]
+    },
+    "Y": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "inventory"
+          }
+         },
+         "Property": "Items"
+        }
+       },
+       "queryRef": "inventory.Items",
+       "nativeQueryRef": "Items"
+      }
+     ]
+    }
+   }
+  },
+  "objects": {
+   "dataPoint": [
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#43D6E6'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "inventory"
+             }
+            },
+            "Property": "status"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Used'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#FFB454'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "inventory"
+             }
+            },
+            "Property": "status"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Tried, then dropped'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#FF5A3C'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "inventory"
+             }
+            },
+            "Property": "status"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Not used'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "legend": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "labels": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "color": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#EAF2F6'"
+          }
+         }
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "10D"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'The chosen items by state'"
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "12D"
+        }
+       }
+      },
+      "bold": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#EAF2F6'"
+          }
+         }
+        }
+       }
+      },
+      "titleWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'The chosen items by state'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

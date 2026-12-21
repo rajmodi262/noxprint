@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "sql_0",
+  "position": {
+    "x": 200,
+    "y": 0,
+    "z": 0,
+    "width": 1080,
+    "height": 720,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "engineScene3D7F21A9",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sql_steps"
+                    }
+                  },
+                  "Property": "data"
+                }
+              },
+              "queryRef": "sql_steps.data",
+              "nativeQueryRef": "data"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sql_steps"
+                    }
+                  },
+                  "Property": "rows_in"
+                }
+              },
+              "queryRef": "sql_steps.rows_in",
+              "nativeQueryRef": "rows_in"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sql_steps"
+                    }
+                  },
+                  "Property": "rows_out"
+                }
+              },
+              "queryRef": "sql_steps.rows_out",
+              "nativeQueryRef": "rows_out"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sql_steps"
+                    }
+                  },
+                  "Property": "rows_less"
+                }
+              },
+              "queryRef": "sql_steps.rows_less",
+              "nativeQueryRef": "rows_less"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sql_steps"
+                    }
+                  },
+                  "Property": "what"
+                }
+              },
+              "queryRef": "sql_steps.what",
+              "nativeQueryRef": "what"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'3D machine: rows fall in, bad rows are dropped, clean rows become views'"
+                }
+              }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "scene": [
+        {
+          "properties": {
+            "page": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SQL'"
+                }
+              }
+            },
+            "ground": {
+              "expr": {
+                "Literal": {
+                  "Value": "'#141216'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

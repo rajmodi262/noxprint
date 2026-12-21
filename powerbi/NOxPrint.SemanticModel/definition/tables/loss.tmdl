@@ -1,0 +1,26 @@
+table loss
+	lineageTag: 7aba43be-3900-435b-924c-4e374c8d4562
+
+	measure 'New level' = VAR p = SELECTEDVALUE(loss[points_lost], 5) VAR v = 0.7743 + p / 100 * 7.3486 RETURN v
+		formatString: 0.00
+		lineageTag: 1b51b214-e042-491c-b06b-5616c1b046e1
+
+	measure Rise = VAR p = SELECTEDVALUE(loss[points_lost], 5) VAR v = 0.7743 + p / 100 * 7.3486 RETURN v / 0.7743 - 1
+		formatString: +0%;-0%;0%
+		lineageTag: 76d59ac4-306a-492c-b460-419ab48e19eb
+
+	column points_lost
+		dataType: int64
+		lineageTag: cfc26f25-f580-4dcf-8445-7914379bc33f
+		summarizeBy: none
+		sourceColumn: points_lost
+
+	partition loss = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="loss"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "loss.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"points_lost", Int64.Type}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,529 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "ship_engine_1",
+ "position": {
+  "x": 24,
+  "y": 500,
+  "z": 1000,
+  "width": 900,
+  "height": 162,
+  "tabOrder": 1000
+ },
+ "visual": {
+  "visualType": "lineChart",
+  "drillFilterOtherVisuals": true,
+  "query": {
+   "queryState": {
+    "Category": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "ship_trend"
+          }
+         },
+         "Property": "step"
+        }
+       },
+       "queryRef": "ship_trend.step",
+       "nativeQueryRef": "step"
+      }
+     ]
+    },
+    "Y": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "ship_trend"
+          }
+         },
+         "Property": "Gap to the others"
+        }
+       },
+       "queryRef": "ship_trend.Gap to the others",
+       "nativeQueryRef": "Gap to the others"
+      }
+     ]
+    },
+    "Series": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "ship_trend"
+          }
+         },
+         "Property": "cylinder"
+        }
+       },
+       "queryRef": "ship_trend.cylinder",
+       "nativeQueryRef": "cylinder"
+      }
+     ]
+    }
+   },
+   "sortDefinition": {
+    "sort": [
+     {
+      "field": {
+       "Column": {
+        "Expression": {
+         "SourceRef": {
+          "Entity": "ship_trend"
+         }
+        },
+        "Property": "step"
+       }
+      },
+      "direction": "Ascending"
+     }
+    ],
+    "isDefaultSort": false
+   }
+  },
+  "objects": {
+   "dataPoint": [
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#338ced'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "ship_trend"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 1'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#e76624'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "ship_trend"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 2'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#00a888'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "ship_trend"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 3'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#d28e05'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "ship_trend"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 4'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#e24d8b'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "ship_trend"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 5'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#0aac23'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "ship_trend"
+             }
+            },
+            "Property": "cylinder"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Cylinder 6'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "legend": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "position": {
+       "expr": {
+        "Literal": {
+         "Value": "'Top'"
+        }
+       }
+      },
+      "labelColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#EAF2F6'"
+          }
+         }
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "8D"
+        }
+       }
+      },
+      "showTitle": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "categoryAxis": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "showAxisTitle": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "gridlineShow": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "valueAxis": [
+    {
+     "properties": {
+      "showAxisTitle": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "gridlineColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#1C2E39'"
+          }
+         }
+        }
+       }
+      },
+      "labelColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#9FB4C0'"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'Gap to the other five cylinders, °C. Each point is 100 hourly rounds, in time order.'"
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "12D"
+        }
+       }
+      },
+      "bold": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#EAF2F6'"
+          }
+         }
+        }
+       }
+      },
+      "titleWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Temperature gap of each cylinder over time'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

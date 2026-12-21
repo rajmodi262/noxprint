@@ -1,0 +1,90 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "smoke_6",
+ "position": {
+  "x": 548,
+  "y": 596,
+  "z": 6000,
+  "width": 178,
+  "height": 64,
+  "tabOrder": 6000
+ },
+ "visual": {
+  "visualType": "textbox",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Recalled families",
+          "textStyle": {
+           "fontSize": "12pt",
+           "color": "#FF5A3C",
+           "fontWeight": "bold"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "tested 2011 to 2015",
+          "textStyle": {
+           "fontSize": "10pt",
+           "color": "#9FB4C0"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Recalled families'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

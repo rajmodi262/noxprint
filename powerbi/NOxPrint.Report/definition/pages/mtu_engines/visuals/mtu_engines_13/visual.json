@@ -1,0 +1,109 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "mtu_engines_13",
+ "position": {
+  "x": 20,
+  "y": 666,
+  "z": 13000,
+  "width": 890,
+  "height": 48,
+  "tabOrder": 13000
+ },
+ "visual": {
+  "visualType": "pageNavigator",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "layout": [
+    {
+     "properties": {
+      "orientation": {
+       "expr": {
+        "Literal": {
+         "Value": "0D"
+        }
+       }
+      },
+      "rowCount": {
+       "expr": {
+        "Literal": {
+         "Value": "2D"
+        }
+       }
+      },
+      "columnCount": {
+       "expr": {
+        "Literal": {
+         "Value": "9D"
+        }
+       }
+      },
+      "cellPadding": {
+       "expr": {
+        "Literal": {
+         "Value": "4D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "text": [
+    {
+     "properties": {
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "8D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "default"
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Pages'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

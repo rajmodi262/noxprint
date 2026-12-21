@@ -1,0 +1,132 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "mtu_engines",
+  "displayName": "mtu engines",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#141216'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#141216'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "mtu_engines_mtu_series",
+        "displayName": "Engine series",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mtu"
+              }
+            },
+            "Property": "series"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "mtu_engines_mtu_tier",
+        "displayName": "Emission rule",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mtu"
+              }
+            },
+            "Property": "tier"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "mtu_engines_mtu_model",
+        "displayName": "Engine model",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "mtu"
+              }
+            },
+            "Property": "model"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "mtu_engines_0",
+      "target": "mtu_engines_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mtu_engines_0",
+      "target": "mtu_engines_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mtu_engines_16",
+      "target": "mtu_engines_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "mtu_engines_16",
+      "target": "mtu_engines_7",
+      "type": "NoFilter"
+    }
+  ]
+}

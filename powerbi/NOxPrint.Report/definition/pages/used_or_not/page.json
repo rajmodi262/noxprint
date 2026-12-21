@@ -1,0 +1,106 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+ "visualInteractions": [
+  {
+   "source": "used_or_not_2",
+   "target": "used_or_not_6",
+   "type": "NoFilter"
+  },
+  {
+   "source": "used_or_not_4",
+   "target": "used_or_not_6",
+   "type": "NoFilter"
+  }
+ ],
+ "name": "used_or_not",
+ "displayName": "Used or not",
+ "displayOption": "FitToPage",
+ "height": 720,
+ "width": 1280,
+ "filterConfig": {
+  "filters": [
+   {
+    "name": "used_or_not_inventory_kind",
+    "displayName": "What to look at",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "inventory"
+       }
+      },
+      "Property": "kind"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   },
+   {
+    "name": "used_or_not_inventory_status",
+    "displayName": "State",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "inventory"
+       }
+      },
+      "Property": "status"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   }
+  ]
+ },
+ "objects": {
+  "background": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "outspace": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

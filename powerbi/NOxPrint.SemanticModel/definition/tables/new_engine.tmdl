@@ -1,0 +1,98 @@
+table new_engine
+	lineageTag: 7764f876-5293-4804-8672-c8b97493181b
+
+	measure 'Change of sign' = ROUND(AVERAGE(new_engine[change_pct]), 0)
+		formatString: +0;-0;0
+		lineageTag: a2583be1-8eb9-4bb1-ac69-d5e46c5390b2
+
+	measure 'Sign colour' = VAR v = [Change of sign] RETURN SWITCH(TRUE(), ISBLANK(v), "#0B161E", v >= 20, "#FF5A3C", v >= 10, "#A8402C", v >= 3, "#5C2E26", v > -3, "#16252F", v > -10, "#1B4A55", v > -20, "#277E8C", "#43D6E6")
+		lineageTag: e81e23e0-de2f-4044-8b2b-60e4e9e911a5
+
+	measure 'Sign text' = VAR v = [Change of sign] RETURN IF(ABS(v) >= 20, "#03070B", "#EAF2F6")
+		lineageTag: f9cd68b9-c32b-4747-8379-5655a2221684
+
+	measure 'Faults found' = AVERAGE(new_engine[found])
+		formatString: 0%
+		lineageTag: 19c2d5d3-d894-46d4-9069-03c681ed5ce1
+
+	measure 'Right system named' = AVERAGE(new_engine[right_system])
+		formatString: 0%
+		lineageTag: 3a9f694d-2833-41f5-b090-3c895967caaf
+
+	measure Runs = COUNTROWS(new_engine) / 9
+		formatString: 0
+		lineageTag: 566d66a4-8e8a-4224-9f76-99f1d5199a38
+
+	measure 'Filters on New engine' = VAR s = IF(ISFILTERED(new_engine[load]), "Load: " & IF(COUNTROWS(VALUES(new_engine[load])) > 3, COUNTROWS(VALUES(new_engine[load])) & " chosen", CONCATENATEX(VALUES(new_engine[load]), new_engine[load], ", ")) & ". ", "") & IF(ISFILTERED(new_engine[system]), "Damaged system: " & IF(COUNTROWS(VALUES(new_engine[system])) > 3, COUNTROWS(VALUES(new_engine[system])) & " chosen", CONCATENATEX(VALUES(new_engine[system]), new_engine[system], ", ")) & ". ", "") & IF(ISFILTERED(new_engine[fault]), "Fault: " & IF(COUNTROWS(VALUES(new_engine[fault])) > 3, COUNTROWS(VALUES(new_engine[fault])) & " chosen", CONCATENATEX(VALUES(new_engine[fault]), new_engine[fault], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: ae99bd2f-4a78-4801-838b-89513b1a0d2c
+
+	column fault
+		dataType: string
+		lineageTag: 3c1c7943-774f-4b83-9037-d6a8a90ed7c2
+		summarizeBy: none
+		sourceColumn: fault
+
+	column system
+		dataType: string
+		lineageTag: 9758f4d1-8a2c-4483-b03e-ef1ea631c17b
+		summarizeBy: none
+		sourceColumn: system
+
+	column load
+		dataType: string
+		lineageTag: 900c6bae-5c31-4f6c-b48e-7bc1f576cbee
+		summarizeBy: none
+		sourceColumn: load
+
+	column sign
+		dataType: string
+		lineageTag: da1e23ea-fb6b-4fd4-b5c3-b658d9aa21da
+		summarizeBy: none
+		sourceColumn: sign
+		sortByColumn: sign_order
+
+	column change_pct
+		dataType: double
+		lineageTag: 255e55ab-b832-4f85-8407-4378c1e5cf94
+		summarizeBy: none
+		sourceColumn: change_pct
+
+	column sign_order
+		dataType: int64
+		lineageTag: 8143732e-148a-4d74-ae2d-591c1ab27c4a
+		summarizeBy: none
+		sourceColumn: sign_order
+
+	column named
+		dataType: string
+		lineageTag: 81e78a55-6dcc-40fb-88ea-a6be4236b62e
+		summarizeBy: none
+		sourceColumn: named
+
+	column named_system
+		dataType: string
+		lineageTag: 0a683920-c462-4436-8164-6c79a85f1c50
+		summarizeBy: none
+		sourceColumn: named_system
+
+	column found
+		dataType: int64
+		lineageTag: 7a220115-96b4-46a3-a8d1-5fc368e4e972
+		summarizeBy: none
+		sourceColumn: found
+
+	column right_system
+		dataType: int64
+		lineageTag: 42581c7a-0fc0-4a0c-af1d-99dd5ff88f7a
+		summarizeBy: none
+		sourceColumn: right_system
+
+	partition new_engine = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="new_engine"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "new_engine.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"fault", type text}, {"system", type text}, {"load", type text}, {"sign", type text}, {"change_pct", type number}, {"sign_order", Int64.Type}, {"named", type text}, {"named_system", type text}, {"found", Int64.Type}, {"right_system", Int64.Type}}, "en-US")
+				in
+					Typed
+

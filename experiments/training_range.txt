@@ -1,0 +1,11 @@
+73 training trucks, middle value of each
+        NOx per CO2  exhaust temperature  CO2 flow
+min            0.00               150.78      1.89
+median         0.13               255.17      8.02
+max            3.34               528.61     34.75
+
+Sealed trucks outside this range: 7 of 77. Outside with 1.5 times more room, as the app warns: 1
+                        low    high
+NOx per CO2            0.00    5.02
+exhaust temperature  100.52  792.92
+CO2 flow               1.26   52.13

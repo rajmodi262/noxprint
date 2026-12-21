@@ -1,0 +1,29 @@
+Checks flagged at the frozen limit, mean of trucks. Trips had been opened before, so this is not a new test.
+
+                                          nothing added %  5-point loss %  10-point loss %  trips judged
+harm                                                                                                    
+as recorded                                             1              57               80            61
+10% of NOx readings missing                             1              59               81            55
+40% of NOx readings missing                          <NA>            <NA>             <NA>             0
+NOx noise of 2 ppm                                      1              57               77            61
+NOx noise of 10 ppm                                     0              23               51            61
+NOx sensor reads 5 ppm too high all trip                2              63               82            61
+NOx sensor reads 20% too low all trip                   0              47               75            61
+CO2 flow reads 20% too high all trip                    1              59               81            61
+NOx arrives 10 s late                                   2              64               84            58
+NOx saved only every 5 s and held                       0              60               83            61
+
+95% range of each small test (Wilson). Runs on one engine are not independent, so the real range is wider.
+
+Marine diesel: faults found                          10 of  13 =  77%    50 to  92%
+Marine diesel: right part named                       6 of  13 =  46%    23 to  71%
+Marine diesel: alarm on a normal part                 2 of  13 =  15%     4 to  42%
+Second marine diesel: faults found                   39 of  40 =  98%    87 to 100%
+Second marine diesel: right system named             22 of  40 =  55%    40 to  69%
+Second marine diesel: right fault named              11 of  40 =  28%    16 to  43%
+Shortlist, made later: right fault in the answer     17 of  18 =  94%    74 to  99%
+Petrol engine: faults found                          17 of  18 =  94%    74 to  99%
+Petrol engine: alarm on a fault-free part            16 of  19 =  84%    62 to  94%
+Recalled engines above the limit                     31 of  54 =  57%    44 to  70%
+Other engines above the limit                         1 of  41 =   2%     0 to  13%
+Trucks with an alarm and no fault added               4 of  61 =   7%     3 to  16%

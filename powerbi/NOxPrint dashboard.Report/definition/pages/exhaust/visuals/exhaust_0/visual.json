@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "exhaust_0",
+  "position": {
+    "x": 200,
+    "y": 0,
+    "z": 0,
+    "width": 1080,
+    "height": 720,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "engineScene3D7F21A9",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "rows": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "detection"
+                    }
+                  },
+                  "Property": "Chosen problem"
+                }
+              },
+              "queryRef": "detection.Chosen problem",
+              "nativeQueryRef": "Chosen problem"
+            }
+          ]
+        },
+        "pick": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "detection"
+                    }
+                  },
+                  "Property": "Chosen problem"
+                }
+              },
+              "queryRef": "detection.Chosen problem",
+              "nativeQueryRef": "Chosen problem"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'3D exhaust cleaning of a truck, cut open, with NOx balls'"
+                }
+              }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "scene": [
+        {
+          "properties": {
+            "page": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Exhaust'"
+                }
+              }
+            },
+            "ground": {
+              "expr": {
+                "Literal": {
+                  "Value": "'#141216'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

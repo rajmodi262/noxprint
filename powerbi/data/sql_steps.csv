@@ -1,0 +1,8 @@
+step,data,rows_in,rows_out,rows_less,what,why
+1,Truck recordings,280,273,7,Joined into one row per engine,Some engines were recorded more than once
+2,Truck engines,273,250,23,"Kept, but without a NOx level",Not enough warm driving to measure one
+3,Ship main engine,10227,7093,3134,Dropped,"Engine stopped, or a cylinder without a believable temperature"
+4,Ship generators,16182,9081,7101,Dropped,Generator not running
+5,Typing errors,9081,9003,78,"Flagged, not dropped","Numbers in the wrong column, or a battery above 30 volts"
+6,Ship sensors,1072,1072,0,Nothing dropped,Only complete running hours were in the file
+7,Truck fleet,5045,5045,0,Nothing dropped,Every truck is there once

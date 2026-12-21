@@ -1,0 +1,110 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+ "name": "injector",
+ "displayName": "Injector",
+ "displayOption": "FitToPage",
+ "height": 720,
+ "width": 1280,
+ "filterConfig": {
+  "filters": [
+   {
+    "name": "injector_injector_kind",
+    "displayName": "State of the engine",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "injector"
+       }
+      },
+      "Property": "kind"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   },
+   {
+    "name": "injector_injector_load",
+    "displayName": "Load",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "injector"
+       }
+      },
+      "Property": "load"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   },
+   {
+    "name": "injector_injector_cylinder",
+    "displayName": "Cylinder",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "injector"
+       }
+      },
+      "Property": "cylinder"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   }
+  ]
+ },
+ "objects": {
+  "background": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "outspace": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

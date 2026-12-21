@@ -1,0 +1,5 @@
+Chosen on the sensor data: the 5 most similar of the last 60 running hours
+Sensors, second look: limit 20.4 C, 321 blocks tested, unchanged alarms 0%, simulated +15 C 5%, +25 C 93%, +40 C 100%
+Hand-written rounds 2022, new exam: limit 26.0 C, 40 blocks tested, unchanged alarms 0%, simulated +15 C 4%, +25 C 38%, +40 C 100%
+S5 simulated +25 C found 38%  FAIL
+S6 unchanged alarms      0%  PASS

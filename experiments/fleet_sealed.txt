@@ -1,0 +1,12 @@
+5045 test trucks, 142 repairs within 48 time steps (2.8%)
+ROC AUC: level only 0.709, level and own past 0.715, age only 0.434
+C1 AUC 0.715 (95% range 0.676 to 0.752)  PASS
+C2 repairs among the top 5%: 3.4 times the fleet average  PASS
+C3 own past adds +0.007 AUC (95% range -0.007 to +0.022)  FAIL
+
+Trucks checked   repairs found   checks with no repair, for each one found
+           2%              9%            7
+           5%             17%           10
+          10%             24%           14
+          20%             44%           15
+          30%             58%           17

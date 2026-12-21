@@ -1,0 +1,13 @@
+points,method,flagged_pct
+0,NOxPrint,1.0
+0,Own normal only,2.0
+0,Fixed limit,2.0
+2,NOxPrint,16.0
+2,Own normal only,4.0
+2,Fixed limit,3.0
+5,NOxPrint,57.0
+5,Own normal only,32.0
+5,Fixed limit,6.0
+10,NOxPrint,80.0
+10,Own normal only,56.0
+10,Fixed limit,22.0

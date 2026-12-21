@@ -1,0 +1,66 @@
+fault,load,sensor,change
+Air filter blocked,40,Engine Cooling water flow,-3.9611561686969967
+Air filter blocked,40,Fresh Cooling Water Press.,-3.5665077688630946
+Air filter blocked,40,LO Cooling water flow,1.9155837909651896
+Air filter blocked,40,No.1 Exh.Gas Temp.,1.1943492725748377
+Air filter blocked,40,Charge Air IC Air Temp. In,-1.1636586867474927
+Air filter blocked,60,TCH LO Cooling water flow,7.562933629975601
+Air filter blocked,60,LO Cooling water flow,-2.3704695880398194
+Air filter blocked,60,No.2 Exh.Gas Temp.,1.9561022011635159
+Air filter blocked,60,Fresh Cooling Water Press.,1.8120975054194461
+Air filter blocked,60,Charge Air Press.,-1.6798848096665813
+Air filter blocked,75,Engine Cooling water flow,4.122877111946057
+Air filter blocked,75,Charge Air IC Cooling Water Temp. Out,2.2584882501681647
+Air filter blocked,75,No.1 Exh.Gas Temp.,1.6189205330898409
+Air filter blocked,75,Cooling Water Temp. Engine In,1.463915184893783
+Air filter blocked,75,LO Temp. TCH Out,-1.4511889343647288
+Air filter blocked,85,Engine Cooling water flow,-3.45716646027178
+Air filter blocked,85,No.1 Exh.Gas Temp.,2.406827837691254
+Air filter blocked,85,Exh.Gas Temp. Turbine In,2.309216160268519
+Air filter blocked,85,No.3 Exh.Gas Temp.,2.17003122111552
+Air filter blocked,85,Charge Air Press.,-2.019886552570258
+Air cooler dirty,40,Charge Air IC Air Temp. Out,19.387849481776275
+Air cooler dirty,40,Charge Air IC Cooling Water Temp. Out,11.21908937696968
+Air cooler dirty,40,Exh.Gas Temp. Turbine In,8.483912247087787
+Air cooler dirty,40,No.2 Exh.Gas Temp.,7.771299055280214
+Air cooler dirty,40,No.3 Exh.Gas Temp.,6.83184367404572
+Air cooler dirty,60,Charge Air IC Air Temp. Out,36.898785584005196
+Air cooler dirty,60,Charge Air IC Cooling Water Temp. Out,34.92107810417209
+Air cooler dirty,60,No.1 Exh.Gas Temp.,9.296584946165677
+Air cooler dirty,60,Charge Air IC Cooling water flow,9.114259262364254
+Air cooler dirty,60,Exh.Gas Temp. Turbine In,7.7097083640853175
+Air cooler dirty,75,Charge Air IC Air Temp. Out,32.47158078225426
+Air cooler dirty,75,Charge Air IC Cooling Water Temp. Out,30.810814456900676
+Air cooler dirty,75,TCH LO pump Press.,19.602658592289472
+Air cooler dirty,75,No.1 Exh.Gas Temp.,12.238297504688074
+Air cooler dirty,75,Exh.Gas Temp. Turbine In,11.599549653363862
+Air cooler dirty,85,Charge Air IC Air Temp. Out,37.80419788069834
+Air cooler dirty,85,Charge Air IC Cooling Water Temp. Out,24.126564702864062
+Air cooler dirty,85,No.1 Exh.Gas Temp.,9.53775454635055
+Air cooler dirty,85,Exh.Gas Temp. Turbine In,8.587881521262878
+Air cooler dirty,85,Fuel transfer pump Press.,7.888360670951283
+Turbine worn,40,No.3 Exh.Gas Temp.,3.840730733149352
+Turbine worn,40,Exh.Gas Temp. Turbine In,3.65540860661392
+Turbine worn,40,No.2 Exh.Gas Temp.,3.036577746657646
+Turbine worn,40,No.1 Exh.Gas Temp.,3.033519107551822
+Turbine worn,40,Cooling Water Temp. Engine In,2.981424283039275
+Turbine worn,60,Fuel Flow,-9.220420934704725
+Turbine worn,60,No.1 Exh.Gas Temp.,7.827767527667121
+Turbine worn,60,Exh.Gas Temp. Turbine In,7.057570124090424
+Turbine worn,60,TCH LO Cooling water flow,6.924645126776065
+Turbine worn,60,No.2 Exh.Gas Temp.,5.688593247933825
+Turbine worn,85,Exh.Gas Temp. Turbine In,10.420332871837212
+Turbine worn,85,No.3 Exh.Gas Temp.,9.828539275924701
+Turbine worn,85,No.1 Exh.Gas Temp.,9.514038518493868
+Turbine worn,85,No.2 Exh.Gas Temp.,8.29657558270521
+Turbine worn,85,Exh.Gas Temp. Turbine Out,7.6468235242274964
+Water pump fault,60,TCH LO Cooling water flow,7.611477639311949
+Water pump fault,60,Sea Cooling Water Press.,-6.021686221984489
+Water pump fault,60,LO Temp. TCH Out,4.654898382591905
+Water pump fault,60,LO Temp. TCH In,3.5352476112848237
+Water pump fault,60,Max. In-Cylinder Press. No.1,-3.5052769317022534
+Water pump fault,85,No.3 Exh.Gas Temp.,4.862565718178178
+Water pump fault,85,Charge Air Press.,4.598262384836017
+Water pump fault,85,Charge Air IC Cooling water flow,-4.552874888826425
+Water pump fault,85,No.1 Exh.Gas Temp.,4.33683945452739
+Water pump fault,85,LO Cooling water flow,-4.131372788350451

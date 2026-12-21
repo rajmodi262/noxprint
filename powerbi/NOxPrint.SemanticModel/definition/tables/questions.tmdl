@@ -1,0 +1,38 @@
+table questions
+	lineageTag: 62bde476-b381-4dfd-9ddf-cb4a2080d8cf
+
+	measure Query = VAR t = SELECTEDVALUE(questions[no], 11) RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 500'><g font-family='Consolas'>" & CALCULATE(MAX(questions[drawing]), ALL(questions), questions[no] = t) & "</g></svg>"
+		lineageTag: ad395aee-47cb-433c-bde7-73b07c15d302
+		dataCategory: ImageUrl
+
+	measure 'Filters on SQL' = VAR s = IF(ISFILTERED(questions[question]), "Question: " & IF(COUNTROWS(VALUES(questions[question])) > 3, COUNTROWS(VALUES(questions[question])) & " chosen", CONCATENATEX(VALUES(questions[question]), questions[question], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: a3f9f73c-a511-48fe-9536-b7715df705c9
+
+	column no
+		dataType: int64
+		lineageTag: 7082b780-e02b-4b3e-b773-347dc05dc601
+		summarizeBy: none
+		sourceColumn: no
+
+	column question
+		dataType: string
+		lineageTag: c0554aec-64ba-43ec-a3cd-3ae89a3a4e05
+		summarizeBy: none
+		sourceColumn: question
+
+	column drawing
+		dataType: string
+		isHidden
+		lineageTag: 2f051356-01aa-449e-ab47-6c18172ccb01
+		summarizeBy: none
+		sourceColumn: drawing
+
+	partition questions = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="questions"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "questions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"no", Int64.Type}, {"question", type text}, {"drawing", type text}}, "en-US")
+				in
+					Typed
+

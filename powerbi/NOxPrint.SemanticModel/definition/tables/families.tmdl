@@ -1,0 +1,45 @@
+table families
+	lineageTag: d733c112-e893-4c27-af58-1e325c5e3bd1
+
+	measure 'Filters on Smoke' = VAR s = IF(ISFILTERED(families[model_year]), "Model year: " & IF(COUNTROWS(VALUES(families[model_year])) > 3, COUNTROWS(VALUES(families[model_year])) & " chosen", CONCATENATEX(VALUES(families[model_year]), families[model_year], ", ")) & ". ", "") & IF(ISFILTERED(engines[nox_result]), "Result: " & IF(COUNTROWS(VALUES(engines[nox_result])) > 3, COUNTROWS(VALUES(engines[nox_result])) & " chosen", CONCATENATEX(VALUES(engines[nox_result]), engines[nox_result], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: 3d160f2a-703c-4817-8a28-a99bf3b67f9b
+
+	column family
+		dataType: string
+		lineageTag: 77a641db-795e-479f-8c25-d3834f668f6c
+		summarizeBy: none
+		sourceColumn: family
+
+	column engines
+		dataType: int64
+		lineageTag: dc608419-84a2-4456-b17e-c580b757847e
+		summarizeBy: none
+		sourceColumn: engines
+
+	column recalled
+		dataType: string
+		lineageTag: f1ec4a6c-7f0a-433d-ab1c-eb566503f183
+		summarizeBy: none
+		sourceColumn: recalled
+
+	column model_year
+		dataType: int64
+		lineageTag: 62b79df7-5ab8-4462-9534-edd850d8fe6d
+		summarizeBy: none
+		sourceColumn: model_year
+
+	column maker_code
+		dataType: string
+		lineageTag: 84a4e240-d633-4ba6-b14e-287bfefe598a
+		summarizeBy: none
+		sourceColumn: maker_code
+
+	partition families = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="families"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "families.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"family", type text}, {"engines", Int64.Type}, {"recalled", type text}, {"model_year", Int64.Type}, {"maker_code", type text}}, "en-US")
+				in
+					Typed
+

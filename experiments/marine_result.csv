@@ -1,0 +1,14 @@
+fault,load,limit,normal_score,fault_score,false_alarm,alarm,minutes_to_alarm,alarm_same_time,named,fixed_false_alarm,fixed_alarm
+Air filter blocked,40,3.2984694416839253,2.505302990836765,3.3898606539489955,False,True,85.0,False,Turbine worn,True,True
+Air filter blocked,60,3.429749028744137,1.6187459790603758,2.0569384130767476,False,False,,False,Water pump fault,True,True
+Air filter blocked,75,3.273388729563467,1.0096473158362873,2.1445948697086337,False,False,,False,Turbine worn,True,True
+Air filter blocked,85,3.310816250070515,1.090533600927491,2.6840162019036042,False,False,,False,Turbine worn,True,True
+Air cooler dirty,40,3.5736873036150056,2.6540825214749906,8.805269478449658,False,True,15.0,True,Air cooler dirty,True,True
+Air cooler dirty,60,3.2984141746361924,1.3002241427709382,12.406470484629057,False,True,65.0,False,Air cooler dirty,True,True
+Air cooler dirty,75,3.1014803626255896,5.1606521666108085,19.640098064956593,True,True,10.0,True,Air cooler dirty,True,True
+Air cooler dirty,85,3.350068668456125,1.4682734230027503,11.9476588768756,False,True,55.0,False,Air cooler dirty,True,True
+Turbine worn,40,3.146646914958991,2.0135959822745804,3.6466808137870492,False,True,75.0,False,Turbine worn,True,True
+Turbine worn,60,3.3362857768994134,2.3702461704662734,8.247039467137807,False,True,25.0,True,Air filter blocked,True,True
+Turbine worn,85,3.2552685635395977,1.5189024353450917,10.292085485938772,False,True,45.0,False,Turbine worn,True,True
+Water pump fault,60,3.751876665733261,3.571590064803441,4.734201773446139,False,True,10.0,True,Air filter blocked,True,True
+Water pump fault,85,3.423338678538482,3.888785980348251,4.831095074692963,True,True,10.0,True,Turbine worn,True,True

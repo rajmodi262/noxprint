@@ -1,0 +1,128 @@
+table injector
+	lineageTag: 7537a819-4c72-45a7-8b87-c65a6aaa0743
+
+	measure 'Peak pressure change' = AVERAGE(injector[change_pct])
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 4a0735a1-872c-49dd-8fc0-bf30ecb4c230
+
+	measure Torque = AVERAGE(injector[torque_nm])
+		formatString: #,0
+		lineageTag: 7d88252c-1c8f-4253-9361-9f635791de85
+
+	measure Minutes = COUNTROWS(injector)
+		formatString: #,0
+		lineageTag: 338c988c-599e-4973-b6ca-e777da624a82
+
+	measure 'Chosen cylinder' = VAR c = IF(ISFILTERED(injector[cylinder]), SELECTEDVALUE(injector[cylinder], "Cylinder 3"), "Cylinder 3") RETURN CALCULATE([Peak pressure change], injector[cylinder] = c)
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 0e6e1477-348e-42cd-b4f8-13149bd98fb0
+
+	measure 'Share of minutes' = VAR c = IF(ISFILTERED(injector[cylinder]), SELECTEDVALUE(injector[cylinder], "Cylinder 3"), "Cylinder 3") RETURN VAR n = CALCULATE(COUNTROWS(injector), injector[cylinder] = c) RETURN DIVIDE(n, CALCULATE(COUNTROWS(injector), injector[cylinder] = c, ALL(injector[bin_pct])))
+		formatString: 0%
+		lineageTag: 9bc8e086-f27d-4411-8245-6f06d52abf68
+
+	measure 'Cylinder 3, one hole' = CALCULATE([Peak pressure change], injector[kind] = "One hole blocked", injector[cylinder] = "Cylinder 3")
+		formatString: +0.0;-0.0;0.0
+		lineageTag: ef7acaca-c971-44a0-9422-6d20912085b2
+
+	measure 'Cylinder 3, two holes' = CALCULATE([Peak pressure change], injector[kind] = "Two holes blocked", injector[cylinder] = "Cylinder 3")
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 763b7e14-ac68-4e3e-94f0-5398fe30e6fb
+
+	measure 'Three cylinders' = VAR k = SELECTEDVALUE(injector[kind], "Two holes blocked") RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 246'><g font-family='Segoe UI'><style>@media (prefers-reduced-motion:no-preference){.h{transform-box:fill-box;transform-origin:50%25 100%25;animation:burn .9s ease-in-out infinite}@keyframes burn{50%25{transform:scale(.9,.82)}}}</style><text x='0' y='16' font-size='14' font-weight='600' fill='%23eaf2f6' text-anchor='start'>State: " & LOWER(k) & "</text>" & "<rect x='18' y='34' width='84' height='146' rx='6' fill='%23050b10' stroke='" & IF(CALCULATE([Peak pressure change], injector[cylinder] = "Cylinder 1", injector[kind] = k) < -3.3, "%23ff5a3c", "%239fb4c0") & "' stroke-width='2'/><rect x='22' y='140' width='76' height='36' fill='%23587079'/><path d='M22 149h76M22 157h76' stroke='%2303070b' stroke-width='2'/><g transform='translate(60 138) scale(" & FORMAT(MIN(1.02, MAX(0.15, 0.72 + 0.032 * CALCULATE([Peak pressure change], injector[cylinder] = "Cylinder 1", injector[kind] = k))), "0.00", "en-US") & ")'><path class='h' style='animation-delay:-0.3s' d='M0 0C-42 -22 -24 -50 0 -98C24 -50 42 -22 0 0' fill='%23ffb454'/><path d='M0 0C-18 -10 -10 -26 0 -50C10 -26 18 -10 0 0' fill='%23eaf2f6'/></g><text x='60' y='204' font-size='19' font-weight='600' fill='%23eaf2f6' text-anchor='middle'>" & FORMAT(CALCULATE([Peak pressure change], injector[cylinder] = "Cylinder 1", injector[kind] = k), "+0.0;-0.0;0.0") & "%25</text><text x='60' y='222' font-size='12' font-weight='400' fill='%239fb4c0' text-anchor='middle'>cylinder 1</text>" & "<rect x='138' y='34' width='84' height='146' rx='6' fill='%23050b10' stroke='" & IF(CALCULATE([Peak pressure change], injector[cylinder] = "Cylinder 2", injector[kind] = k) < -3.3, "%23ff5a3c", "%239fb4c0") & "' stroke-width='2'/><rect x='142' y='140' width='76' height='36' fill='%23587079'/><path d='M142 149h76M142 157h76' stroke='%2303070b' stroke-width='2'/><g transform='translate(180 138) scale(" & FORMAT(MIN(1.02, MAX(0.15, 0.72 + 0.032 * CALCULATE([Peak pressure change], injector[cylinder] = "Cylinder 2", injector[kind] = k))), "0.00", "en-US") & ")'><path class='h' style='animation-delay:-0.6s' d='M0 0C-42 -22 -24 -50 0 -98C24 -50 42 -22 0 0' fill='%23ffb454'/><path d='M0 0C-18 -10 -10 -26 0 -50C10 -26 18 -10 0 0' fill='%23eaf2f6'/></g><text x='180' y='204' font-size='19' font-weight='600' fill='%23eaf2f6' text-anchor='middle'>" & FORMAT(CALCULATE([Peak pressure change], injector[cylinder] = "Cylinder 2", injector[kind] = k), "+0.0;-0.0;0.0") & "%25</text><text x='180' y='222' font-size='12' font-weight='400' fill='%239fb4c0' text-anchor='middle'>cylinder 2</text>" & "<rect x='258' y='34' width='84' height='146' rx='6' fill='%23050b10' stroke='" & IF(CALCULATE([Peak pressure change], injector[cylinder] = "Cylinder 3", injector[kind] = k) < -3.3, "%23ff5a3c", "%239fb4c0") & "' stroke-width='2'/><rect x='262' y='140' width='76' height='36' fill='%23587079'/><path d='M262 149h76M262 157h76' stroke='%2303070b' stroke-width='2'/><g transform='translate(300 138) scale(" & FORMAT(MIN(1.02, MAX(0.15, 0.72 + 0.032 * CALCULATE([Peak pressure change], injector[cylinder] = "Cylinder 3", injector[kind] = k))), "0.00", "en-US") & ")'><path class='h' style='animation-delay:-0.9s' d='M0 0C-42 -22 -24 -50 0 -98C24 -50 42 -22 0 0' fill='%23ffb454'/><path d='M0 0C-18 -10 -10 -26 0 -50C10 -26 18 -10 0 0' fill='%23eaf2f6'/></g><text x='300' y='204' font-size='19' font-weight='600' fill='%23eaf2f6' text-anchor='middle'>" & FORMAT(CALCULATE([Peak pressure change], injector[cylinder] = "Cylinder 3", injector[kind] = k), "+0.0;-0.0;0.0") & "%25</text><text x='300' y='222' font-size='12' font-weight='400' fill='%239fb4c0' text-anchor='middle'>cylinder 3</text>" & "<text x='180' y='242' font-size='11' font-weight='400' fill='%239fb4c0' text-anchor='middle'>Flames exaggerate the change of peak pressure</text></g></svg>"
+		lineageTag: dfafbd50-afc2-46ac-934d-b4439b1c36fe
+		dataCategory: ImageUrl
+
+	measure Pressure = VAR k = SELECTEDVALUE(injector[kind], "Two holes blocked") RETURN CALCULATE([Peak pressure change], injector[kind] = k, injector[cylinder] = "Cylinder 3")
+		formatString: +0.0;−0.0;0.0
+		lineageTag: 5104eea6-6d0c-4727-957a-5882fd4389f0
+
+	measure 'Shown change' = VAR k = SELECTEDVALUE(injector[kind], "Two holes blocked") RETURN CALCULATE([Peak pressure change], injector[kind] = k)
+		formatString: +0.0;−0.0;0.0
+		lineageTag: 7bbe8eaf-26b0-4fc7-83c1-f94b4885e22a
+
+	measure 'Chosen kind' = SELECTEDVALUE(injector[kind], "Two holes blocked")
+		lineageTag: 8d4bb46e-fe72-45f8-b639-296f80a3478d
+
+	measure 'Finding injector' = VAR k = SELECTEDVALUE(injector[kind], "Two holes blocked") VAR v = FORMAT(ABS([Pressure]), "0.0") VAR says = SWITCH(TRUE(), k = "Normal", "With a clean injector all three cylinders stay close to their usual pressure.", k = "Other fault", "With any other fault the cylinders hardly move apart. So this sign points to the injector.", k & ": cylinder 3 loses " & v & "% peak pressure and the other two take over its work.") RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1036 32' font-family='Bahnschrift'><text x='1' y='22' font-size='19.5' fill='%23ECE4F3'>" & SUBSTITUTE(says, "%", "%25") & "</text></svg>"
+		lineageTag: 825a09c7-daba-4117-a92a-9632204a5919
+		dataCategory: ImageUrl
+
+	measure 'Card pressure' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Cylinder 3</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(FORMAT([Pressure], "+0.0;−0.0;0.0") & "%", "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("peak pressure", "%", "%25") & "</text></svg>"
+		lineageTag: fe3488a9-dd84-439b-816d-7100df911afa
+		dataCategory: ImageUrl
+
+	measure 'Card steps' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Load steps found</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(SUBSTITUTE(CALCULATE(MAX(engine_tests[first_words]), engine_tests[place] = 1), " load steps", ""), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("both blocked runs", "%", "%25") & "</text></svg>"
+		lineageTag: 7b22e5cf-70fb-478e-8f64-1f96b39a50cd
+		dataCategory: ImageUrl
+
+	measure 'Card others' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Wrong alarms</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(SUBSTITUTE(CALCULATE(MAX(engine_tests[also]), engine_tests[place] = 1), "Other parts with an alarm: ", ""), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("parts without this fault", "%", "%25") & "</text></svg>"
+		lineageTag: 76c71e35-c154-44cc-85dc-321627e50c90
+		dataCategory: ImageUrl
+
+	measure 'Filters on Injector' = VAR s = IF(ISFILTERED(injector[kind]), "State of the engine: " & IF(COUNTROWS(VALUES(injector[kind])) > 3, COUNTROWS(VALUES(injector[kind])) & " chosen", CONCATENATEX(VALUES(injector[kind]), injector[kind], ", ")) & ". ", "") & IF(ISFILTERED(injector[load]), "Load: " & IF(COUNTROWS(VALUES(injector[load])) > 3, COUNTROWS(VALUES(injector[load])) & " chosen", CONCATENATEX(VALUES(injector[load]), injector[load], ", ")) & ". ", "") & IF(ISFILTERED(injector[cylinder]), "Cylinder: " & IF(COUNTROWS(VALUES(injector[cylinder])) > 3, COUNTROWS(VALUES(injector[cylinder])) & " chosen", CONCATENATEX(VALUES(injector[cylinder]), injector[cylinder], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: 5e766888-2f6f-428c-8a56-f62496091777
+
+	column kind
+		dataType: string
+		lineageTag: a19e8005-ba12-460e-99dc-e5b628c7b0d5
+		summarizeBy: none
+		sourceColumn: kind
+
+	column run
+		dataType: string
+		lineageTag: 5573b209-f148-4f8a-aac2-8d7eddd7c196
+		summarizeBy: none
+		sourceColumn: run
+
+	column minute
+		dataType: int64
+		lineageTag: aceb43ba-1d57-4978-b08d-8541db43e57b
+		summarizeBy: none
+		sourceColumn: minute
+
+	column torque_nm
+		dataType: int64
+		lineageTag: 8de3c4f9-7d54-4b0c-8619-4e9e15979cab
+		summarizeBy: none
+		sourceColumn: torque_nm
+
+	column load
+		dataType: string
+		lineageTag: 107f21a4-e920-4d10-8e09-ea1cfbbcde02
+		summarizeBy: none
+		sourceColumn: load
+
+	column state
+		dataType: string
+		lineageTag: 12674e77-483f-43b6-86f1-840ebc705614
+		summarizeBy: none
+		sourceColumn: state
+
+	column cylinder
+		dataType: string
+		lineageTag: 3a68ef1b-a1c0-4729-9c60-ddb3acd43111
+		summarizeBy: none
+		sourceColumn: cylinder
+
+	column change_pct
+		dataType: double
+		lineageTag: ac48e94e-66de-4d27-95f4-a77f1dd0683b
+		summarizeBy: none
+		sourceColumn: change_pct
+
+	column bin_pct
+		dataType: double
+		lineageTag: ca5c16c8-7234-4a97-80d5-9ac4d27ca050
+		summarizeBy: none
+		sourceColumn: bin_pct
+
+	partition injector = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="injector"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "injector.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"kind", type text}, {"run", type text}, {"minute", Int64.Type}, {"torque_nm", Int64.Type}, {"load", type text}, {"state", type text}, {"cylinder", type text}, {"change_pct", type number}, {"bin_pct", type number}}, "en-US")
+				in
+					Typed
+

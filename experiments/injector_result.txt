@@ -1,0 +1,41 @@
+Drop of the weakest cylinder's peak pressure against its usual gap (%)
+                        run                what  drop  cylinder  limit  alarm
+        AF_Clogging_40_Load         normal part  -1.9         2   -3.3  False
+        AF_Clogging_40_Load  Air filter blocked  -1.0         2   -3.3  False
+        AF_Clogging_60_Load         normal part  -0.4         1   -3.3  False
+        AF_Clogging_60_Load  Air filter blocked  -0.4         1   -3.3  False
+        AF_Clogging_75_Load         normal part  -2.7         1   -3.0  False
+        AF_Clogging_75_Load  Air filter blocked  -1.9         1   -3.0  False
+        AF_Clogging_85_Load         normal part  -0.5         3   -3.3  False
+        AF_Clogging_85_Load  Air filter blocked  -0.5         3   -3.3  False
+         AC_Fouling_40_Load         normal part  -0.8         1   -3.3  False
+         AC_Fouling_40_Load    Air cooler dirty  -1.1         1   -3.3  False
+         AC_Fouling_60_Load         normal part  -0.9         3   -3.3  False
+         AC_Fouling_60_Load    Air cooler dirty  -0.5         3   -3.3  False
+         AC_Fouling_75_Load         normal part  -2.5         2   -3.3  False
+         AC_Fouling_75_Load    Air cooler dirty  -1.8         1   -3.3  False
+         AC_Fouling_85_Load         normal part  -1.0         2   -3.3  False
+         AC_Fouling_85_Load    Air cooler dirty  -0.0         1   -3.3  False
+Turbine_Degradation_40_Load         normal part  -0.9         2   -3.3  False
+Turbine_Degradation_40_Load        Turbine worn  -0.8         2   -3.3  False
+Turbine_Degradation_60_Load         normal part  -0.6         2   -3.3  False
+Turbine_Degradation_60_Load        Turbine worn  -0.9         3   -3.3  False
+Turbine_Degradation_85_Load         normal part  -1.3         3   -3.3  False
+Turbine_Degradation_85_Load        Turbine worn  -1.2         3   -3.3  False
+ CW_Pump_Cavitation_60_Load         normal part  -0.8         3   -3.3  False
+ CW_Pump_Cavitation_60_Load    Water pump fault  -0.3         3   -3.3  False
+ CW_Pump_Cavitation_85_Load         normal part  -0.9         1   -3.3  False
+ CW_Pump_Cavitation_85_Load    Water pump fault  -0.9         2   -3.3  False
+           one hole blocked 3000 Nm, 46 minutes  -6.1         3   -3.3   True
+           one hole blocked 4000 Nm, 50 minutes  -4.8         3   -3.3   True
+           one hole blocked 4500 Nm, 15 minutes  -5.2         3   -3.3   True
+           one hole blocked 5000 Nm, 68 minutes  -6.8         3   -3.3   True
+          two holes blocked 3000 Nm, 27 minutes -12.8         3   -3.3   True
+          two holes blocked 3500 Nm, 44 minutes -14.3         3   -3.3   True
+          two holes blocked 4000 Nm, 44 minutes -12.0         3   -3.3   True
+          two holes blocked 4500 Nm, 45 minutes -14.0         3   -3.3   True
+          two holes blocked 5000 Nm, 28 minutes -15.0         3   -3.3   True
+
+N1 injector load steps with an alarm on cylinder 3  9/9  PASS
+N2 normal parts with an alarm                       0/13  PASS
+N3 other faults called a weak cylinder              0/13  PASS

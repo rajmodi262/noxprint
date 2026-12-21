@@ -1,0 +1,29 @@
+table bench_parts
+	lineageTag: 8d3ec3f5-f656-4495-a9e9-ffb5a94fd278
+
+	measure 'Part picture' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><g font-family='Segoe UI'><defs><radialGradient id='c'><stop offset='0' stop-color='%2343d6e6' stop-opacity='.95'/><stop offset='.35' stop-color='%2343d6e6' stop-opacity='.45'/><stop offset='1' stop-color='%2343d6e6' stop-opacity='0'/></radialGradient><radialGradient id='r'><stop offset='0' stop-color='%23ff5a3c' stop-opacity='.95'/><stop offset='.35' stop-color='%23ff5a3c' stop-opacity='.45'/><stop offset='1' stop-color='%23ff5a3c' stop-opacity='0'/></radialGradient></defs><style>@media (prefers-reduced-motion:no-preference){.p{animation:p 2.4s ease-in-out infinite}@keyframes p{50%25{opacity:.35}}}</style>" & CONCATENATEX(bench_parts, "<g opacity='" & IF(bench_parts[part] IN VALUES(bench[fault]), "1", "0.15") & "'>" & bench_parts[drawing] & "</g>") & "</g></svg>"
+		lineageTag: cdfd7d14-5519-4e60-9a5b-82c185b0d1e4
+		dataCategory: ImageUrl
+
+	column part
+		dataType: string
+		lineageTag: 06ad7392-023d-44a9-9333-3d9c41b72c84
+		summarizeBy: none
+		sourceColumn: part
+
+	column drawing
+		dataType: string
+		isHidden
+		lineageTag: fcf49fd9-e71a-43f9-b462-6dcf69d54c82
+		summarizeBy: none
+		sourceColumn: drawing
+
+	partition bench_parts = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="bench_parts"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "bench_parts.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"part", type text}, {"drawing", type text}}, "en-US")
+				in
+					Typed
+

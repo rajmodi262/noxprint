@@ -1,0 +1,168 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "downtime_5",
+ "position": {
+  "x": 738,
+  "y": 204,
+  "z": 5000,
+  "width": 520,
+  "height": 44,
+  "tabOrder": 5000
+ },
+ "visual": {
+  "visualType": "slicer",
+  "drillFilterOtherVisuals": true,
+  "query": {
+   "queryState": {
+    "Values": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "hour_cost"
+          }
+         },
+         "Property": "cost_per_hour"
+        }
+       },
+       "queryRef": "hour_cost.cost_per_hour",
+       "nativeQueryRef": "cost_per_hour"
+      }
+     ]
+    }
+   }
+  },
+  "objects": {
+   "data": [
+    {
+     "properties": {
+      "mode": {
+       "expr": {
+        "Literal": {
+         "Value": "'Basic'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "orientation": {
+       "expr": {
+        "Literal": {
+         "Value": "1D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "selection": [
+    {
+     "properties": {
+      "singleSelect": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "header": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "items": [
+    {
+     "properties": {
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#EAF2F6'"
+          }
+         }
+        }
+       }
+      },
+      "background": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#16252F'"
+          }
+         }
+        }
+       }
+      },
+      "textSize": {
+       "expr": {
+        "Literal": {
+         "Value": "11D"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Cost of one hour out of service, your currency'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

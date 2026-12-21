@@ -1,0 +1,54 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["engines","families","codes","detection","parts","ship_years","ship_trend","bench","bench_parts","fleet","hour_cost","prevented","engine_tests","mtu","loss","sensor_hours","injector","new_engine","trucks","gain","check","losses","outages","puzzles","guesses","inventory","sql_steps","questions","rules","ship_gap","ship_log","months","cylinders","shares","asks","Source","Server","Folder"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table engines
+ref table families
+ref table codes
+ref table detection
+ref table parts
+ref table ship_years
+ref table ship_trend
+ref table bench
+ref table bench_parts
+ref table fleet
+ref table hour_cost
+ref table prevented
+ref table engine_tests
+ref table mtu
+ref table loss
+ref table sensor_hours
+ref table injector
+ref table new_engine
+ref table trucks
+ref table gain
+ref table check
+ref table losses
+ref table outages
+ref table puzzles
+ref table guesses
+ref table inventory
+ref table sql_steps
+ref table questions
+ref table rules
+ref table ship_gap
+ref table ship_log
+ref table months
+ref table cylinders
+ref table shares
+ref table asks
+ref table DateTableTemplate_1c9c1b1a-1cfb-483b-b04d-62f85aebb916
+ref table LocalDateTable_1ce7e6c9-a5c7-4a0a-9450-756b38d9eda7
+
+ref cultureInfo en-US
+

@@ -1,0 +1,22 @@
+fault,size,method,flagged_pct,problem,problem_no
+Nothing added,0.0,NOxPrint,1.0,Nothing wrong,0
+Nothing added,0.0,Own normal only,2.0,Nothing wrong,0
+Nothing added,0.0,Fixed limit,2.0,Nothing wrong,0
+Catalyst loses 2 points,2.0,NOxPrint,16.0,Catalyst −2 points,12
+Catalyst loses 2 points,2.0,Own normal only,4.0,Catalyst −2 points,12
+Catalyst loses 2 points,2.0,Fixed limit,3.0,Catalyst −2 points,12
+Catalyst loses 5 points,5.0,NOxPrint,57.0,Catalyst −5 points,15
+Catalyst loses 5 points,5.0,Own normal only,32.0,Catalyst −5 points,15
+Catalyst loses 5 points,5.0,Fixed limit,6.0,Catalyst −5 points,15
+Catalyst loses 10 points,10.0,NOxPrint,80.0,Catalyst −10 points,20
+Catalyst loses 10 points,10.0,Own normal only,56.0,Catalyst −10 points,20
+Catalyst loses 10 points,10.0,Fixed limit,22.0,Catalyst −10 points,20
+Sensor drifts 10 ppm per hour,10.0,NOxPrint,84.0,Drift 10 ppm/h,110
+Sensor drifts 10 ppm per hour,10.0,Own normal only,40.0,Drift 10 ppm/h,110
+Sensor drifts 10 ppm per hour,10.0,Fixed limit,17.0,Drift 10 ppm/h,110
+Sensor drifts 30 ppm per hour,30.0,NOxPrint,98.0,Drift 30 ppm/h,130
+Sensor drifts 30 ppm per hour,30.0,Own normal only,75.0,Drift 30 ppm/h,130
+Sensor drifts 30 ppm per hour,30.0,Fixed limit,52.0,Drift 30 ppm/h,130
+Sensor stuck,0.0,NOxPrint,97.0,Sensor stuck,900
+Sensor stuck,0.0,Own normal only,7.0,Sensor stuck,900
+Sensor stuck,0.0,Fixed limit,2.0,Sensor stuck,900

@@ -1,0 +1,32 @@
+165 trips, 158 trucks, 1354 hours, 4,873,830 rows
+
+By file set
+        trucks  trips  hours     rows  usable_pct  judged  idle_pct  nox_median_ppm  ratio_median  efficiency
+files                                                                                                        
+2016        44     46  412.5  1484960        54.6      39      28.0             6.8           0.2        93.7
+2018        36     41  321.1  1156004        56.2      34      32.7             9.3           0.1        95.2
+sealed      78     78  620.2  2232866        49.7      62      28.9             8.5           0.1        95.2
+
+Missing values, mean % per trip
+speed_kmh     9.60
+coolant_c     9.83
+intake_c      9.83
+boost_bar    10.17
+exhaust_c     3.60
+nox_ppm       3.54
+co2_pct       3.31
+nox_gs        3.31
+co2_gs        3.60
+power_kw     10.88
+
+Trips with time gaps: 9, with repeated seconds: 3, negative NOx rows: 317,369
+
+Rank correlation of a trip's median NOx per CO2 with
+speed_mean     -0.04
+idle_pct       -0.12
+power_mean      0.11
+exhaust_mean   -0.21
+nox_mean        0.35
+efficiency     -0.82
+cold_pct       -0.01
+hot_hours      -0.11

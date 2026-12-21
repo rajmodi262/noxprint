@@ -1,0 +1,105 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+ "name": "break_it",
+ "displayName": "Break it",
+ "displayOption": "FitToPage",
+ "height": 720,
+ "width": 1280,
+ "filterConfig": {
+  "filters": [
+   {
+    "name": "break_it_detection_fault",
+    "displayName": "Fault",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "detection"
+       }
+      },
+      "Property": "fault"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   }
+  ]
+ },
+ "objects": {
+  "background": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     },
+     "image": {
+      "image": {
+       "name": {
+        "expr": {
+         "Literal": {
+          "Value": "'xray.png'"
+         }
+        }
+       },
+       "url": {
+        "expr": {
+         "ResourcePackageItem": {
+          "PackageName": "RegisteredResources",
+          "PackageType": 1,
+          "ItemName": "xray.png"
+         }
+        }
+       },
+       "scaling": {
+        "expr": {
+         "Literal": {
+          "Value": "'Fit'"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "outspace": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

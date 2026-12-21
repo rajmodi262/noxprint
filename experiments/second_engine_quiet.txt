@@ -1,0 +1,7 @@
+Why fault-free parts alarm on the petrol engine. A second look, not a new test.
+Normal learned in one driving cycle misses the manifold pressure of the fault-free run in the other cycle by -9% to +7%, minute by minute.
+
+Normal from the first cycle only (locked test): 15 of 18 parts before the fault alarm, 17 of 18 faults found, 14 named right
+Normal from both cycles: 2 of 18 parts before the fault alarm, 17 of 18 faults found, 17 named right
+
+All parts before the fault are the first 120 s of the same cycle, so they are much alike.

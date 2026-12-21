@@ -1,0 +1,34 @@
+table asks
+	lineageTag: d7b61fdb-86f8-4be3-be05-1e189af50a5d
+
+	measure Answer = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 848 290' font-family='Bahnschrift'>" & CALCULATE(MAX(asks[picture]), asks[page] = SELECTEDVALUE(asks[page], "Ship engine")) & "</svg>"
+		lineageTag: d9f6ed45-3131-4ca0-b568-9a8d1dcee5d4
+		dataCategory: ImageUrl
+
+	column page
+		dataType: string
+		lineageTag: 0490f827-4379-4a70-803b-49d02eea7ca2
+		summarizeBy: none
+		sourceColumn: page
+
+	column no
+		dataType: int64
+		lineageTag: 14f433a4-39d6-4e93-be55-9c60ee766061
+		summarizeBy: none
+		sourceColumn: no
+
+	column picture
+		dataType: string
+		lineageTag: 77d2bf9b-39b5-4de2-87e8-095bd9ef4e72
+		summarizeBy: none
+		sourceColumn: picture
+
+	partition asks = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="asks"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "asks.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"page", type text}, {"no", Int64.Type}, {"picture", type text}}, "en-US")
+				in
+					Typed
+

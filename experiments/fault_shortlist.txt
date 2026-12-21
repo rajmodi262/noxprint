@@ -1,0 +1,48 @@
+Second marine diesel, shortlist. Made after the result was seen. Not a new test.
+
+                     fault  load  first_right  in_list  length                                                       answer
+         Compressor fouled    25        False     True       3 air cooler blocked or compressor fouled or one weak cylinder
+        Air cooler blocked    25         True     True       1                                           air cooler blocked
+       Injection too early    25        False     True       6                                                  cannot tell
+   Injector nozzle blocked    25         True     True       1                                      injector nozzle blocked
+         One weak cylinder    25        False     True       3 air cooler blocked or compressor fouled or one weak cylinder
+       Combustion too late    25        False     True       6                                                  cannot tell
+Exhaust valve closes early    25         True     True       5                                                  cannot tell
+            Cylinder leaks    25        False     True       4                                                  cannot tell
+            Turbine fouled    25        False    False       5                                                  cannot tell
+           Low compression    25         True     True       4                                                  cannot tell
+         Compressor fouled    50         True     True       1                                            compressor fouled
+        Air cooler blocked    50         True     True       3 air cooler blocked or compressor fouled or one weak cylinder
+       Injection too early    50        False     True       4                                                  cannot tell
+   Injector nozzle blocked    50         True     True       1                                      injector nozzle blocked
+         One weak cylinder    50         True     True       3 one weak cylinder or compressor fouled or air cooler blocked
+       Combustion too late    50         True     True       5                                                  cannot tell
+Exhaust valve closes early    50         True     True       4                                                  cannot tell
+            Cylinder leaks    50        False     True       5                                                  cannot tell
+            Turbine fouled    50        False    False       2                        cylinder leaks or combustion too late
+           Low compression    50         True     True       1                                              low compression
+         Compressor fouled    75         True     True       1                                            compressor fouled
+        Air cooler blocked    75         True     True       2                      air cooler blocked or compressor fouled
+       Injection too early    75        False     True       5                                                  cannot tell
+   Injector nozzle blocked    75         True     True       1                                      injector nozzle blocked
+         One weak cylinder    75         True     True       4                                                  cannot tell
+       Combustion too late    75        False     True       4                                                  cannot tell
+Exhaust valve closes early    75         True     True       5                                                  cannot tell
+            Cylinder leaks    75         True     True       3      cylinder leaks or combustion too late or turbine fouled
+            Turbine fouled    75        False     True       5                                                  cannot tell
+           Low compression    75        False     True       5                                                  cannot tell
+         Compressor fouled   100         True     True       3 compressor fouled or one weak cylinder or air cooler blocked
+        Air cooler blocked   100         True     True       3 air cooler blocked or one weak cylinder or compressor fouled
+       Injection too early   100        False     True       5                                                  cannot tell
+   Injector nozzle blocked   100         True     True       1                                      injector nozzle blocked
+         One weak cylinder   100         True     True       2                 one weak cylinder or injector nozzle blocked
+       Combustion too late   100        False     True       5                                                  cannot tell
+Exhaust valve closes early   100        False     True       5                                                  cannot tell
+            Cylinder leaks   100        False     True       5                                                  cannot tell
+            Turbine fouled   100         True     True       5                                                  cannot tell
+           Low compression   100        False    False       5                                                  cannot tell
+
+First name right            22/40   (locked test: 11/40)
+Answer given                18/40, right fault in the list 17/18, list length 1.9
+"Cannot tell"               22/40
+Faults that are too alike:  injection too early, one weak cylinder, combustion too late, exhaust valve closes early, cylinder leaks, turbine fouled, low compression

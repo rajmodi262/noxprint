@@ -1,0 +1,97 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "fleet_15",
+ "position": {
+  "x": 24,
+  "y": 274,
+  "z": 15000,
+  "width": 1232,
+  "height": 168,
+  "tabOrder": 15000
+ },
+ "visual": {
+  "visualType": "image",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "image": [
+    {
+     "properties": {
+      "sourceType": {
+       "expr": {
+        "Literal": {
+         "Value": "'imageData'"
+        }
+       }
+      },
+      "sourceField": {
+       "expr": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "trucks"
+          }
+         },
+         "Property": "Repair queue"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "imageScaling": [
+    {
+     "properties": {
+      "imageScalingType": {
+       "expr": {
+        "Literal": {
+         "Value": "'Fit'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Every repair at its place in the queue'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

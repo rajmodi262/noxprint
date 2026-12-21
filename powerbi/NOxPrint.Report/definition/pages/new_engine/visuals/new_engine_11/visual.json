@@ -1,0 +1,90 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "new_engine_11",
+ "position": {
+  "x": 456,
+  "y": 500,
+  "z": 11000,
+  "width": 368,
+  "height": 162,
+  "tabOrder": 11000
+ },
+ "visual": {
+  "visualType": "textbox",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Why the names are wrong",
+          "textStyle": {
+           "fontSize": "12pt",
+           "color": "#EAF2F6",
+           "fontWeight": "bold"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Six of the ten faults lose 19 to 48% of the power and look almost the same. The method calls most of them an early exhaust valve. Each file holds one short snapshot, and how it was made cannot be checked. A shortlist made later may say cannot tell: 17 of its 18 answers held the right fault.",
+          "textStyle": {
+           "fontSize": "11pt",
+           "color": "#9FB4C0"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Why the names are wrong'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

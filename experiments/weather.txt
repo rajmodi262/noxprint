@@ -1,0 +1,22 @@
+280 recordings, 165 with weather, 135 judged, 7 of them with an alarm and nothing added.
+
+Outside temperature, C: (-inf, 10.0]: 0 alarms in 11 trips (0%); (10.0, 25.0]: 4 alarms in 50 trips (8%); (25.0, inf]: 3 alarms in 74 trips (4%)
+  NOx level against the same family: rank correlation +0.07 (p = 0.43, 134 trips)
+Height, m: (-inf, 100.0]: 2 alarms in 46 trips (4%); (100.0, 500.0]: 5 alarms in 79 trips (6%); (500.0, inf]: 0 alarms in 10 trips (0%)
+  NOx level against the same family: rank correlation +0.01 (p = 0.90, 134 trips)
+Lowest to highest point, m: (-inf, 100.0]: 3 alarms in 59 trips (5%); (100.0, 400.0]: 2 alarms in 51 trips (4%); (400.0, inf]: 2 alarms in 25 trips (8%)
+  NOx level against the same family: rank correlation +0.06 (p = 0.46, 134 trips)
+Water in the air, g/kg: (-inf, 5.0]: 1 alarms in 25 trips (4%); (5.0, 12.0]: 3 alarms in 64 trips (5%); (12.0, inf]: 3 alarms in 46 trips (7%)
+  NOx level against the same family: rank correlation +0.05 (p = 0.58, 134 trips)
+June to August: 2 alarms in 40 trips
+December to February: 1 alarms in 8 trips
+other months: 2 alarms in 48 trips
+
+How still a real recording can be, lowest five values
+  nox_range: 0.0, 51.1, 220.5, 234.5, 276.6
+  exhaust_range: 0.0, 0.0, 0.0, 0.0, 0.0
+  co2_range: 26.0, 28.2, 30.7, 31.8, 32.2
+  exhaust_still, highest share of repeated readings with the engine running: 1.00, 1.00, 1.00, 1.00, 1.00
+  co2_still, highest share of repeated readings with the engine running: 0.02, 0.02, 0.02, 0.02, 0.01
+
+Middle value fell to under 2/3 of usual in 22%, under 1/2 in 14%, under 1/3 in 9% of trips with nothing added.

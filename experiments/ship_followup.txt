@@ -1,0 +1,62 @@
+Middle gap to the other five cylinders (C), by engine speed
+                  Cylinder_1  Cylinder_2  Cylinder_3  Cylinder_4  Cylinder_5  Cylinder_6  hours
+Engine_RPM  year                                                                               
+(400, 650]  2022        24.0         0.0       -32.0       -23.0        16.0        13.0    483
+            2023         7.0         3.0         0.0       -23.0        10.0         2.0    542
+            2024         8.0         5.0         1.0       -26.0        11.0         3.0    744
+            2025         0.0         4.0         6.0         4.0         7.0       -21.0    183
+(650, 730]  2022        27.0        -3.0       -18.0       -23.0         4.0        11.0    403
+            2023        14.0         0.0         1.0       -22.0         3.0         5.0   1186
+            2024        17.0        -1.0         0.0       -27.0         3.0         6.0    916
+            2025        -2.0         8.0        10.0         0.0         8.0       -25.0    221
+(730, 780]  2022        32.0        -4.0       -14.0       -21.0         3.0         4.0    340
+            2023        20.0        -2.0         0.0       -18.0         2.0        -2.0    396
+            2024        23.0        -1.0        -1.0       -19.0         0.0        -2.0    623
+            2025         7.0         5.0         5.0         0.0         5.0       -19.0    123
+(780, 1000] 2022        32.0        -7.0        -5.0       -22.0         1.0         2.0    359
+            2023        20.0        -3.0         3.0       -17.0        -3.0         0.0    226
+            2024        19.0        -2.0         4.0       -20.0        -3.0         3.0    300
+            2025         6.0        -2.0         6.0         2.0        -3.0       -15.0     48
+
+Average of the six cylinders and the Navy's own limit of 390 C
+      average  hottest  rounds_over_390
+year                                   
+2022    242.0    290.0              0.1
+2023    245.0    280.0              0.0
+2024    239.0    280.0              0.1
+2025    274.0    285.0              0.0
+
+Rounds where all six cylinder numbers repeat the round before: {2022: 54.0, 2023: 61.0, 2024: 54.0, 2025: 56.0} %
+Without repeated rounds, middle gap by year
+      Cylinder_1  Cylinder_2  Cylinder_3  Cylinder_4  Cylinder_5  Cylinder_6
+year                                                                        
+2022        27.0        -3.0       -18.0       -22.0         5.0         9.0
+2023        13.0         0.0         1.0       -21.0         3.0         3.0
+2024        15.0         1.0         1.0       -24.0         4.0         3.0
+2025         0.0         5.0         7.0         1.0         7.0       -22.0
+
+How much a 100-hour average moves inside one year (C)
+      Cylinder_1  Cylinder_2  Cylinder_3  Cylinder_4  Cylinder_5  Cylinder_6
+year                                                                        
+2022         3.8         2.3         7.1         2.2         4.8         3.5
+2023         2.3         1.1         1.2         2.1         2.2         1.9
+2024         4.1         1.9         2.8         4.1         3.2         3.8
+2025         2.6         2.1         1.5         1.8         2.4         2.5
+
+Hour meter: {2022: 59159.5, 2023: 61222.5, 2024: 63778.5, 2025: 65447.0}
+
+port: 5796 running rounds, 14 with numbers in the wrong columns, 44 impossible battery voltages
+      Oil_Pressure  Exhaust_Temp  Oil_Temp  rounds
+year                                              
+2021          61.0         290.0      99.0     996
+2023          65.0         300.0      95.0    2236
+2024          64.0         300.0      98.0     502
+2025          62.0         300.0      98.0     470
+
+starboard: 3285 running rounds, 2 with numbers in the wrong columns, 32 impossible battery voltages
+      Oil_Pressure  Exhaust_Temp  Oil_Temp  rounds
+year                                              
+2021          72.0         340.0      90.0     675
+2023          61.0         307.5      92.0     820
+2024          61.0         305.0      92.0     272
+2025          60.0         302.0      97.0     532

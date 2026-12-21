@@ -1,0 +1,178 @@
+table trucks
+	lineageTag: 027ed3af-f807-4cf4-b100-c77a8575e687
+
+	measure Trucks = COUNTROWS(trucks)
+		formatString: #,0
+		lineageTag: b5f8ff51-e142-4413-8620-c3be32f2e155
+
+	measure 'Repair rate' = AVERAGE(trucks[repair])
+		formatString: 0.0%
+		lineageTag: 95548faf-13d8-490f-bb32-a2b952b875aa
+
+	measure 'Repairs found' = VAR n = COUNTROWS(trucks) VAR pick = TOPN(ROUND(n * SELECTEDVALUE(check[check_pct], 5) / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) VAR hit = SUMX(pick, trucks[repair]) RETURN DIVIDE(hit, SUM(trucks[repair]))
+		formatString: 0%
+		lineageTag: ab277c3e-3e19-473f-912f-64425d25ffd7
+
+	measure 'Trucks to check' = VAR n = COUNTROWS(trucks) VAR pick = TOPN(ROUND(n * SELECTEDVALUE(check[check_pct], 5) / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) VAR hit = SUMX(pick, trucks[repair]) RETURN COUNTROWS(pick)
+		formatString: #,0
+		lineageTag: 8605b2d6-7179-4c1f-87eb-6557ac2466a4
+
+	measure 'Empty checks for each repair' = VAR n = COUNTROWS(trucks) VAR pick = TOPN(ROUND(n * SELECTEDVALUE(check[check_pct], 5) / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) VAR hit = SUMX(pick, trucks[repair]) RETURN DIVIDE(COUNTROWS(pick) - hit, hit)
+		formatString: 0
+		lineageTag: 78a46f41-267b-49d4-9473-cfc9027a85ba
+
+	measure 'Better than chance' = VAR n = COUNTROWS(trucks) VAR pick = TOPN(ROUND(n * SELECTEDVALUE(check[check_pct], 5) / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) VAR hit = SUMX(pick, trucks[repair]) RETURN DIVIDE(hit / COUNTROWS(pick), [Repair rate])
+		formatString: 0.0"x"
+		lineageTag: 32d74205-d729-414d-9cc4-a0526e8db1ef
+
+	measure 'With the score' = VAR n = COUNTROWS(trucks) VAR pick = TOPN(ROUND(n * MAX(gain[checked_pct]) / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) VAR hit = SUMX(pick, trucks[repair]) RETURN DIVIDE(hit + 0, SUM(trucks[repair]))
+		formatString: 0%
+		lineageTag: eac9c11d-74c2-4215-8d93-a062e705a152
+
+	measure 'By chance' = MAX(gain[checked_pct]) / 100
+		formatString: 0%
+		lineageTag: 8f6f0c49-c61f-40b7-aca3-e88bd7313ba2
+
+	measure 'Repair queue' = VAR pick = TOPN(ROUND(COUNTROWS(trucks) * SELECTEDVALUE(check[check_pct], 5) / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) VAR cut = MAXX(pick, trucks[place]) VAR edge = FORMAT(6 + cut * 1200 / 5045, "0") RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1232 168'><g font-family='Segoe UI'><style>@media (prefers-reduced-motion:no-preference){.w{animation:walk 4s ease-in-out infinite alternate}@keyframes walk{from{transform:translateX(0)}}}</style><rect x='0' y='24' width='" & edge & "' height='106' fill='%2343d6e6' opacity='.16'/><path d='M0 130H1212' stroke='%239fb4c0'/><g class='w' style='transform:translateX(" & edge & "px)'><path d='M0 18V134' stroke='%2343d6e6' stroke-width='3'/><path d='M0 12l8 8h-16z' fill='%2343d6e6'/></g><g stroke-linecap='round' stroke-width='11'><path stroke='%23ffb454' d='" & CONCATENATEX(FILTER(trucks, trucks[repair] = 1 && trucks[place] <= cut), "M" & FORMAT((6 + trucks[place] * 1200 / 5045), "0") & " " & (120 - trucks[lane] * 13) & "h.1", "") & "'/><path stroke='%23ff5a3c' opacity='.6' d='" & CONCATENATEX(FILTER(trucks, trucks[repair] = 1 && trucks[place] > cut), "M" & FORMAT((6 + trucks[place] * 1200 / 5045), "0") & " " & (120 - trucks[lane] * 13) & "h.1", "") & "'/></g><text x='0' y='150' font-size='13' font-weight='400' fill='%23eaf2f6' text-anchor='start'>Front of the queue: highest score</text><text x='1212' y='150' font-size='13' font-weight='400' fill='%23eaf2f6' text-anchor='end'>Back of the queue</text><text x='606' y='150' font-size='13' font-weight='400' fill='%239fb4c0' text-anchor='middle'>Each dot is one truck that needed the repair. Amber: found by checking up to the blue line. Red: missed.</text></g></svg>"
+		lineageTag: 5794ae8a-a1af-4065-ba4b-c729ac48c8f4
+		dataCategory: ImageUrl
+
+	measure Checked = VAR share = SELECTEDVALUE(shares[share], 5) VAR pick = TOPN(ROUND(COUNTROWS(trucks) * share / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) VAR hit = SUMX(pick, trucks[repair]) RETURN COUNTROWS(pick)
+		formatString: #,0
+		lineageTag: 829ba472-c7ee-406e-9e7c-c7a336358965
+
+	measure 'Found repairs' = VAR share = SELECTEDVALUE(shares[share], 5) VAR pick = TOPN(ROUND(COUNTROWS(trucks) * share / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) VAR hit = SUMX(pick, trucks[repair]) RETURN hit + 0
+		formatString: 0
+		lineageTag: deeec809-349e-4165-863a-bf6887c45e1b
+
+	measure Repairs = SUM(trucks[repair])
+		formatString: 0
+		lineageTag: d29d907d-cd40-4b80-87aa-17fafd362026
+
+	measure Picked = VAR share = SELECTEDVALUE(shares[share], 5) VAR fleet = ALLSELECTED(trucks) VAR pick = TOPN(ROUND(COUNTROWS(fleet) * share / 100, 0), fleet, trucks[score], DESC, trucks[place], ASC) RETURN COUNTROWS(INTERSECT(trucks, pick)) + 0
+		formatString: 0
+		lineageTag: 6d1bbd7b-e357-4b4c-a94d-de3dad189b89
+
+	measure 'Your choice' = VAR share = SELECTEDVALUE(shares[share], 5) VAR here = MAX(gain[checked_pct]) RETURN IF(here = ROUND(share / 4, 0) * 4, [With the score])
+		formatString: 0%
+		lineageTag: 62be9599-14d1-4114-bd20-611ffcb5389b
+
+	measure 'Share picked' = SELECTEDVALUE(shares[share], 5)
+		formatString: 0
+		lineageTag: 6e8383cf-8f19-4afc-8613-377c4d96e8c4
+
+	measure Rate = AVERAGE(trucks[repair])
+		formatString: 0.0%
+		lineageTag: 0dc801a3-2db5-4df0-9c20-bb247d190477
+
+	measure 'Rate back' = VAR f = MIN(1, [Rate] / 0.06) RETURN IF(ISBLANK([Rate]), BLANK(), "rgb(" & ROUND(44 + 199 * f, 0) & "," & ROUND(40 + 151 * f, 0) & "," & ROUND(48 + 28 * f, 0) & ")")
+		lineageTag: f7653df7-b4b2-4f59-80ba-00cc3c072d5d
+
+	measure 'Rate ink' = IF([Rate] >= 0.03, "#2C2830", "#FFFFFF")
+		lineageTag: 57224382-eba4-4325-a089-63d1c9fd923e
+
+	measure 'Card checked' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Trucks to check</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(FORMAT([Checked], "#,0"), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("of " & FORMAT(COUNTROWS(trucks), "#,0"), "%", "%25") & "</text></svg>"
+		lineageTag: 96b702ee-9e1a-4982-8451-a10627119dfa
+		dataCategory: ImageUrl
+
+	measure 'Card repairs' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Repairs found</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE([Found repairs] & " of " & [Repairs], "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE(FORMAT(DIVIDE([Found repairs], [Repairs]), "0%") & " of all repairs", "%", "%25") & "</text></svg>"
+		lineageTag: 3b6f5f84-4961-4aa9-8c7c-a3f8a0de028c
+		dataCategory: ImageUrl
+
+	measure 'Card chance' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Better than chance</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(FORMAT(DIVIDE(DIVIDE([Found repairs], [Checked]), [Rate]), "0.0") & " times", "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("repairs per check", "%", "%25") & "</text></svg>"
+		lineageTag: 79df76d5-eaaa-4e01-bd42-3460dee36478
+		dataCategory: ImageUrl
+
+	measure 'Finding trucks' = VAR share = SELECTEDVALUE(shares[share], 5) VAR says = "Check the first " & share & "%, " & FORMAT([Checked], "#,0") & " trucks, and you find " & [Found repairs] & " of " & [Repairs] & " repairs. By chance it would be " & ROUND([Repairs] * share / 100, 0) & "." RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1036 32' font-family='Bahnschrift'><text x='1' y='22' font-size='19.5' fill='%23ECE4F3'>" & SUBSTITUTE(says, "%", "%25") & "</text></svg>"
+		lineageTag: 72d3badc-5ffa-4e21-a29d-9f525a30fac9
+		dataCategory: ImageUrl
+
+	column truck
+		dataType: int64
+		lineageTag: f0ba0a35-43bb-40c8-86df-0a2be80ebf5f
+		summarizeBy: none
+		sourceColumn: truck
+
+	column score
+		dataType: double
+		lineageTag: 28a06695-fd4e-4797-b75f-2bce84318922
+		summarizeBy: none
+		sourceColumn: score
+
+	column repair
+		dataType: int64
+		lineageTag: 9590f6b2-df00-4d0d-9359-5868ab856cbd
+		summarizeBy: none
+		sourceColumn: repair
+
+	column age
+		dataType: double
+		lineageTag: 070b3e29-c36d-496b-af1b-fe0e114d9317
+		summarizeBy: none
+		sourceColumn: age
+
+	column readings
+		dataType: int64
+		lineageTag: 7e07516c-232f-45f8-8436-b5ea05289ee7
+		summarizeBy: none
+		sourceColumn: readings
+
+	column truck_type
+		dataType: string
+		lineageTag: ad0b6839-2bd4-47ff-9058-ec7357ddce97
+		summarizeBy: none
+		sourceColumn: truck_type
+
+	column place
+		dataType: int64
+		lineageTag: ab938606-9ed4-40d4-9f8f-1079c8350641
+		summarizeBy: none
+		sourceColumn: place
+
+	column tenth
+		dataType: int64
+		lineageTag: bb280257-c031-4076-ac56-d4bea1bb36a2
+		summarizeBy: none
+		sourceColumn: tenth
+
+	column hundredth
+		dataType: int64
+		lineageTag: ab248d64-446f-49d3-82fd-e81cfb22a6fb
+		summarizeBy: none
+		sourceColumn: hundredth
+
+	column age_band
+		dataType: string
+		lineageTag: b3f306ca-c14c-4e5e-b4cd-4d6636451a44
+		summarizeBy: none
+		sourceColumn: age_band
+
+	column service
+		dataType: string
+		lineageTag: 50ba346d-e1c4-4691-93a8-09357cd28c68
+		summarizeBy: none
+		sourceColumn: service
+		sortByColumn: service_no
+
+	column service_no
+		dataType: int64
+		lineageTag: 8e5a0d8c-97bf-4749-b7e7-0c85c0429882
+		summarizeBy: none
+		sourceColumn: service_no
+
+	column lane
+		dataType: int64
+		isHidden
+		lineageTag: 3a8d1a32-752e-4f9c-906b-342cf13e480f
+		summarizeBy: none
+		sourceColumn: lane
+
+	partition trucks = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="trucks"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "trucks.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"truck", Int64.Type}, {"score", type number}, {"repair", Int64.Type}, {"age", type number}, {"readings", Int64.Type}, {"truck_type", type text}, {"place", Int64.Type}, {"tenth", Int64.Type}, {"hundredth", Int64.Type}, {"age_band", type text}, {"service", type text}, {"service_no", Int64.Type}, {"lane", Int64.Type}}, "en-US")
+				in
+					Typed
+

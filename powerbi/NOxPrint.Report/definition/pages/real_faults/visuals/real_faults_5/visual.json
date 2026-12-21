@@ -1,0 +1,97 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "real_faults_5",
+ "position": {
+  "x": 840,
+  "y": 258,
+  "z": 5000,
+  "width": 416,
+  "height": 404,
+  "tabOrder": 5000
+ },
+ "visual": {
+  "visualType": "image",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "image": [
+    {
+     "properties": {
+      "sourceType": {
+       "expr": {
+        "Literal": {
+         "Value": "'imageData'"
+        }
+       }
+      },
+      "sourceField": {
+       "expr": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "bench"
+          }
+         },
+         "Property": "Strips"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "imageScaling": [
+    {
+     "properties": {
+      "imageScalingType": {
+       "expr": {
+        "Literal": {
+         "Value": "'Fit'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Thirteen test runs with the time to the alarm'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,98 @@
+table engine_tests
+	lineageTag: 33c868be-d975-4e70-abd7-fb51b9047498
+
+	measure Scoreboard = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1240 540'><g font-family='Segoe UI'>" & CONCATENATEX(engine_tests, "<g transform='translate(0 " & (0 + 60 * (RANKX(engine_tests, engine_tests[place], , ASC) - 1)) & ")'>" & engine_tests[drawing] & "</g>") & "</g></svg>"
+		lineageTag: 78a7bf71-5ac9-4a1b-8af3-c98d1e52a4e4
+		dataCategory: ImageUrl
+
+	measure 'Filters on More engines' = VAR s = IF(ISFILTERED(engine_tests[faults]), "Kind of fault: " & IF(COUNTROWS(VALUES(engine_tests[faults])) > 3, COUNTROWS(VALUES(engine_tests[faults])) & " chosen", CONCATENATEX(VALUES(engine_tests[faults]), engine_tests[faults], ", ")) & ". ", "") & IF(ISFILTERED(engine_tests[first_rule]), "First result: " & IF(COUNTROWS(VALUES(engine_tests[first_rule])) > 3, COUNTROWS(VALUES(engine_tests[first_rule])) & " chosen", CONCATENATEX(VALUES(engine_tests[first_rule]), engine_tests[first_rule], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: 1abcf4a0-8b29-4944-9d4d-0133cc29a4a2
+
+	column place
+		dataType: int64
+		lineageTag: 4d5a57d7-dee0-4e9b-8488-48767d8da1fa
+		summarizeBy: none
+		sourceColumn: place
+
+	column engine
+		dataType: string
+		lineageTag: e92c34ab-8c04-4739-b867-01c61cf0c866
+		summarizeBy: none
+		sourceColumn: engine
+
+	column about
+		dataType: string
+		lineageTag: 3cdbe450-34c3-4656-a7f1-6b5f54f52820
+		summarizeBy: none
+		sourceColumn: about
+
+	column faults
+		dataType: string
+		lineageTag: 9c8d2720-f13d-423e-9a1a-c26f434268f8
+		summarizeBy: none
+		sourceColumn: faults
+
+	column tested
+		dataType: string
+		lineageTag: 141910bc-21a1-44cd-a78d-2463e288b26a
+		summarizeBy: none
+		sourceColumn: tested
+
+	column first_pct
+		dataType: int64
+		lineageTag: 430add5f-ce55-475a-946e-6a312e7b0db6
+		summarizeBy: none
+		sourceColumn: first_pct
+
+	column first_rule
+		dataType: string
+		lineageTag: 106becd3-929f-4d1e-87e9-aff38ae07101
+		summarizeBy: none
+		sourceColumn: first_rule
+
+	column first_words
+		dataType: string
+		lineageTag: 109d2ad9-0c2b-4daa-873b-049818c90d61
+		summarizeBy: none
+		sourceColumn: first_words
+
+	column later_pct
+		dataType: double
+		lineageTag: 9fcb6e3b-2101-41c6-98a3-0a5ffd0a283d
+		summarizeBy: none
+		sourceColumn: later_pct
+
+	column later_words
+		dataType: string
+		lineageTag: 27f6ae48-eab1-4ea9-8c5d-0247137ac260
+		summarizeBy: none
+		sourceColumn: later_words
+
+	column also
+		dataType: string
+		lineageTag: c9868011-a3f8-4212-a024-47e5d2b00b10
+		summarizeBy: none
+		sourceColumn: also
+
+	column also_rule
+		dataType: string
+		lineageTag: 02ebb1a1-8d44-4434-87f6-80b8e3cb327f
+		summarizeBy: none
+		sourceColumn: also_rule
+
+	column drawing
+		dataType: string
+		isHidden
+		lineageTag: 88bb4b30-4d6e-468e-bccd-89e395230d0f
+		summarizeBy: none
+		sourceColumn: drawing
+
+	partition engine_tests = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="engine_tests"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "engine_tests.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"place", Int64.Type}, {"engine", type text}, {"about", type text}, {"faults", type text}, {"tested", type text}, {"first_pct", Int64.Type}, {"first_rule", type text}, {"first_words", type text}, {"later_pct", type number}, {"later_words", type text}, {"also", type text}, {"also_rule", type text}, {"drawing", type text}}, "en-US")
+				in
+					Typed
+

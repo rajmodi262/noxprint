@@ -1,0 +1,18 @@
+table gain
+	lineageTag: 34f75d22-2cab-4b57-8318-d33ebe4e5704
+
+	column checked_pct
+		dataType: int64
+		lineageTag: 493178db-1d71-4336-b37a-6b68fdd933a3
+		summarizeBy: none
+		sourceColumn: checked_pct
+
+	partition gain = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="gain"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "gain.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"checked_pct", Int64.Type}}, "en-US")
+				in
+					Typed
+

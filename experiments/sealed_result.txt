@@ -1,0 +1,37 @@
+data/cache/sealed.parquet (28553, 28) 61 trucks of 77
+frozen 2026-12-19T20:16:40 | 61 trucks, 15 engine families
+
+A. frozen limits, % flagged
+                          ML  own normal  fixed limit
+kind             size                               
+healthy          0.0    1.0         2.0          2.0
+less NOx removed 2.0   16.0         4.0          3.0
+                 5.0   57.0        32.0          6.0
+                 10.0  80.0        56.0         22.0
+sensor drift     10.0  84.0        40.0         17.0
+                 30.0  98.0        75.0         52.0
+sensor stuck     0.0   97.0         7.0          2.0
+
+B. every method at 5% healthy flags on these trucks
+                           ML  own normal  fixed limit
+kind             size                                
+healthy          0.0     5.0         5.0          5.0
+less NOx removed 2.0    39.0        30.0          9.0
+                 5.0    81.0        65.0         19.0
+                 10.0   91.0        86.0         43.0
+sensor drift     10.0   95.0        68.0         26.0
+                 30.0  100.0        91.0         68.0
+sensor stuck     0.0    98.0         8.0          7.0
+ML minus fixed limit (frozen limits): +51 points [+40, +62], not worse on 98% of trucks
+ML minus fixed limit (equal limits): +63 points [+51, +75], not worse on 90% of trucks
+ML minus own normal (frozen limits): +25 points [+13, +38], not worse on 72% of trucks
+ML minus own normal (equal limits): +16 points [+5, +28], not worse on 79% of trucks
+
+fault type among flagged windows, %
+ col_0             less NOx removed  sensor drift  sensor stuck
+kind                                                          
+less NOx removed              90.0          10.0           0.0
+sensor drift                   7.0          93.0           0.0
+sensor stuck                   0.0           0.0         100.0
+
+RULES  1: True  2: True  3: True (0.6%)  4: True (95%)

@@ -1,0 +1,30 @@
+rule,about,passed,what,result
+1,Trucks,1,,"Separation: 91% of pairs, 95% range 81 to 97"
+2,Trucks,1,,"Peer limit 0.5942: recalled 57% (31 of 54), comparison 2% (1 of 41)"
+3,Trucks,0,Trucks: NOx rises with the miles driven,no clear link in 53 engines
+C1,Trucks,1,,AUC 0.715 (95% range 0.676 to 0.752)
+C2,Trucks,1,,repairs among the top 5%: 3.4 times the fleet average
+C3,Trucks,0,Trucks: a truck's own past improves the score,no clear gain
+S1,Ship,0,Ship log 2022: find an added 25° (needed 80%),found 14%
+S2,Ship,1,,unchanged alarms 0%
+S3,Ship,0,Ship sensors: find an added 25° (needed 80%),found 6%
+S4,Ship,1,,unchanged alarms 0%
+G1,Ship,1,,both at least 80%
+G2,Ship,1,,both at most 10%
+S5,Ship,0,"Ship log, new method: find 25° (needed 80%)",found 38%
+S6,Ship,1,,unchanged alarms 0%
+S7,Ship,1,,"simulated +25 C found, worse year 97%"
+S8,Ship,1,,"unchanged alarms, worse year 5%"
+B1,Test engines,1,,faults found 10/13
+B2,Test engines,1,,normal parts alarm 2/13
+B3,Test engines,0,Test engine: name the right fault (needed 8),6 of 13
+U1,Test engines,1,,fault runs with an alarm 39/40
+U2,Test engines,1,,normal runs with an alarm 0/4
+U3,Test engines,0,Second engine: name the right system (needed 26),22 of 40
+U4,Test engines,0,Second engine: name the right fault,11 of 40
+N1,Test engines,1,,injector load steps with an alarm on cylinder 3 9/9
+N2,Test engines,1,,normal parts with an alarm 0/13
+N3,Test engines,1,,other faults called a weak cylinder 0/13
+L1,Test engines,1,,faults found 17/18
+L2,Test engines,0,Petrol engine: no alarm on good parts (max. 2),alarm on 16 of 19
+L3,Test engines,1,,right sensor named 14/18

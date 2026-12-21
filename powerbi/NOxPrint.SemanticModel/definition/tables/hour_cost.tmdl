@@ -1,0 +1,18 @@
+table hour_cost
+	lineageTag: 5c158157-bac7-499b-9140-7ab808334b59
+
+	column cost_per_hour
+		dataType: int64
+		lineageTag: 08ff6c91-e829-4f73-b2ec-c455a5628830
+		summarizeBy: none
+		sourceColumn: cost_per_hour
+
+	partition hour_cost = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="hour_cost"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "hour_cost.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"cost_per_hour", Int64.Type}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,42 @@
+kind,item,status,why,place
+Data,"Truck engines on the road, EPA",Used,"The only open NOx data, one reading per second",0
+Data,Damaged marine test engine,Used,13 runs with real damage and 2 with a blocked injector,1
+Data,"Second marine diesel, L6160",Used,Used with a warning: far fewer rows than its paper says,2
+Data,"Ship Gloria, main engine and generators",Used,"Real service, but no repair records",3
+Data,"Petrol test engine, Linköping",Used,18 runs with sensor errors,4
+Data,"Scania fleet, 5,045 trucks",Used,Real repairs of one unnamed part,5
+Data,Generator failures in the US,Used,"What an outage lasts, for the cost page",6
+Data,"mtu type tests, EPA",Used,Only for the normal NOx level of 16 models,7
+Data,EngineFaultDB,"Tried, then dropped","No time and no run number, so no engine has its own past",8
+Data,Running data of an mtu engine,Not used,No open data was found,9
+Data,Data of a customer,Not used,Nobody was asked for any,10
+Readings,Warm driving,Used,The catalyst works only when it is warm,0
+Readings,"Negative NOx readings, 6.5%",Used,Deleting them would raise every average,1
+Readings,Cold driving,Used,Only as a stand-in for the missing sensor before the catalyst,2
+Readings,"Impossible 1,775 °C readings",Used,Tested: without them no result changes,3
+Readings,Copied recordings,"Tried, then dropped",One truck and six recall files were in the data twice,4
+Readings,Invented decimals,"Tried, then dropped",The simulation gave itself away. All readings are now whole ppm,5
+Readings,Seconds during filter cleaning,Not used,The exhaust is far too hot to compare,6
+Readings,Seconds of analyser checks,Not used,"The sensor measures test gas, not the engine",7
+Readings,Seconds with a missing value,Not used,Nothing is filled in,8
+Methods,Own normal of each engine,Used,The main idea. Alone it finds 32% of 5-point losses,0
+Methods,Gradient boosting,Used,The frozen model: 57% on engines it had never seen,1
+Methods,Cold-Start Key,Used,Estimates how much NOx the engine makes,2
+Methods,Comparison with 146 engines,Used,Sees a fault that was there from the start,3
+Methods,Fixed limit,Used,Only to compare with: it finds 6%,4
+Methods,Random forest,"Tried, then dropped","Better in practice, 56 against 51%, but tried after the freeze",5
+Methods,First forecast,"Tried, then dropped",Worse than repeating the last half hour,6
+Methods,Gaussian process,"Tried, then dropped","47% in practice, and weak on stuck sensors",7
+Methods,Logistic regression,"Tried, then dropped",25% in practice,8
+Methods,Isolation forest,"Tried, then dropped",5% in practice: it learns without fault examples,9
+Methods,"NOx follows CO2, a feature","Tried, then dropped",Simulated losses follow CO2 too neatly,10
+Tools,Python,Used,"Loader, model, tests and the desktop app",0
+Tools,PostgreSQL,Used,"Cleans the data, feeds this report and answers 22 questions",1
+Tools,Power BI,Used,"This report. The drawings are DAX, without add-ons",2
+Tools,Blender,Used,The 3D engines,3
+Tools,GNU Octave,Used,Runs the MATLAB code,4
+Tools,Excel,Used,The cost calculator,5
+Tools,Four files at once,"Tried, then dropped",Slower: 5.9 seconds instead of 4.3 for 32 trips,6
+Tools,MATLAB itself,Not used,"The code is written for it, but has run only in Octave",7
+Tools,Cloud or internet,Not used,Every recording stays on the computer,8
+Tools,Power BI add-ons,Not used,The report works without installing anything,9

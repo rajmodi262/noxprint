@@ -1,0 +1,97 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "more_engines_5",
+ "position": {
+  "x": 24,
+  "y": 158,
+  "z": 5000,
+  "width": 1156,
+  "height": 504,
+  "tabOrder": 5000
+ },
+ "visual": {
+  "visualType": "image",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "image": [
+    {
+     "properties": {
+      "sourceType": {
+       "expr": {
+        "Literal": {
+         "Value": "'imageData'"
+        }
+       }
+      },
+      "sourceField": {
+       "expr": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "engine_tests"
+          }
+         },
+         "Property": "Scoreboard"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "imageScaling": [
+    {
+     "properties": {
+      "imageScalingType": {
+       "expr": {
+        "Literal": {
+         "Value": "'Fit'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'Results on each engine, with passes and fails'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

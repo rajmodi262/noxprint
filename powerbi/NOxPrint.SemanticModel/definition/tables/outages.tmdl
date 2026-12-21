@@ -1,0 +1,28 @@
+table outages
+	lineageTag: f66c6675-4616-4b0e-b704-2898887ab7d8
+
+	measure Failures = SUM(outages[events])
+		formatString: #,0
+		lineageTag: b504eee9-18f0-4bbc-8b26-9332178933a5
+
+	column failure
+		dataType: string
+		lineageTag: 7d73507a-3d36-4371-b799-eac42b8a84b4
+		summarizeBy: none
+		sourceColumn: failure
+
+	column events
+		dataType: int64
+		lineageTag: ab870ca1-3ce1-4198-becd-2318cffc4517
+		summarizeBy: none
+		sourceColumn: events
+
+	partition outages = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="outages"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "outages.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"failure", type text}, {"events", Int64.Type}}, "en-US")
+				in
+					Typed
+

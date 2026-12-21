@@ -1,0 +1,121 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+ "name": "smoke",
+ "displayName": "Smoke",
+ "displayOption": "FitToPage",
+ "height": 720,
+ "width": 1280,
+ "filterConfig": {
+  "filters": [
+   {
+    "name": "smoke_families_model_year",
+    "displayName": "Model year",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "families"
+       }
+      },
+      "Property": "model_year"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   },
+   {
+    "name": "smoke_engines_nox_result",
+    "displayName": "Result",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "engines"
+       }
+      },
+      "Property": "nox_result"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   }
+  ]
+ },
+ "objects": {
+  "background": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     },
+     "image": {
+      "image": {
+       "name": {
+        "expr": {
+         "Literal": {
+          "Value": "'smoke.png'"
+         }
+        }
+       },
+       "url": {
+        "expr": {
+         "ResourcePackageItem": {
+          "PackageName": "RegisteredResources",
+          "PackageType": 1,
+          "ItemName": "smoke.png"
+         }
+        }
+       },
+       "scaling": {
+        "expr": {
+         "Literal": {
+          "Value": "'Fit'"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "outspace": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

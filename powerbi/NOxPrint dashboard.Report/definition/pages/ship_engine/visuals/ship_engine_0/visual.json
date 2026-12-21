@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "ship_engine_0",
+  "position": {
+    "x": 200,
+    "y": 0,
+    "z": 0,
+    "width": 1080,
+    "height": 720,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "engineScene3D7F21A9",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cylinders"
+                    }
+                  },
+                  "Property": "no"
+                }
+              },
+              "queryRef": "cylinders.no",
+              "nativeQueryRef": "no"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ship_log"
+                    }
+                  },
+                  "Property": "Gap"
+                }
+              },
+              "queryRef": "ship_log.Gap",
+              "nativeQueryRef": "Gap"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'3D ship engine with running pistons, valves and camshaft. A click on a cylinder filters the page'"
+                }
+              }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "scene": [
+        {
+          "properties": {
+            "page": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ship'"
+                }
+              }
+            },
+            "ground": {
+              "expr": {
+                "Literal": {
+                  "Value": "'#141216'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

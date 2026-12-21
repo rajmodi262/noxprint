@@ -1,0 +1,118 @@
+table mtu
+	lineageTag: c12d8185-2d4c-4d16-9f1b-37fde72dbf28
+
+	measure 'NOx lines' = VAR p = SELECTEDVALUE(loss[points_lost], 5) VAR v = 0.7743 + p / 100 * 7.3486 RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 930 530'><g font-family='Segoe UI'><path d='M367 40V500' stroke='%23223642' stroke-dasharray='2 6'/><text x='367' y='520' font-size='13' font-weight='400' fill='%239fb4c0' text-anchor='middle'>0.5</text><path d='M481 40V500' stroke='%23223642' stroke-dasharray='2 6'/><text x='481' y='520' font-size='13' font-weight='400' fill='%239fb4c0' text-anchor='middle'>1</text><path d='M595 40V500' stroke='%23223642' stroke-dasharray='2 6'/><text x='595' y='520' font-size='13' font-weight='400' fill='%239fb4c0' text-anchor='middle'>2</text><path d='M746 40V500' stroke='%23223642' stroke-dasharray='2 6'/><text x='746' y='520' font-size='13' font-weight='400' fill='%239fb4c0' text-anchor='middle'>5</text><path d='M860 40V500' stroke='%23223642' stroke-dasharray='2 6'/><text x='860' y='520' font-size='13' font-weight='400' fill='%239fb4c0' text-anchor='middle'>10</text><path d='M395 34V500' stroke='%23ff5a3c' stroke-width='2' stroke-dasharray='6 4'/><text x='395' y='26' font-size='13' font-weight='400' fill='%23eaf2f6' text-anchor='middle'>truck limit 0.59</text>" & IF(MAX(mtu[scr]) = 1, "<circle cx='" & FORMAT(330 + 560 * LOG10(v / 0.4) / LOG10(30), "0") & "' cy='58' r='10' fill='%23ff5a3c'/><circle cx='439' cy='58' r='10' fill='none' stroke='%23eaf2f6' stroke-width='3'/>", "") & "" & CONCATENATEX(mtu, "<g transform='translate(0 " & (58 + 24 * (RANKX(mtu, mtu[place], , ASC) - 1)) & ")'>" & mtu[drawing] & "</g>") & "</g></svg>"
+		lineageTag: 3ea82042-c722-418a-8d1b-2f43430388bd
+		dataCategory: ImageUrl
+
+	measure Level = AVERAGE(mtu[g_per_kg])
+		formatString: 0.00
+		lineageTag: f527f529-a324-49c2-a518-1d0f7299483d
+
+	measure 'Card tests' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Official type tests</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(COUNTROWS(mtu), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("of new mtu engines", "%", "%25") & "</text></svg>"
+		lineageTag: b4fbe3d9-8039-43fd-8041-f2bec3784128
+		dataCategory: ImageUrl
+
+	measure 'Card lowest' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Lowest NOx level</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(FORMAT(MIN(mtu[g_per_kg]), "0.00"), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("g per kg of CO2", "%", "%25") & "</text></svg>"
+		lineageTag: bcdf8137-d81f-4bb0-9b9e-d4f95d0cee36
+		dataCategory: ImageUrl
+
+	measure 'Card above' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Above the truck limit</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(COUNTROWS(FILTER(mtu, mtu[g_per_kg] > 0.5942)) + 0 & " of " & COUNTROWS(mtu), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("limit 0.59 g per kg", "%", "%25") & "</text></svg>"
+		lineageTag: ba255caa-f701-4e5e-a4af-8701f8936aa2
+		dataCategory: ImageUrl
+
+	measure 'Finding mtu' = VAR says = "The truck limit does not fit: every mtu engine needs its own normal. Running data from mtu engines I do not have." RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1036 32' font-family='Bahnschrift'><text x='1' y='22' font-size='19.5' fill='%23ECE4F3'>" & SUBSTITUTE(says, "%", "%25") & "</text></svg>"
+		lineageTag: 1d2bc808-60e3-4894-a7b5-5525460f0178
+		dataCategory: ImageUrl
+
+	measure 'Filters on mtu engines' = VAR s = IF(ISFILTERED(mtu[series]), "Engine series: " & IF(COUNTROWS(VALUES(mtu[series])) > 3, COUNTROWS(VALUES(mtu[series])) & " chosen", CONCATENATEX(VALUES(mtu[series]), mtu[series], ", ")) & ". ", "") & IF(ISFILTERED(mtu[tier]), "Emission stage: " & IF(COUNTROWS(VALUES(mtu[tier])) > 3, COUNTROWS(VALUES(mtu[tier])) & " chosen", CONCATENATEX(VALUES(mtu[tier]), mtu[tier], ", ")) & ". ", "") & IF(ISFILTERED(loss[points_lost]), "Choose how many points the catalyst loses: " & IF(COUNTROWS(VALUES(loss[points_lost])) > 3, COUNTROWS(VALUES(loss[points_lost])) & " chosen", CONCATENATEX(VALUES(loss[points_lost]), loss[points_lost], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: 81948ea3-e944-475b-91a3-2cf5804fbaad
+
+	column model
+		dataType: string
+		lineageTag: 8bfb5dd9-214c-467e-b1c1-4b04920346f5
+		summarizeBy: none
+		sourceColumn: model
+
+	column tier
+		dataType: string
+		lineageTag: f72f96cd-a1e4-439b-8316-939fe0a9dbff
+		summarizeBy: none
+		sourceColumn: tier
+
+	column scr
+		dataType: int64
+		lineageTag: 13831493-007b-48c5-9689-f2aa1d94f173
+		summarizeBy: none
+		sourceColumn: scr
+
+	column first_year
+		dataType: int64
+		lineageTag: b27502f3-71f9-4673-8d22-ee42b938c749
+		summarizeBy: none
+		sourceColumn: first_year
+
+	column last_year
+		dataType: int64
+		lineageTag: 98160150-cf3f-4a8f-b622-be22636986a7
+		summarizeBy: none
+		sourceColumn: last_year
+
+	column tests
+		dataType: int64
+		lineageTag: 4e837f37-09f2-4749-a0c9-dc08f8ab7bc0
+		summarizeBy: none
+		sourceColumn: tests
+
+	column nox
+		dataType: double
+		lineageTag: 514bbf22-a34c-4005-9669-11ff0010afa9
+		summarizeBy: none
+		sourceColumn: nox
+
+	column co2
+		dataType: double
+		lineageTag: 75cbeb61-09bd-4eed-ab8b-b9060285a01c
+		summarizeBy: none
+		sourceColumn: co2
+
+	column g_per_kg
+		dataType: double
+		lineageTag: ad75c9ae-5aa2-44fb-bab6-69ea663ec34d
+		summarizeBy: none
+		sourceColumn: g_per_kg
+
+	column place
+		dataType: int64
+		lineageTag: ac419708-200f-4616-8bd3-6702e95cbca4
+		summarizeBy: none
+		sourceColumn: place
+
+	column series
+		dataType: string
+		lineageTag: 35134abb-d3dd-4f9c-9bb5-4860f0ce5d85
+		summarizeBy: none
+		sourceColumn: series
+
+	column drawing
+		dataType: string
+		isHidden
+		lineageTag: 32326503-23d1-47bd-9378-c960ffe33a60
+		summarizeBy: none
+		sourceColumn: drawing
+
+	column test
+		dataType: string
+		lineageTag: 7d64e368-4c67-4105-a77e-0d1163456176
+		summarizeBy: none
+		sourceColumn: test
+
+	partition mtu = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="mtu"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "mtu.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"model", type text}, {"tier", type text}, {"scr", Int64.Type}, {"first_year", Int64.Type}, {"last_year", Int64.Type}, {"tests", Int64.Type}, {"nox", type number}, {"co2", type number}, {"g_per_kg", type number}, {"place", Int64.Type}, {"series", type text}, {"drawing", type text}, {"test", type text}}, "en-US")
+				in
+					Typed
+

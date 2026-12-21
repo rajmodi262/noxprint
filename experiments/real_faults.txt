@@ -1,0 +1,26 @@
+280 trips, info sheet found for 274
+
+Engines with a stored catalyst code:
+                          file    miles  nox_pass_ratio official  level  high  status          pattern
+2014_BCEXH0729XAC__166.parquet 251662.0            1.00        P   0.20 False    none                 
+2014_BCEXH0912XAQ__170.parquet 418244.0            0.73        9   1.56  True pattern less NOx removed
+2014_BCEXH0912XAQ__171.parquet  90364.0            1.00        P   1.14  True    none                 
+
+Official NOx test (a pass ratio below 0.9 is a fail): 11 of 251 trips failed
+  above the peer limit: 64% of the failed trips, 17% of the passed ones
+  among trips above the limit, 15% failed; among trips below it, 2.0%
+  a failed trip is higher than a passed one in 86% of pairs
+  rank correlation of level and pass ratio: -0.26
+
+                                                    file  nox_pass_ratio official  level  high  status          pattern
+    FDDXH14.8EAD_2018F103__FDDXH14.8EAD_2018F103.parquet            0.88        9   0.20 False    none                 
+JVPTH12.8G01_VPT0072902__JVPTH12.8G01_VPT0072902.parquet            0.76        9   0.34 False    none                 
+  EVPTH12.8G01_VPT182450__EVPTH12.8G01_VPT182450.parquet            0.84        9   0.57 False    none                 
+  JVPTH12.8G01_VPT003775__JVPTH12.8G01_VPT003775.parquet            0.81        9   0.58 False pattern less NOx removed
+                          2011_ACEXH0408BAH__127.parquet            0.75        9   0.76  True   short                 
+  JNVXH07570SA_3NVX46035__JNVXH07570SA_3NVX46035.parquet            0.70        9   0.77  True    none                 
+  JNVXH07570SA_4NVX09807__JNVXH07570SA_4NVX09807.parquet            0.64        9   1.05  True    none                 
+                          2015_BCEXH0729XAC__175.parquet            0.73        P   1.05  True pattern less NOx removed
+                          2013_ACEXH0408BAH__154.parquet            0.00        9   1.34  True pattern less NOx removed
+                          2014_BCEXH0912XAQ__170.parquet            0.73        9   1.56  True pattern less NOx removed
+                ECEH0729XBA_197__ECEH0729XBA_197.parquet            0.87        9   9.68  True    none                 

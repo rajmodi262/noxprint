@@ -1,0 +1,113 @@
+{
+  "name": "theme.json",
+  "dataColors": [
+    "#F3BF4C",
+    "#D3D6DC",
+    "#3FD1A8",
+    "#FF6B4A",
+    "#8C8791",
+    "#6FB4E8"
+  ],
+  "background": "#221F25",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#F3BF4C",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#0C0B0D"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": "#4B4650"
+              }
+            },
+            "transparency": 0,
+            "titleSize": 14,
+            "headerSize": 12,
+            "fontFamily": "Bahnschrift"
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Available",
+            "backgroundColor": {
+              "solid": {
+                "color": "#221F25"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#2C2830"
+              }
+            },
+            "border": true,
+            "borderColor": {
+              "solid": {
+                "color": "#4B4650"
+              }
+            },
+            "transparency": 0,
+            "textSize": 11,
+            "fontFamily": "Bahnschrift"
+          },
+          {
+            "$id": "Applied",
+            "backgroundColor": {
+              "solid": {
+                "color": "#4B4650"
+              }
+            },
+            "foregroundColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "inputBoxColor": {
+              "solid": {
+                "color": "#2C2830"
+              }
+            },
+            "border": true,
+            "borderColor": {
+              "solid": {
+                "color": "#4B4650"
+              }
+            },
+            "transparency": 0,
+            "textSize": 11,
+            "fontFamily": "Bahnschrift"
+          }
+        ]
+      }
+    }
+  },
+  "textClasses": {
+    "label": {
+      "fontFace": "Bahnschrift",
+      "color": "#FFFFFF"
+    },
+    "title": {
+      "fontFace": "Bahnschrift",
+      "color": "#FFFFFF"
+    },
+    "callout": {
+      "fontFace": "Bahnschrift",
+      "color": "#FFFFFF"
+    }
+  }
+}

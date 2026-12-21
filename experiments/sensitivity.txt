@@ -1,0 +1,41 @@
+% of checks flagged, each at 5% false flags, engine families held out
+kind                       healthy less NOx removed             sensor drift       sensor stuck
+size                          0.0              2.0   5.0   10.0         10.0  30.0         0.0 
+chosen, seed 0                 5.0             18.7  50.7  62.6         78.4  87.7         89.0
+seed 1                         5.0             18.2  49.1  60.3         77.6  86.5         88.8
+seed 2                         5.0             19.9  50.8  62.6         78.7  87.6         89.7
+seed 3                         5.0             19.2  49.9  60.6         77.8  87.2         88.7
+seed 4                         5.0             18.8  49.6  60.9         78.2  87.6         90.7
+6 leaves                       5.0             14.5  46.8  59.1         76.6  90.0         86.3
+31 leaves                      5.0             19.3  50.5  64.2         77.5  85.9         89.1
+no early stopping              5.0             18.3  49.3  62.2         78.1  87.3         89.3
+25% of the training trucks     3.9             11.8  34.1  48.2         62.7  74.3         63.2
+50% of the training trucks     5.0             13.7  40.5  54.5         72.4  86.0         90.9
+75% of the training trucks     4.9             12.6  40.7  51.4         68.2  82.8         83.5
+random forest                  5.0             22.7  55.6  69.3         81.6  92.8         86.4
+Random forest minus chosen, less NOx removed 5: +4.9 points, 95% range [+1.1, +8.8]
+Random forest minus chosen, less NOx removed 10: +6.7 points, 95% range [+2.6, +10.9]
+Random forest minus chosen, sensor drift 10: +3.1 points, 95% range [+0.7, +5.5]
+Random forest minus chosen, sensor stuck 0: -2.6 points, 95% range [-8.1, +2.9]
+
+Sealed trucks: right name for the whole trip, among trips with an alarm, %
+                        mean  size
+kind             size             
+less NOx removed 2.0   100.0    27
+                 5.0   100.0    51
+                 10.0   98.0    60
+sensor drift     10.0   93.0    61
+                 30.0   98.0    61
+sensor stuck     0.0   100.0    59
+
+Sealed trucks by engine model year, % flagged
+year                    2016   2017   2018
+kind             size                     
+healthy          0.0     1.0    0.0    1.0
+less NOx removed 2.0    10.0   17.0   22.0
+                 5.0    60.0   56.0   56.0
+                 10.0   88.0   77.0   75.0
+sensor drift     10.0   84.0   83.0   84.0
+                 30.0  100.0  100.0   92.0
+sensor stuck     0.0    91.0  100.0  100.0
+Trucks: {2016: 22, 2017: 22, 2018: 17}

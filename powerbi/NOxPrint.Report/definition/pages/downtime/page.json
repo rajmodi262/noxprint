@@ -1,0 +1,137 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+ "name": "downtime",
+ "displayName": "Downtime",
+ "displayOption": "FitToPage",
+ "height": 720,
+ "width": 1280,
+ "filterConfig": {
+  "filters": [
+   {
+    "name": "downtime_fleet_generators",
+    "displayName": "Generators",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "fleet"
+       }
+      },
+      "Property": "generators"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   },
+   {
+    "name": "downtime_hour_cost_cost_per_hour",
+    "displayName": "Cost of one hour out of service, your currency",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "hour_cost"
+       }
+      },
+      "Property": "cost_per_hour"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   },
+   {
+    "name": "downtime_prevented_prevented_pct",
+    "displayName": "Failures prevented",
+    "field": {
+     "Column": {
+      "Expression": {
+       "SourceRef": {
+        "Entity": "prevented"
+       }
+      },
+      "Property": "prevented_pct"
+     }
+    },
+    "type": "Categorical",
+    "howCreated": "User"
+   }
+  ]
+ },
+ "objects": {
+  "background": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     },
+     "image": {
+      "image": {
+       "name": {
+        "expr": {
+         "Literal": {
+          "Value": "'ship_fleet.png'"
+         }
+        }
+       },
+       "url": {
+        "expr": {
+         "ResourcePackageItem": {
+          "PackageName": "RegisteredResources",
+          "PackageType": 1,
+          "ItemName": "ship_fleet.png"
+         }
+        }
+       },
+       "scaling": {
+        "expr": {
+         "Literal": {
+          "Value": "'Fit'"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "outspace": [
+   {
+    "properties": {
+     "color": {
+      "solid": {
+       "color": {
+        "expr": {
+         "Literal": {
+          "Value": "'#03070B'"
+         }
+        }
+       }
+      }
+     },
+     "transparency": {
+      "expr": {
+       "Literal": {
+        "Value": "0D"
+       }
+      }
+     }
+    }
+   }
+  ]
+ }
+}

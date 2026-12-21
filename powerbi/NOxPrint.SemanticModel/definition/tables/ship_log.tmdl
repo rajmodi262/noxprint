@@ -1,0 +1,96 @@
+table ship_log
+	lineageTag: eb9d074b-3c53-4cae-be0e-3ccc81a5a65b
+
+	measure Gap = MEDIAN(ship_log[gap_c])
+		formatString: +0;−0;0
+		lineageTag: f8f27c65-6856-4399-955a-42e0dfe272f3
+
+	measure Rounds = DISTINCTCOUNT(ship_log[round])
+		formatString: #,0
+		lineageTag: a10c18ce-abf4-43ab-a923-58725ba205ce
+
+	measure 'Widest gap' = MAXX(ADDCOLUMNS(FILTER(VALUES(cylinders[no]), NOT ISBLANK([Gap])), "g", [Gap]), ABS([g]))
+		formatString: 0
+		lineageTag: 252c1fdb-f37a-482f-b098-7313362f09bb
+
+	measure 'Rounds far off' = DIVIDE(CALCULATE([Rounds], FILTER(ship_log, ABS(ship_log[gap_c]) >= 25)), [Rounds])
+		formatString: 0%
+		lineageTag: fbbe8f68-d9f6-4475-8f4c-45af9261ccc7
+
+	measure 'Gap back' = VAR g = [Gap] VAR f = MIN(1, ABS(g) / 25) VAR warm = g > 0 RETURN IF(ISBLANK(g), BLANK(), "rgb(" & ROUND(44 + f * (IF(warm, 243, 90) - 44), 0) & "," & ROUND(40 + f * (IF(warm, 191, 170) - 40), 0) & "," & ROUND(48 + f * (IF(warm, 76, 230) - 48), 0) & ")")
+		lineageTag: cb176659-77a0-4c07-ac91-3b9f044b9176
+
+	measure 'Gap ink' = IF([Gap] >= 13, "#2C2830", "#FFFFFF")
+		lineageTag: 31ffb707-b085-4e4a-acf6-4b599bd0ac09
+
+	measure Finding = VAR t = ADDCOLUMNS(FILTER(VALUES(cylinders[no]), NOT ISBLANK([Gap])), "g", [Gap]) VAR hot = TOPN(1, t, [g], DESC) VAR cold = TOPN(1, t, [g], ASC) VAR h = MAXX(hot, [g]) VAR c = MINX(cold, [g]) VAR says = IF(COUNTROWS(t) = 1, "Cylinder " & MAXX(t, cylinders[no]) & " runs " & FORMAT(ABS(h), "0") & "° " & IF(h >= 0, "hotter", "cooler") & " than the other five.", "Cylinder " & MAXX(hot, cylinders[no]) & " runs " & FORMAT(h, "0") & "° hotter than the others, cylinder " & MINX(cold, cylinders[no]) & " runs " & FORMAT(-c, "0") & "° cooler. The cause is not known.") RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1036 32' font-family='Bahnschrift'><text x='1' y='22' font-size='19.5' fill='%23ECE4F3'>" & SUBSTITUTE(says, "%", "%25") & "</text></svg>"
+		lineageTag: 07462bc0-a01a-4d40-b772-8c2988216cce
+		dataCategory: ImageUrl
+
+	measure 'Card rounds' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Rounds checked</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(FORMAT([Rounds], "#,0"), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("one round each hour", "%", "%25") & "</text></svg>"
+		lineageTag: d6ca369c-7f92-4f8e-89f4-eedb163b87b5
+		dataCategory: ImageUrl
+
+	measure 'Card widest' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Widest cylinder gap</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(FORMAT([Widest gap], "0") & "°C", "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("against the other five", "%", "%25") & "</text></svg>"
+		lineageTag: b67e8cfc-0d44-4abb-8878-1e54d886c803
+		dataCategory: ImageUrl
+
+	measure 'Card far' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Far off, 25° or more</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(FORMAT([Rounds far off], "0%"), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("of the rounds", "%", "%25") & "</text></svg>"
+		lineageTag: a1ad9fd7-95f5-4005-ba05-42a2dd9d6dee
+		dataCategory: ImageUrl
+
+	column round
+		dataType: int64
+		lineageTag: ca5e8579-c376-438f-a9cb-a9f4078cd492
+		summarizeBy: none
+		sourceColumn: round
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 93b5cd25-db6d-4ba1-8825-61af80773cf8
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column no
+		dataType: int64
+		lineageTag: a0d3a81a-78b8-4936-b69e-f6b78e6da48c
+		summarizeBy: none
+		sourceColumn: no
+
+	column temp_c
+		dataType: double
+		lineageTag: a989707d-8019-461f-b7d9-82f1143c6cca
+		summarizeBy: none
+		sourceColumn: temp_c
+
+	column gap_c
+		dataType: double
+		lineageTag: 722678eb-4143-437b-a622-76ec353934b4
+		summarizeBy: none
+		sourceColumn: gap_c
+
+	column speed
+		dataType: string
+		lineageTag: 9aecff42-98dd-4b40-8678-90c720911c14
+		summarizeBy: none
+		sourceColumn: speed
+		sortByColumn: speed_no
+
+	column speed_no
+		dataType: int64
+		lineageTag: b42f61e6-b7c3-489e-8cc2-f449377014ef
+		summarizeBy: none
+		sourceColumn: speed_no
+
+	partition ship_log = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="ship_log"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "ship_log.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"round", Int64.Type}, {"month", type date}, {"no", Int64.Type}, {"temp_c", type number}, {"gap_c", type number}, {"speed", type text}, {"speed_no", Int64.Type}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,97 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "sql_4",
+ "position": {
+  "x": 536,
+  "y": 162,
+  "z": 4000,
+  "width": 720,
+  "height": 500,
+  "tabOrder": 4000
+ },
+ "visual": {
+  "visualType": "image",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "image": [
+    {
+     "properties": {
+      "sourceType": {
+       "expr": {
+        "Literal": {
+         "Value": "'imageData'"
+        }
+       }
+      },
+      "sourceField": {
+       "expr": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "questions"
+          }
+         },
+         "Property": "Query"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "imageScaling": [
+    {
+     "properties": {
+      "imageScalingType": {
+       "expr": {
+        "Literal": {
+         "Value": "'Fit'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'The SQL of the chosen question and its answer'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

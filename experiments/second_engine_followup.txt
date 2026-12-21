@@ -1,0 +1,25 @@
+Second look: each run gets its own normal from its first 100 s
+
+                      fault  added  alarm  seconds                       named  measured
+Intercooler pressure sensor    -15   True     51.0 Intercooler pressure sensor     -14.7
+Intercooler pressure sensor    -10   True     45.0 Intercooler pressure sensor      -9.7
+Intercooler pressure sensor     -5   True     44.0 Intercooler pressure sensor      -4.7
+Intercooler pressure sensor      5   True     46.0 Intercooler pressure sensor       4.7
+Intercooler pressure sensor     10   True     45.0 Intercooler pressure sensor       9.4
+Intercooler pressure sensor     15   True     52.0 Intercooler pressure sensor      14.3
+   Manifold pressure sensor    -15   True     51.0    Manifold pressure sensor     -16.0
+   Manifold pressure sensor    -10   True     51.0    Manifold pressure sensor     -14.5
+   Manifold pressure sensor     -5   True    278.0    Manifold pressure sensor      -5.6
+   Manifold pressure sensor      5  False      NaN                    no alarm       1.6
+   Manifold pressure sensor     10   True     53.0    Manifold pressure sensor       7.3
+   Manifold pressure sensor     15   True     44.0    Manifold pressure sensor      13.6
+            Air flow sensor    -15   True    241.0             Air flow sensor     -12.2
+            Air flow sensor    -10   True    272.0             Air flow sensor      -7.2
+            Air flow sensor     -5  False      NaN                    no alarm      -3.6
+            Air flow sensor      5   True    497.0             Air flow sensor       7.2
+            Air flow sensor     10   True    438.0             Air flow sensor      10.9
+            Air flow sensor     15   True     46.0             Air flow sensor      13.9
+
+Limits: Air flow sensor 14.7%, Manifold pressure sensor 9.4%, Intercooler pressure sensor 2.6%
+Found 16/18, named right 16/18, the fault-free run alarms: False (only one such run)
+Middle time to alarm: 51 s

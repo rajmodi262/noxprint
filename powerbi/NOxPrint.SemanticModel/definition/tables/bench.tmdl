@@ -1,0 +1,119 @@
+table bench
+	lineageTag: 3d4b931d-1ae0-460a-9536-4362afadabff
+
+	measure Strips = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 510 490'><g font-family='Segoe UI'><text x='4' y='18' font-size='14' font-weight='400' fill='%239fb4c0' text-anchor='start'>Run and engine load</text><text x='234' y='18' font-size='14' font-weight='400' fill='%239fb4c0' text-anchor='end'>Normal</text><text x='246' y='18' font-size='14' font-weight='400' fill='%239fb4c0' text-anchor='start'>Fault running</text><text x='500' y='18' font-size='14' font-weight='400' fill='%239fb4c0' text-anchor='end'>Alarm after</text><path d='M240 26V482' stroke='%23eaf2f6' stroke-dasharray='3 5'/>" & CONCATENATEX(bench, "<g transform='translate(0 " & (34 + 34 * (RANKX(bench, bench[run], , ASC) - 1)) & ")'>" & bench[strip] & "</g>") & "</g></svg>"
+		lineageTag: f6f78a50-3b52-45b9-8291-d5fd2a83f8c7
+		dataCategory: ImageUrl
+
+	measure 'Fault alarms' = SUM(bench[alarm])
+		formatString: 0
+		lineageTag: 241ecd48-deb2-4551-9d82-7abe33fb5c05
+
+	measure 'Fault runs' = COUNTROWS(bench)
+		formatString: 0
+		lineageTag: 7d45cd37-95c8-4c1c-930c-edb82dfb0ce3
+
+	measure 'Right name' = SUM(bench[named_right])
+		formatString: 0
+		lineageTag: 949d131c-f2ca-4ca9-95ac-113c733abea3
+
+	measure 'Wrong name' = SUM(bench[alarm]) - SUM(bench[named_right])
+		formatString: 0
+		lineageTag: 464b6f99-eb4b-40c2-8b7b-a02e7d797ddc
+
+	measure Missed = COUNTROWS(bench) - SUM(bench[alarm])
+		formatString: 0
+		lineageTag: 072ecf67-6a51-4de9-8247-3c413e20b0f2
+
+	measure 'Run result' = IF(COUNTROWS(bench) > 0, IF(SUM(bench[alarm]) = 0, "missed", AVERAGE(bench[minutes_to_alarm]) & " min"))
+		lineageTag: 05120b72-49b4-4b8b-b208-e98c14d3657d
+
+	measure 'Run back' = IF(COUNTROWS(bench) > 0, IF(SUM(bench[alarm]) = 0, "#D9513A", IF(SUM(bench[named_right]) = 1, "#1E9E7C", "#55505A")))
+		lineageTag: 3a264ca5-1ffc-4fc2-9d6d-b104283b88df
+
+	measure 'Run ink' = "#FFFFFF"
+		lineageTag: 95441389-06d3-4d4a-85c5-3a57e4d8706b
+
+	measure 'Card found' = VAR n = COUNTROWS(bench) RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Damage found</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE([Fault alarms] & " of " & n, "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("runs raised an alarm", "%", "%25") & "</text></svg>"
+		lineageTag: bde5a87e-2c91-44c8-a5fb-6ec7129ed96a
+		dataCategory: ImageUrl
+
+	measure 'Card named' = VAR n = COUNTROWS(bench) RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Right part named</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE([Right name] & " of " & n, "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("at the first try", "%", "%25") & "</text></svg>"
+		lineageTag: fb9d6825-8ca1-4acd-a016-1f3091eaee98
+		dataCategory: ImageUrl
+
+	measure 'Card normal' = VAR n = COUNTROWS(bench) RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>False alarms</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE(SUM(bench[false_alarm]) & " of " & n, "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("runs without damage", "%", "%25") & "</text></svg>"
+		lineageTag: 421478ef-7330-4e61-84f6-6f8d78ef3cb7
+		dataCategory: ImageUrl
+
+	measure 'Finding faults' = VAR n = COUNTROWS(bench) VAR says = "Real damage raised an alarm in " & [Fault alarms] & " of " & n & " runs. The right part was named in only " & [Right name] & ": naming needs more work." RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1036 32' font-family='Bahnschrift'><text x='1' y='22' font-size='19.5' fill='%23ECE4F3'>" & SUBSTITUTE(says, "%", "%25") & "</text></svg>"
+		lineageTag: 4001dc70-d857-4ffd-9ea8-d0523f6a4e65
+		dataCategory: ImageUrl
+
+	measure 'Filters on Real faults' = VAR s = IF(ISFILTERED(bench[fault]), "Choose a fault: " & IF(COUNTROWS(VALUES(bench[fault])) > 3, COUNTROWS(VALUES(bench[fault])) & " chosen", CONCATENATEX(VALUES(bench[fault]), bench[fault], ", ")) & ". ", "") & IF(ISFILTERED(bench[load]), "Engine load: " & IF(COUNTROWS(VALUES(bench[load])) > 3, COUNTROWS(VALUES(bench[load])) & " chosen", CONCATENATEX(VALUES(bench[load]), bench[load], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: f3976d2a-5897-4afa-b4e8-3d6ea1df69b2
+
+	column run
+		dataType: int64
+		lineageTag: 0af3528c-6849-461e-9543-f3b8e956d136
+		summarizeBy: none
+		sourceColumn: run
+
+	column fault
+		dataType: string
+		lineageTag: be4803dc-2c9d-4f05-8d66-d3748fceff32
+		summarizeBy: none
+		sourceColumn: fault
+
+	column load
+		dataType: string
+		lineageTag: 53eb8fde-f825-4b33-8ae9-7c12d7c5c2c1
+		summarizeBy: none
+		sourceColumn: load
+
+	column load_pct
+		dataType: int64
+		lineageTag: 13685b3e-4f87-442a-a30a-f1907bccd949
+		summarizeBy: none
+		sourceColumn: load_pct
+
+	column alarm
+		dataType: int64
+		lineageTag: 9fd420fd-8aa5-498a-9986-b1e37bade242
+		summarizeBy: none
+		sourceColumn: alarm
+
+	column false_alarm
+		dataType: int64
+		lineageTag: 5b8ae877-abda-474e-bb97-029deb668a83
+		summarizeBy: none
+		sourceColumn: false_alarm
+
+	column named_right
+		dataType: int64
+		lineageTag: 7bad1ace-3b2a-40ed-acc2-363c9e50f1c3
+		summarizeBy: none
+		sourceColumn: named_right
+
+	column minutes_to_alarm
+		dataType: double
+		lineageTag: ff1cafb7-7c4d-4b1b-af22-371d08238b2e
+		summarizeBy: none
+		sourceColumn: minutes_to_alarm
+
+	column strip
+		dataType: string
+		isHidden
+		lineageTag: 7ac7d6f6-d869-414a-a34b-b10c1ed698d8
+		summarizeBy: none
+		sourceColumn: strip
+
+	partition bench = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="bench"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "bench.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"run", Int64.Type}, {"fault", type text}, {"load", type text}, {"load_pct", Int64.Type}, {"alarm", Int64.Type}, {"false_alarm", Int64.Type}, {"named_right", Int64.Type}, {"minutes_to_alarm", type number}, {"strip", type text}}, "en-US")
+				in
+					Typed
+

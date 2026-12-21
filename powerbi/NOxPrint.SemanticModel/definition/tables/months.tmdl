@@ -1,0 +1,34 @@
+table months
+	lineageTag: 045921cf-61e5-47e2-81d0-de14353af8a2
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 2d3c4f5d-dcf3-47a4-9e8b-6059191c5d3f
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: eeaa2657-7927-49bd-83d9-0dcff5ddfa20
+			defaultHierarchy: LocalDateTable_1ce7e6c9-a5c7-4a0a-9450-756b38d9eda7.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		lineageTag: 1fbf84ee-8ed1-4739-a600-a8ba3a23db7c
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition months = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="months"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "months.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"month", type date}, {"year", Int64.Type}}, "en-US")
+				in
+					Typed
+

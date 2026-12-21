@@ -1,0 +1,43 @@
+{
+ "frozen_at": "2026-12-19T20:16:40",
+ "trained_on": "2018 + 2016, 73 trucks",
+ "columns": [
+  "lvl_med",
+  "lvl_lo",
+  "lvl_hi",
+  "own_med",
+  "own_lo",
+  "own_hi",
+  "own_z",
+  "loss_med",
+  "loss_lo",
+  "floor",
+  "floor_own",
+  "floor_slope",
+  "loss_slope",
+  "same_max",
+  "same_med",
+  "spread_own",
+  "exhaust",
+  "exhaust_own",
+  "load_own",
+  "ref"
+ ],
+ "limits": {
+  "ML": 0.9364427806774673,
+  "own normal": 1.0340454776159886,
+  "fixed limit": -0.40976616186834797
+ },
+ "rules": {
+  "1 gain": "less NOx removed, 5 points: ML minus fixed limit >= 10 points and 95% range above 0",
+  "2 trucks": "ML not worse than fixed limit on >= 60% of trucks",
+  "3 false flags": "healthy windows flagged at the frozen limit <= 10% on average",
+  "4 type": "correct fault type among flagged windows, average of 3 types >= 70%"
+ },
+ "sha256": {
+  "models/noxprint.joblib": "b66c84e42a003210",
+  "src/noxprint/features.py": "0af9c7ba4bac7b43",
+  "src/noxprint/method.py": "baf5a87a4131c535",
+  "src/noxprint/coldkey.py": "ca8ab3549a834df0"
+ }
+}

@@ -1,0 +1,62 @@
+table sql_steps
+	lineageTag: ddb977bf-a893-4576-b6fa-f5c22340aa8a
+
+	measure Cleaning = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 570'><g font-family='Segoe UI'><style>@media (prefers-reduced-motion:no-preference){.go{animation:go 3s linear infinite}@keyframes go{from{transform:translateX(0)}to{transform:translateX(470px)}}}</style>" & CONCATENATEX(sql_steps, VAR w = ROUND(480 * DIVIDE(sql_steps[rows_out], sql_steps[rows_in]), 0) VAR c = IF(sql_steps[rows_less] = 0, "%239fb4c0", IF(sql_steps[what] = "Dropped", "%23ff5a3c", "%23ffb454")) RETURN "<g transform='translate(0 " & (sql_steps[step] - 1) * 80 + 8 & ")'><text x='0' y='14' font-size='15' font-weight='600' fill='%23eaf2f6' text-anchor='start'>" & sql_steps[data] & "</text><text x='480' y='14' font-size='13' font-weight='400' fill='%23eaf2f6' text-anchor='end'>" & FORMAT(sql_steps[rows_in], "#,0") & " rows in, " & FORMAT(sql_steps[rows_out], "#,0") & " out</text><rect y='24' width='480' height='12' rx='3' fill='" & c & "' opacity='.75'/><rect y='24' width='" & w & "' height='12' rx='3' fill='%2343d6e6'/><svg width='" & w & "' height='60'><circle class='go' cx='5' cy='30' r='3' fill='%23eaf2f6' style='animation-delay:-" & sql_steps[step] * 0.4 & "s'/></svg><text x='0' y='54' font-size='12' font-weight='400' fill='%239fb4c0' text-anchor='start'>" & sql_steps[what] & ": " & LOWER(LEFT(sql_steps[why], 1)) & MID(sql_steps[why], 2, 200) & "</text></g>", "", sql_steps[step]) & "</g></svg>"
+		lineageTag: 822e7a09-2f09-4135-8cc5-bcac7a4c3e11
+		dataCategory: ImageUrl
+
+	measure 'Finding SQL' = VAR n = COUNTROWS(sql_steps) VAR says = IF(n = 1, MAX(sql_steps[data]) & ": " & FORMAT(SUM(sql_steps[rows_in]), "#,0") & " rows in, " & FORMAT(SUM(sql_steps[rows_out]), "#,0") & " rows out. " & MAX(sql_steps[why]) & ".", "PostgreSQL cleans the raw files. No row disappears without a written reason.") RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1036 32' font-family='Bahnschrift'><text x='1' y='22' font-size='19.5' fill='%23ECE4F3'>" & SUBSTITUTE(says, "%", "%25") & "</text></svg>"
+		lineageTag: 379458d4-13e5-47de-8a59-9a8d8b0912da
+		dataCategory: ImageUrl
+
+	column step
+		dataType: int64
+		lineageTag: 47d53b8b-bddc-436f-b50d-3eff55760bcd
+		summarizeBy: none
+		sourceColumn: step
+
+	column data
+		dataType: string
+		lineageTag: 319f4d07-d572-443e-a0d3-aa4e4d73d434
+		summarizeBy: none
+		sourceColumn: data
+
+	column rows_in
+		dataType: int64
+		lineageTag: c0eb7007-219e-47b1-abad-d74c37e64975
+		summarizeBy: none
+		sourceColumn: rows_in
+
+	column rows_out
+		dataType: int64
+		lineageTag: 06099077-9bb5-49cb-b5d6-8cc0cf4f84d2
+		summarizeBy: none
+		sourceColumn: rows_out
+
+	column rows_less
+		dataType: int64
+		lineageTag: 88b7639f-f720-443a-a62e-a3663d29bd38
+		summarizeBy: none
+		sourceColumn: rows_less
+
+	column what
+		dataType: string
+		lineageTag: 2222cf14-3c92-4f89-940c-5a5d166ead3e
+		summarizeBy: none
+		sourceColumn: what
+
+	column why
+		dataType: string
+		lineageTag: 36adf57f-44a8-4bec-b0e6-cffd97152570
+		summarizeBy: none
+		sourceColumn: why
+
+	partition sql_steps = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="sql_steps"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "sql_steps.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"step", Int64.Type}, {"data", type text}, {"rows_in", Int64.Type}, {"rows_out", Int64.Type}, {"rows_less", Int64.Type}, {"what", type text}, {"why", type text}}, "en-US")
+				in
+					Typed
+

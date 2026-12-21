@@ -1,0 +1,70 @@
+table rules
+	lineageTag: 1b53360d-2d08-4504-830e-f4cad7a6c312
+
+	measure 'Rules passed' = SUM(rules[passed]) + 0
+		formatString: 0
+		lineageTag: 97d7ef1e-71e6-453d-9d57-51df21961740
+
+	measure 'Rules failed' = COUNTROWS(rules) - SUM(rules[passed])
+		formatString: 0
+		lineageTag: 4efd2a31-fee6-438f-bdbf-bc8911c12980
+
+	measure 'Card passed' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Passed</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE([Rules passed] & " of " & COUNTROWS(rules), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("rules", "%", "%25") & "</text></svg>"
+		lineageTag: 514d9587-3518-4e7c-88b7-b23c6122d9fa
+		dataCategory: ImageUrl
+
+	measure 'Card failed' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Failed</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE([Rules failed] & " of " & COUNTROWS(rules), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("and I show them all", "%", "%25") & "</text></svg>"
+		lineageTag: 11cfc089-301d-4e82-964c-545859c83762
+		dataCategory: ImageUrl
+
+	measure 'Card locked' = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 188 92' font-family='Bahnschrift'><rect width='4' height='92' fill='%23F3BF4C'/><text x='14' y='23' font-size='14.5' fill='%23BDB8C2'>Written before</text><text x='13' y='58' font-size='33' font-weight='700' fill='%23F3BF4C'>" & SUBSTITUTE("all " & COUNTROWS(rules), "%", "%25") & "</text><text x='14' y='80' font-size='13.5' fill='%23BDB8C2'>" & SUBSTITUTE("no rule changed later", "%", "%25") & "</text></svg>"
+		lineageTag: ad419e80-2f14-4d41-97e3-3b94cc7b812c
+		dataCategory: ImageUrl
+
+	measure 'Finding proof' = VAR says = "I wrote " & COUNTROWS(rules) & " pass marks before I saw the results. " & [Rules passed] & " were passed, " & [Rules failed] & " failed." RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1036 32' font-family='Bahnschrift'><text x='1' y='22' font-size='19.5' fill='%23ECE4F3'>" & SUBSTITUTE(says, "%", "%25") & "</text></svg>"
+		lineageTag: f0c103f0-032f-4343-8e71-b24f03b036a0
+		dataCategory: ImageUrl
+
+	measure 'Failed list' = VAR bad = FILTER(rules, rules[passed] = 0) RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 424 594' font-family='Bahnschrift'><text x='20' y='34' font-size='18' font-weight='700' fill='%23FFFFFF'>" & IF(COUNTROWS(bad) > 0, "What did not work", "This rule was passed") & "</text>" & CONCATENATEX(bad, VAR i = RANKX(bad, rules[about] & rules[rule], , ASC) RETURN "<circle cx='27' cy='" & (10 + 59 * i) & "' r='6' fill='%23FF5A2B'/><text x='46' y='" & (10 + 59 * i) & "' font-size='15.5' fill='%23FFFFFF'>" & SUBSTITUTE(rules[what], "%", "%25") & "</text><text x='46' y='" & (31 + 59 * i) & "' font-size='15' fill='%23FFA27A'>" & SUBSTITUTE(rules[result], "%", "%25") & "</text>") & IF(COUNTROWS(bad) = 0, "<text x='20' y='70' font-size='15.5' fill='%23DCE5F3'>" & SUBSTITUTE(MAX(rules[result]), "%", "%25") & "</text>") & "</svg>"
+		lineageTag: 0ca75af6-b007-483a-9644-7c57d7bcf39c
+		dataCategory: ImageUrl
+
+	column rule
+		dataType: string
+		lineageTag: 9fefb5e9-8fad-4e07-a00e-13f5bf08d59b
+		summarizeBy: none
+		sourceColumn: rule
+
+	column about
+		dataType: string
+		lineageTag: 5a4e3b30-cc82-4655-9964-6cfdc9e40f42
+		summarizeBy: none
+		sourceColumn: about
+
+	column passed
+		dataType: int64
+		lineageTag: c64eca6f-2c48-4a06-b495-2d99f38f3bc9
+		summarizeBy: none
+		sourceColumn: passed
+
+	column what
+		dataType: string
+		lineageTag: 9f8e93f6-1b13-4668-af4b-23738ee8b6fb
+		summarizeBy: none
+		sourceColumn: what
+
+	column result
+		dataType: string
+		lineageTag: 481fa25a-9395-4d2d-ae28-637bdb4f27c3
+		summarizeBy: none
+		sourceColumn: result
+
+	partition rules = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="rules"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "rules.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"rule", type text}, {"about", type text}, {"passed", Int64.Type}, {"what", type text}, {"result", type text}}, "en-US")
+				in
+					Typed
+

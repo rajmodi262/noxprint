@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "workshop",
+  "displayName": "Workshop",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#141216'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#141216'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "workshop_trucks_service",
+        "displayName": "Time in service, steps",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "trucks"
+              }
+            },
+            "Property": "service"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "workshop_trucks_truck_type",
+        "displayName": "Truck type",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "trucks"
+              }
+            },
+            "Property": "truck_type"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "workshop_0",
+      "target": "workshop_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "workshop_0",
+      "target": "workshop_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "workshop_16",
+      "target": "workshop_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "workshop_16",
+      "target": "workshop_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "workshop_17",
+      "target": "workshop_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "workshop_17",
+      "target": "workshop_7",
+      "type": "NoFilter"
+    }
+  ]
+}

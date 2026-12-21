@@ -1,0 +1,26 @@
+The frozen model on 61 sealed trucks, with faults that the first tests left out. Mean of trucks.
+The trips had been opened before, so this is not a new test. The published limit is 0.936.
+
+                                               checks flagged %  trucks with alarm %  said catalyst %  said drift %  said stuck %  lasting drop to 2/3 %  flagged at 0.90 %  flagged at 0.97 %
+case                                                                                                                                                                                          
+nothing added                                                 1                    7               98             2             0                      7                  2                  0
+loss of 5 points                                             57                   84               91             9             0                      0                 69                 35
+loss of 10 points                                            80                   98               91             9             0                      0                 87                 60
+loss of 15 points                                            82                   97               87            13             0                      0                 88                 51
+loss of 20 points                                            73                   93               73            27             0                      0                 85                 36
+loss of 5 points, strongest when cool                        57                   84               91             9             0                      0                 67                 34
+loss of 10 points, strongest when cool                       80                   98               92             8             0                      0                 86                 59
+loss of 10 points, on and off every 10 min                   13                   48               87            13             0                      0                 19                  5
+loss of 10 points, 5 min in every 30                          2                    8               87            13             0                      4                  3                  0
+sensor sinks by 10% an hour                                   0                    5               62            38             0                     12                  1                  0
+dead sensor that flickers by 2 ppm                            6                    8              100             0             0                     19                 21                  2
+loss of 10 points and sensor reads 20% low                   72                   93               92             8             0                      0                 81                 52
+loss of 10 points and sensor reads 50% low                   40                   72               92             8             0                      2                 51                 20
+loss of 10 points and drift of 30 ppm an hour                89                  100                5            95             0                      0                 97                 75
+loss of 10 points, then stuck sensor                        100                  100                0             0           100                      7                100                100
+damp day: NOx 10% lower                                       0                    3               92             8             0                      8                  1                  0
+dry day: NOx 10% higher                                       1                   10               93             7             0                      6                  4                  0
+CO2 flow stuck at its median                                  4                   13               54             8            38                      9                  7                  0
+exhaust sensor stuck at 300 C                                 1                    5               97             3             0                      7                  1                  0
+values held for 5 s                                           0                    5                0           100             0                      7                  1                  0
+repaired: 10 points lost, then healthy                        0                    3                0            50            50                     90                  0                  0

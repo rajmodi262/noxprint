@@ -1,0 +1,34 @@
+table losses
+	lineageTag: 4fc70add-390d-41d3-8b3d-759f2e1cf987
+
+	measure Flagged = AVERAGE(losses[flagged_pct]) / 100
+		formatString: 0%
+		lineageTag: 1d7d1927-03fe-4855-8dfc-2d601c6bdeff
+
+	column points
+		dataType: int64
+		lineageTag: 451ce455-3749-465d-b76f-6106dd87973a
+		summarizeBy: none
+		sourceColumn: points
+
+	column method
+		dataType: string
+		lineageTag: 58a2778a-1ffb-4428-94b4-17d2a3854d13
+		summarizeBy: none
+		sourceColumn: method
+
+	column flagged_pct
+		dataType: double
+		lineageTag: 96415b97-38f9-48a6-be55-3c2bae18bf4e
+		summarizeBy: none
+		sourceColumn: flagged_pct
+
+	partition losses = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="losses"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "losses.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"points", Int64.Type}, {"method", type text}, {"flagged_pct", type number}}, "en-US")
+				in
+					Typed
+

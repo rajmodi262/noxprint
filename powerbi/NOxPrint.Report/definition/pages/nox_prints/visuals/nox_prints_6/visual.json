@@ -1,0 +1,97 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "nox_prints_6",
+ "position": {
+  "x": 482,
+  "y": 104,
+  "z": 6000,
+  "width": 520,
+  "height": 546,
+  "tabOrder": 6000
+ },
+ "visual": {
+  "visualType": "image",
+  "drillFilterOtherVisuals": true,
+  "objects": {
+   "image": [
+    {
+     "properties": {
+      "sourceType": {
+       "expr": {
+        "Literal": {
+         "Value": "'imageData'"
+        }
+       }
+      },
+      "sourceField": {
+       "expr": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "engines"
+          }
+         },
+         "Property": "Big print"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "imageScaling": [
+    {
+     "properties": {
+      "imageScalingType": {
+       "expr": {
+        "Literal": {
+         "Value": "'Fit'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'NOx print of the chosen engine'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

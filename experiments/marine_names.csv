@@ -1,0 +1,14 @@
+fault,load,false_alarm,alarm,minutes,same_time,named,times_limit,second,not_measured
+Air filter blocked,40,True,True,5,True,Air filter blocked,12.032294421834912,1.1317946281666924,
+Air filter blocked,60,False,True,5,True,Air filter blocked,7.83266679458796,0.6378548605528623,
+Air filter blocked,75,False,True,5,True,Air filter blocked,9.165860866719795,0.25458514753549605,
+Air filter blocked,85,False,True,5,True,Air filter blocked,8.655317727646848,-0.0022123346391943865,
+Air cooler dirty,40,False,True,50,False,Air cooler dirty,2.2397953372213646,0.805081977910175,
+Air cooler dirty,60,False,True,11,True,Air cooler dirty,4.86503752159486,0.9576841382369405,
+Air cooler dirty,75,True,True,54,False,Air cooler dirty,1.7220445642645386,1.1867330682031692,
+Air cooler dirty,85,False,True,5,True,Air cooler dirty,5.5902352640590305,-0.017154179311788677,"filter, outlet"
+Turbine worn,40,True,True,21,True,Turbine worn,14.271673923525801,0.12189647574136864,
+Turbine worn,60,False,True,18,True,Turbine worn,10.299766891844264,0.15911394173390608,
+Turbine worn,85,False,True,17,True,Turbine worn,8.476118505617046,0.18524879651707543,
+Water pump fault,60,False,True,5,True,Water pump fault,2.0615477999841,0.2973800172129297,"filter, outlet"
+Water pump fault,85,False,True,70,False,Water pump fault,1.1786402282832105,-0.7059037429486401,"filter, outlet"

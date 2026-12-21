@@ -1,0 +1,158 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "ship_engine",
+  "displayName": "Ship engine",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#141216'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#141216'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ship_engine_months_year",
+        "displayName": "Year",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "months"
+              }
+            },
+            "Property": "year"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "ship_engine_ship_log_speed",
+        "displayName": "Engine speed, rpm",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ship_log"
+              }
+            },
+            "Property": "speed"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "ship_engine_cylinders_cylinder",
+        "displayName": "Cylinder",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cylinders"
+              }
+            },
+            "Property": "cylinder"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "ship_engine_months_month",
+        "displayName": "Month",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "months"
+              }
+            },
+            "Property": "month"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "ship_engine_0",
+      "target": "ship_engine_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ship_engine_0",
+      "target": "ship_engine_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ship_engine_16",
+      "target": "ship_engine_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ship_engine_16",
+      "target": "ship_engine_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ship_engine_17",
+      "target": "ship_engine_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ship_engine_17",
+      "target": "ship_engine_7",
+      "type": "NoFilter"
+    }
+  ]
+}

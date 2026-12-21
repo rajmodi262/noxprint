@@ -1,0 +1,7 @@
+                       trip  hot_seconds  hot_and_judged    max_c result_now result_without  flagged_now  flagged_without
+2016-EDDXH14.8EAD_2016F0102           73              73 1774.944       none           none            0                0
+2016-EDDXH14.8EAD_2016F0103            7               7 1774.944       none           none            0                0
+2016-EDDXH14.8EAD_2016F0104          512             512 1774.944       none           none            0                0
+2016-EDDXH14.8EAD_2016F0105          629             629 1774.944       none           none            0                0
+
+Results that change: 0 of 4

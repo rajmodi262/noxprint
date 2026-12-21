@@ -1,0 +1,33 @@
+58 trucks to choose on, 47 trucks to check on
+
+Mean absolute error in log units, 30 minutes of driving ahead (0.10 is about 10%)
+kind                         healthy  less NOx removed 10  sensor drift 10  sensor drift 30  faults
+dev  same as last half hour    0.446                0.355            0.537            0.707   0.533
+     truck's own normal        0.614                1.111            0.906            1.448   1.155
+     straight trend            0.662                0.641            0.630            0.655   0.642
+     half trend                0.577                0.531            0.578            0.631   0.580
+     learned mix               0.590                0.254            0.322            0.432   0.336
+     learned change            0.458                0.260            0.468            0.551   0.426
+test same as last half hour    0.229                0.427            0.520            0.882   0.610
+     truck's own normal        0.233                1.164            0.872            1.535   1.190
+     straight trend            0.359                0.561            0.488            0.716   0.588
+     half trend                0.310                0.542            0.474            0.756   0.591
+     learned mix               0.456                0.152            0.212            0.459   0.274
+     learned change            0.258                0.154            0.411            0.632   0.399
+80% band from dev: +-0.679; it holds 85% of the test trucks' values. Weights of 'learned change' [0.7187, -0.1431, 0.1804, 0.0053] for (last 10 min - last 30, last 30 - the 30 before, trend, own normal - last 30)
+
+Mean absolute error in log units, 60 minutes of driving ahead (0.10 is about 10%)
+kind                         healthy  less NOx removed 10  sensor drift 10  sensor drift 30  faults
+dev  same as last half hour    0.554                0.405            0.766            1.051   0.741
+     truck's own normal        0.679                1.121            1.096            1.773   1.330
+     straight trend            1.087                1.145            1.000            1.044   1.063
+     half trend                0.835                0.835            0.847            0.907   0.863
+     learned mix               0.850                0.370            0.392            0.657   0.473
+     learned change            0.587                0.332            0.693            0.909   0.645
+test same as last half hour    0.282                0.444            0.781            1.268   0.831
+     truck's own normal        0.268                1.170            1.135            1.922   1.409
+     straight trend            0.540                0.940            0.759            1.036   0.912
+     half trend                0.442                0.785            0.706            1.060   0.850
+     learned mix               0.669                0.223            0.252            0.690   0.388
+     learned change            0.292                0.199            0.679            1.052   0.643
+80% band from dev: +-1.067; it holds 85% of the test trucks' values. Weights of 'learned change' [0.6164, -0.0837, 0.1465, 0.0276] for (last 10 min - last 30, last 30 - the 30 before, trend, own normal - last 30)

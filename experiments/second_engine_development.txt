@@ -1,0 +1,27 @@
+fault amount  before  alarm  seconds named  size
+  iml    4mm   False   True     79.0   iml 0.861
+  iml    6mm   False   True     61.0   iml 0.774
+  pic    085   False   True    100.0   pic 0.857
+  pic    090   False   True     81.0   pic 0.906
+  pic    095   False   True     93.0   pic 0.957
+  pic    105   False   True    117.0   pic 1.043
+  pic    110   False   True     81.0   pic 1.090
+  pic    115   False   True     95.0   pic 1.135
+  pim    085   False   True     83.0   pim 0.859
+  pim    090   False   True    140.0   pim 0.892
+  pim    095   False   True    175.0   pim 0.955
+  pim    105   False   True    385.0   pim 1.053
+  pim    110   False   True    131.0   pim 1.090
+  pim    115   False   True     97.0   pim 1.148
+  waf    085   False   True    120.0   waf 0.849
+  waf    090   False   True    231.0   waf 0.894
+  waf    095   False  False      NaN   waf   NaN
+  waf    105   False   True    218.0   waf 1.058
+  waf    110   False   True    213.0   waf 1.092
+  waf    115   False   True    336.0   waf 1.138
+
+Limits: Air flow sensor 14.4%, Manifold pressure sensor 6.3%, Intercooler pressure sensor 2.6%
+L1 faults found          19/20  (development)
+L2 fault-free parts alarm 0/20  (development)
+L3 right sensor named    19/20  (development)
+Middle time to alarm: 117 s

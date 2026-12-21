@@ -1,0 +1,32 @@
+table ship_years
+	lineageTag: 6550cc06-e5a6-4225-912d-517b29458cb0
+
+	measure 'Cylinder picture' = VAR y = MAX(ship_years[year]) RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><g font-family='Segoe UI'><defs><radialGradient id='c'><stop offset='0' stop-color='%2343d6e6' stop-opacity='.95'/><stop offset='.35' stop-color='%2343d6e6' stop-opacity='.45'/><stop offset='1' stop-color='%2343d6e6' stop-opacity='0'/></radialGradient><radialGradient id='r'><stop offset='0' stop-color='%23ff5a3c' stop-opacity='.95'/><stop offset='.35' stop-color='%23ff5a3c' stop-opacity='.45'/><stop offset='1' stop-color='%23ff5a3c' stop-opacity='0'/></radialGradient></defs><style>@media (prefers-reduced-motion:no-preference){.p{animation:p 2.4s ease-in-out infinite}@keyframes p{50%25{opacity:.35}}}</style>" & CALCULATE(MAX(ship_years[drawing]), ship_years[year] = y) & "</g></svg>"
+		lineageTag: 3a53a58c-f6b3-4889-b39b-cd4bc22d2804
+		dataCategory: ImageUrl
+
+	measure 'Filters on Ship engine' = VAR s = IF(ISFILTERED(ship_years[year]), "Choose a year: " & IF(COUNTROWS(VALUES(ship_years[year])) > 3, COUNTROWS(VALUES(ship_years[year])) & " chosen", CONCATENATEX(VALUES(ship_years[year]), ship_years[year], ", ")) & ". ", "") & IF(ISFILTERED(ship_trend[no]), "Cylinders in the chart: " & IF(COUNTROWS(VALUES(ship_trend[no])) > 3, COUNTROWS(VALUES(ship_trend[no])) & " chosen", CONCATENATEX(VALUES(ship_trend[no]), ship_trend[no], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: 7d7050e0-3358-433c-b527-a047dae93105
+
+	column year
+		dataType: string
+		lineageTag: 5fc475cf-0247-454f-8ba9-278901ca3b08
+		summarizeBy: none
+		sourceColumn: year
+
+	column drawing
+		dataType: string
+		isHidden
+		lineageTag: b4de2385-857c-4ac8-9765-709412388b97
+		summarizeBy: none
+		sourceColumn: drawing
+
+	partition ship_years = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="ship_years"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "ship_years.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"year", type text}, {"drawing", type text}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,46 @@
+table ship_trend
+	lineageTag: 21333d04-e98f-4d05-9e41-6921a563621f
+
+	measure 'Gap to the others' = AVERAGE(ship_trend[gap_c])
+		formatString: 0.0
+		lineageTag: 60e25777-d4fa-4f20-943d-150fbfebab6c
+
+	column step
+		dataType: int64
+		lineageTag: 6645d9d3-8b89-4a7a-8ddd-4ba46ae990ec
+		summarizeBy: none
+		sourceColumn: step
+
+	column year
+		dataType: string
+		lineageTag: 68d1991b-64ad-4b08-b8d4-1d2def70ce5f
+		summarizeBy: none
+		sourceColumn: year
+
+	column cylinder
+		dataType: string
+		lineageTag: 0dc26b52-2fc4-467f-91da-19e219da13a8
+		summarizeBy: none
+		sourceColumn: cylinder
+
+	column no
+		dataType: string
+		lineageTag: 03524997-4d2c-4584-9c67-044e292dd8ba
+		summarizeBy: none
+		sourceColumn: no
+
+	column gap_c
+		dataType: double
+		lineageTag: 9749e1d6-3ae0-49e6-ba8c-4ef69179d343
+		summarizeBy: none
+		sourceColumn: gap_c
+
+	partition ship_trend = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="ship_trend"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "ship_trend.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"step", Int64.Type}, {"year", type text}, {"cylinder", type text}, {"no", type text}, {"gap_c", type number}}, "en-US")
+				in
+					Typed
+

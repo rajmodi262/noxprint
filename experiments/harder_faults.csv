@@ -1,0 +1,1282 @@
+truck,case,flagged,any,catalyst,drift,stuck,better,at 0.90,at 0.97
+GCEXH0408BAP_228,nothing added,0.0,0.0,,,,19.3,0.0,0.0
+GCEXH0408BAP_228,loss of 5 points,0.0,0.0,,,,0.0,17.54,0.0
+GCEXH0408BAP_228,loss of 10 points,49.12,1.0,1.0,0.0,0.0,0.0,56.14,36.84
+GCEXH0408BAP_228,loss of 15 points,74.56,1.0,1.0,0.0,0.0,0.0,81.58,35.09
+GCEXH0408BAP_228,loss of 20 points,84.21,1.0,0.93,0.07,0.0,0.0,91.23,12.28
+GCEXH0408BAP_228,"loss of 5 points, strongest when cool",0.0,0.0,,,,0.0,1.75,0.0
+GCEXH0408BAP_228,"loss of 10 points, strongest when cool",46.49,1.0,1.0,0.0,0.0,0.0,56.14,19.3
+GCEXH0408BAP_228,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_228,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,17.54,0.0,0.0
+GCEXH0408BAP_228,sensor sinks by 10% an hour,0.0,0.0,,,,21.05,0.0,0.0
+GCEXH0408BAP_228,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_228,loss of 10 points and sensor reads 20% low,42.98,1.0,1.0,0.0,0.0,0.0,44.74,14.91
+GCEXH0408BAP_228,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,14.04,0.0
+GCEXH0408BAP_228,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+GCEXH0408BAP_228,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GCEXH0408BAP_228,damp day: NOx 10% lower,0.0,0.0,,,,20.18,0.0,0.0
+GCEXH0408BAP_228,dry day: NOx 10% higher,0.0,0.0,,,,19.3,0.0,0.0
+GCEXH0408BAP_228,CO2 flow stuck at its median,0.0,0.0,,,,20.0,0.0,0.0
+GCEXH0408BAP_228,exhaust sensor stuck at 300 C,0.0,0.0,,,,19.3,0.0,0.0
+GCEXH0408BAP_228,values held for 5 s,0.0,0.0,,,,19.3,0.0,0.0
+GCEXH0408BAP_228,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GCEXH0408BAP_241,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_241,loss of 5 points,25.0,1.0,0.33,0.67,0.0,0.0,46.67,0.0
+GCEXH0408BAP_241,loss of 10 points,100.0,1.0,0.78,0.22,0.0,0.0,100.0,61.67
+GCEXH0408BAP_241,loss of 15 points,100.0,1.0,0.65,0.35,0.0,0.0,100.0,98.33
+GCEXH0408BAP_241,loss of 20 points,100.0,1.0,0.47,0.53,0.0,0.0,100.0,53.33
+GCEXH0408BAP_241,"loss of 5 points, strongest when cool",21.67,1.0,0.31,0.69,0.0,0.0,41.67,0.0
+GCEXH0408BAP_241,"loss of 10 points, strongest when cool",100.0,1.0,0.98,0.02,0.0,0.0,100.0,51.67
+GCEXH0408BAP_241,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_241,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_241,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_241,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_241,loss of 10 points and sensor reads 20% low,100.0,1.0,0.85,0.15,0.0,0.0,100.0,33.33
+GCEXH0408BAP_241,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,20.0,0.0
+GCEXH0408BAP_241,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,90.0
+GCEXH0408BAP_241,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GCEXH0408BAP_241,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_241,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_241,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_241,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_241,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_241,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GCEXH0408BAP_245,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,loss of 5 points,0.0,0.0,,,,0.0,4.26,0.0
+GCEXH0408BAP_245,loss of 10 points,40.43,1.0,1.0,0.0,0.0,0.0,76.6,0.0
+GCEXH0408BAP_245,loss of 15 points,74.47,1.0,1.0,0.0,0.0,0.0,76.6,0.0
+GCEXH0408BAP_245,loss of 20 points,78.72,1.0,1.0,0.0,0.0,0.0,82.98,0.0
+GCEXH0408BAP_245,"loss of 5 points, strongest when cool",0.0,0.0,,,,0.0,17.02,0.0
+GCEXH0408BAP_245,"loss of 10 points, strongest when cool",36.17,1.0,1.0,0.0,0.0,0.0,76.6,0.0
+GCEXH0408BAP_245,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,loss of 10 points and sensor reads 20% low,0.0,0.0,,,,0.0,36.17,0.0
+GCEXH0408BAP_245,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+GCEXH0408BAP_245,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GCEXH0408BAP_245,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_245,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GCEXH0408BAP_246,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_246,loss of 5 points,97.92,1.0,1.0,0.0,0.0,0.0,100.0,87.5
+GCEXH0408BAP_246,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0408BAP_246,loss of 15 points,100.0,1.0,0.9,0.1,0.0,0.0,100.0,75.0
+GCEXH0408BAP_246,loss of 20 points,72.92,1.0,0.86,0.14,0.0,0.0,100.0,18.75
+GCEXH0408BAP_246,"loss of 5 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,87.5
+GCEXH0408BAP_246,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0408BAP_246,"loss of 10 points, on and off every 10 min",18.75,1.0,1.0,0.0,0.0,0.0,22.92,0.0
+GCEXH0408BAP_246,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_246,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_246,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_246,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0408BAP_246,loss of 10 points and sensor reads 50% low,93.75,1.0,1.0,0.0,0.0,0.0,100.0,91.67
+GCEXH0408BAP_246,loss of 10 points and drift of 30 ppm an hour,97.92,1.0,0.28,0.72,0.0,0.0,100.0,62.5
+GCEXH0408BAP_246,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GCEXH0408BAP_246,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_246,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_246,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_246,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_246,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0408BAP_246,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GCEXH0504LAV_227,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_227,loss of 5 points,94.89,1.0,1.0,0.0,0.0,0.0,100.0,83.94
+GCEXH0504LAV_227,loss of 10 points,100.0,1.0,0.93,0.07,0.0,0.0,100.0,100.0
+GCEXH0504LAV_227,loss of 15 points,100.0,1.0,0.77,0.23,0.0,0.0,100.0,83.21
+GCEXH0504LAV_227,loss of 20 points,94.16,1.0,0.57,0.43,0.0,0.0,100.0,64.23
+GCEXH0504LAV_227,"loss of 5 points, strongest when cool",94.16,1.0,0.95,0.05,0.0,0.0,100.0,81.02
+GCEXH0504LAV_227,"loss of 10 points, strongest when cool",100.0,1.0,0.93,0.07,0.0,0.0,100.0,100.0
+GCEXH0504LAV_227,"loss of 10 points, on and off every 10 min",18.98,1.0,1.0,0.0,0.0,0.0,29.93,0.0
+GCEXH0504LAV_227,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_227,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_227,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_227,loss of 10 points and sensor reads 20% low,100.0,1.0,0.98,0.02,0.0,0.0,100.0,100.0
+GCEXH0504LAV_227,loss of 10 points and sensor reads 50% low,92.7,1.0,1.0,0.0,0.0,0.0,100.0,69.34
+GCEXH0504LAV_227,loss of 10 points and drift of 30 ppm an hour,94.16,1.0,0.0,1.0,0.0,0.0,100.0,81.02
+GCEXH0504LAV_227,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GCEXH0504LAV_227,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_227,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_227,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_227,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_227,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_227,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GCEXH0504LAV_243,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_243,loss of 5 points,22.34,1.0,1.0,0.0,0.0,0.0,64.89,3.19
+GCEXH0504LAV_243,loss of 10 points,100.0,1.0,0.99,0.01,0.0,0.0,100.0,77.66
+GCEXH0504LAV_243,loss of 15 points,100.0,1.0,0.98,0.02,0.0,0.0,100.0,11.7
+GCEXH0504LAV_243,loss of 20 points,100.0,1.0,0.93,0.07,0.0,0.0,100.0,23.4
+GCEXH0504LAV_243,"loss of 5 points, strongest when cool",22.34,1.0,1.0,0.0,0.0,0.0,48.94,0.0
+GCEXH0504LAV_243,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,79.79
+GCEXH0504LAV_243,"loss of 10 points, on and off every 10 min",9.57,1.0,1.0,0.0,0.0,0.0,10.64,6.38
+GCEXH0504LAV_243,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_243,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_243,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_243,loss of 10 points and sensor reads 20% low,91.49,1.0,1.0,0.0,0.0,0.0,100.0,34.04
+GCEXH0504LAV_243,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,4.26,0.0
+GCEXH0504LAV_243,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_243,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GCEXH0504LAV_243,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_243,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_243,CO2 flow stuck at its median,31.63,1.0,0.0,0.0,1.0,52.09,31.63,0.0
+GCEXH0504LAV_243,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_243,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_243,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GCEXH0504LAV_244,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_244,loss of 5 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_244,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_244,loss of 15 points,100.0,1.0,0.76,0.24,0.0,0.0,100.0,42.11
+GCEXH0504LAV_244,loss of 20 points,71.05,1.0,0.59,0.41,0.0,0.0,100.0,0.0
+GCEXH0504LAV_244,"loss of 5 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_244,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_244,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_244,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_244,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_244,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_244,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_244,loss of 10 points and sensor reads 50% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_244,loss of 10 points and drift of 30 ppm an hour,94.74,1.0,0.0,1.0,0.0,0.0,100.0,84.21
+GCEXH0504LAV_244,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GCEXH0504LAV_244,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_244,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_244,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_244,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_244,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_244,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GCEXH0504LAV_247,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_247,loss of 5 points,57.45,1.0,1.0,0.0,0.0,0.0,95.74,0.0
+GCEXH0504LAV_247,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_247,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,68.09
+GCEXH0504LAV_247,loss of 20 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,51.06
+GCEXH0504LAV_247,"loss of 5 points, strongest when cool",53.19,1.0,1.0,0.0,0.0,0.0,89.36,0.0
+GCEXH0504LAV_247,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_247,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_247,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_247,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_247,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_247,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,91.49
+GCEXH0504LAV_247,loss of 10 points and sensor reads 50% low,61.7,1.0,1.0,0.0,0.0,0.0,85.11,36.17
+GCEXH0504LAV_247,loss of 10 points and drift of 30 ppm an hour,95.74,1.0,0.44,0.56,0.0,0.0,100.0,65.96
+GCEXH0504LAV_247,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GCEXH0504LAV_247,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_247,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_247,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_247,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_247,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_247,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GCEXH0504LAV_248,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_248,loss of 5 points,98.11,1.0,1.0,0.0,0.0,0.0,100.0,45.28
+GCEXH0504LAV_248,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_248,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_248,loss of 20 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,62.26
+GCEXH0504LAV_248,"loss of 5 points, strongest when cool",98.11,1.0,1.0,0.0,0.0,0.0,100.0,39.62
+GCEXH0504LAV_248,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GCEXH0504LAV_248,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_248,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_248,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_248,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_248,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,90.57
+GCEXH0504LAV_248,loss of 10 points and sensor reads 50% low,84.91,1.0,1.0,0.0,0.0,0.0,90.57,15.09
+GCEXH0504LAV_248,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.09,0.91,0.0,0.0,100.0,100.0
+GCEXH0504LAV_248,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GCEXH0504LAV_248,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_248,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_248,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_248,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_248,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_248,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GCEXH0504LAV_249,nothing added,0.0,0.0,,,,1.95,0.0,0.0
+GCEXH0504LAV_249,loss of 5 points,61.46,1.0,0.83,0.17,0.0,0.0,73.17,24.88
+GCEXH0504LAV_249,loss of 10 points,72.68,1.0,0.78,0.22,0.0,0.0,88.29,44.39
+GCEXH0504LAV_249,loss of 15 points,94.63,1.0,0.77,0.23,0.0,0.0,97.07,53.66
+GCEXH0504LAV_249,loss of 20 points,91.71,1.0,0.69,0.31,0.0,0.0,100.0,42.93
+GCEXH0504LAV_249,"loss of 5 points, strongest when cool",56.59,1.0,0.85,0.15,0.0,0.0,71.22,32.68
+GCEXH0504LAV_249,"loss of 10 points, strongest when cool",72.68,1.0,0.83,0.17,0.0,0.0,90.24,40.49
+GCEXH0504LAV_249,"loss of 10 points, on and off every 10 min",12.2,1.0,0.76,0.24,0.0,0.0,20.98,0.98
+GCEXH0504LAV_249,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.49,0.0
+GCEXH0504LAV_249,sensor sinks by 10% an hour,0.0,0.0,,,,4.39,0.0,0.0
+GCEXH0504LAV_249,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GCEXH0504LAV_249,loss of 10 points and sensor reads 20% low,68.29,1.0,0.9,0.1,0.0,0.0,76.1,35.61
+GCEXH0504LAV_249,loss of 10 points and sensor reads 50% low,31.71,1.0,0.88,0.12,0.0,0.0,38.05,0.0
+GCEXH0504LAV_249,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,95.12
+GCEXH0504LAV_249,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,54.63,100.0,100.0
+GCEXH0504LAV_249,damp day: NOx 10% lower,0.0,0.0,,,,2.93,0.0,0.0
+GCEXH0504LAV_249,dry day: NOx 10% higher,0.0,0.0,,,,1.46,0.0,0.0
+GCEXH0504LAV_249,CO2 flow stuck at its median,0.0,0.0,,,,10.09,0.0,0.0
+GCEXH0504LAV_249,exhaust sensor stuck at 300 C,0.0,0.0,,,,1.95,0.0,0.0
+GCEXH0504LAV_249,values held for 5 s,0.0,0.0,,,,1.95,0.0,0.0
+GCEXH0504LAV_249,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GDDXH12.8FED_F0101,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0101,loss of 5 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,10.34
+GDDXH12.8FED_F0101,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,72.41
+GDDXH12.8FED_F0101,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,82.76
+GDDXH12.8FED_F0101,loss of 20 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,65.52
+GDDXH12.8FED_F0101,"loss of 5 points, strongest when cool",96.55,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+GDDXH12.8FED_F0101,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,86.21
+GDDXH12.8FED_F0101,"loss of 10 points, on and off every 10 min",37.93,1.0,1.0,0.0,0.0,0.0,44.83,0.0
+GDDXH12.8FED_F0101,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0101,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0101,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0101,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,48.28
+GDDXH12.8FED_F0101,loss of 10 points and sensor reads 50% low,24.14,1.0,1.0,0.0,0.0,0.0,37.93,0.0
+GDDXH12.8FED_F0101,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+GDDXH12.8FED_F0101,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GDDXH12.8FED_F0101,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0101,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0101,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0101,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0101,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0101,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GDDXH12.8FED_F0102,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0102,loss of 5 points,94.89,1.0,0.98,0.02,0.0,0.0,99.15,79.15
+GDDXH12.8FED_F0102,loss of 10 points,100.0,1.0,0.89,0.11,0.0,0.0,100.0,94.89
+GDDXH12.8FED_F0102,loss of 15 points,94.47,1.0,0.76,0.24,0.0,0.0,97.45,78.3
+GDDXH12.8FED_F0102,loss of 20 points,83.4,1.0,0.62,0.38,0.0,0.0,94.89,32.77
+GDDXH12.8FED_F0102,"loss of 5 points, strongest when cool",97.87,1.0,0.94,0.06,0.0,0.0,100.0,81.7
+GDDXH12.8FED_F0102,"loss of 10 points, strongest when cool",100.0,1.0,0.9,0.1,0.0,0.0,100.0,95.74
+GDDXH12.8FED_F0102,"loss of 10 points, on and off every 10 min",10.21,1.0,0.79,0.21,0.0,0.0,17.02,2.55
+GDDXH12.8FED_F0102,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0102,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0102,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0102,loss of 10 points and sensor reads 20% low,100.0,1.0,0.88,0.12,0.0,0.0,100.0,91.49
+GDDXH12.8FED_F0102,loss of 10 points and sensor reads 50% low,93.19,1.0,0.96,0.04,0.0,0.0,100.0,64.68
+GDDXH12.8FED_F0102,loss of 10 points and drift of 30 ppm an hour,74.47,1.0,0.0,1.0,0.0,0.0,99.15,19.15
+GDDXH12.8FED_F0102,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GDDXH12.8FED_F0102,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0102,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0102,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0102,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0102,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0102,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GDDXH12.8FED_F0103,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,loss of 5 points,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,loss of 10 points,27.27,1.0,1.0,0.0,0.0,0.0,90.91,0.0
+GDDXH12.8FED_F0103,loss of 15 points,0.0,0.0,,,,0.0,72.73,0.0
+GDDXH12.8FED_F0103,loss of 20 points,0.0,0.0,,,,0.0,18.18,0.0
+GDDXH12.8FED_F0103,"loss of 5 points, strongest when cool",0.0,0.0,,,,0.0,9.09,0.0
+GDDXH12.8FED_F0103,"loss of 10 points, strongest when cool",63.64,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+GDDXH12.8FED_F0103,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,loss of 10 points and sensor reads 20% low,18.18,1.0,1.0,0.0,0.0,0.0,90.91,0.0
+GDDXH12.8FED_F0103,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,0.0
+GDDXH12.8FED_F0103,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GDDXH12.8FED_F0103,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0103,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GDDXH12.8FED_F0105,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0105,loss of 5 points,75.0,1.0,1.0,0.0,0.0,0.0,83.33,66.67
+GDDXH12.8FED_F0105,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,91.67
+GDDXH12.8FED_F0105,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+GDDXH12.8FED_F0105,loss of 20 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+GDDXH12.8FED_F0105,"loss of 5 points, strongest when cool",75.0,1.0,1.0,0.0,0.0,0.0,83.33,66.67
+GDDXH12.8FED_F0105,"loss of 10 points, strongest when cool",75.0,1.0,1.0,0.0,0.0,0.0,83.33,75.0
+GDDXH12.8FED_F0105,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0105,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0105,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0105,dead sensor that flickers by 2 ppm,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GDDXH12.8FED_F0105,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,75.0
+GDDXH12.8FED_F0105,loss of 10 points and sensor reads 50% low,75.0,1.0,1.0,0.0,0.0,0.0,100.0,25.0
+GDDXH12.8FED_F0105,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+GDDXH12.8FED_F0105,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GDDXH12.8FED_F0105,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0105,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0105,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0105,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0105,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GDDXH12.8FED_F0105,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GFMXH06.7B23_20200722,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200722,loss of 5 points,19.64,1.0,1.0,0.0,0.0,0.0,35.71,0.0
+GFMXH06.7B23_20200722,loss of 10 points,41.07,1.0,1.0,0.0,0.0,0.0,71.43,32.14
+GFMXH06.7B23_20200722,loss of 15 points,73.21,1.0,1.0,0.0,0.0,0.0,96.43,32.14
+GFMXH06.7B23_20200722,loss of 20 points,75.0,1.0,0.9,0.1,0.0,0.0,85.71,17.86
+GFMXH06.7B23_20200722,"loss of 5 points, strongest when cool",0.0,0.0,,,,0.0,5.36,0.0
+GFMXH06.7B23_20200722,"loss of 10 points, strongest when cool",44.64,1.0,1.0,0.0,0.0,0.0,73.21,0.0
+GFMXH06.7B23_20200722,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200722,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200722,sensor sinks by 10% an hour,0.0,0.0,,,,57.14,0.0,0.0
+GFMXH06.7B23_20200722,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200722,loss of 10 points and sensor reads 20% low,33.93,1.0,1.0,0.0,0.0,0.0,51.79,0.0
+GFMXH06.7B23_20200722,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200722,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+GFMXH06.7B23_20200722,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GFMXH06.7B23_20200722,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200722,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200722,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200722,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200722,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200722,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GFMXH06.7B23_20200819,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200819,loss of 5 points,9.33,1.0,0.71,0.29,0.0,0.0,72.0,1.33
+GFMXH06.7B23_20200819,loss of 10 points,100.0,1.0,0.93,0.07,0.0,0.0,100.0,46.67
+GFMXH06.7B23_20200819,loss of 15 points,100.0,1.0,0.93,0.07,0.0,0.0,100.0,25.33
+GFMXH06.7B23_20200819,loss of 20 points,100.0,1.0,0.84,0.16,0.0,0.0,100.0,14.67
+GFMXH06.7B23_20200819,"loss of 5 points, strongest when cool",9.33,1.0,0.71,0.29,0.0,0.0,69.33,0.0
+GFMXH06.7B23_20200819,"loss of 10 points, strongest when cool",100.0,1.0,0.99,0.01,0.0,0.0,100.0,46.67
+GFMXH06.7B23_20200819,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200819,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200819,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200819,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200819,loss of 10 points and sensor reads 20% low,98.67,1.0,0.96,0.04,0.0,0.0,100.0,16.0
+GFMXH06.7B23_20200819,loss of 10 points and sensor reads 50% low,9.33,1.0,0.71,0.29,0.0,0.0,73.33,0.0
+GFMXH06.7B23_20200819,loss of 10 points and drift of 30 ppm an hour,92.0,1.0,0.0,1.0,0.0,0.0,100.0,89.33
+GFMXH06.7B23_20200819,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GFMXH06.7B23_20200819,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200819,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200819,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200819,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200819,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200819,"repaired: 10 points lost, then healthy",16.0,1.0,0.0,0.0,1.0,100.0,16.0,0.0
+GFMXH06.7B23_20200915,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200915,loss of 5 points,100.0,1.0,0.91,0.09,0.0,0.0,100.0,65.0
+GFMXH06.7B23_20200915,loss of 10 points,100.0,1.0,0.8,0.2,0.0,0.0,100.0,95.0
+GFMXH06.7B23_20200915,loss of 15 points,100.0,1.0,0.8,0.2,0.0,0.0,100.0,46.25
+GFMXH06.7B23_20200915,loss of 20 points,95.0,1.0,0.76,0.24,0.0,0.0,100.0,27.5
+GFMXH06.7B23_20200915,"loss of 5 points, strongest when cool",100.0,1.0,0.98,0.02,0.0,0.0,100.0,71.25
+GFMXH06.7B23_20200915,"loss of 10 points, strongest when cool",100.0,1.0,0.8,0.2,0.0,0.0,100.0,92.5
+GFMXH06.7B23_20200915,"loss of 10 points, on and off every 10 min",6.25,1.0,0.0,1.0,0.0,0.0,8.75,0.0
+GFMXH06.7B23_20200915,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200915,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200915,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200915,loss of 10 points and sensor reads 20% low,100.0,1.0,0.8,0.2,0.0,0.0,100.0,91.25
+GFMXH06.7B23_20200915,loss of 10 points and sensor reads 50% low,98.75,1.0,0.94,0.06,0.0,0.0,100.0,65.0
+GFMXH06.7B23_20200915,loss of 10 points and drift of 30 ppm an hour,90.0,1.0,0.0,1.0,0.0,0.0,100.0,36.25
+GFMXH06.7B23_20200915,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GFMXH06.7B23_20200915,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200915,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200915,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200915,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200915,values held for 5 s,0.0,0.0,,,,0.0,1.25,0.0
+GFMXH06.7B23_20200915,"repaired: 10 points lost, then healthy",0.0,0.0,,,,97.5,0.0,0.0
+GFMXH06.7B23_20200923,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200923,loss of 5 points,46.03,1.0,1.0,0.0,0.0,0.0,73.02,0.0
+GFMXH06.7B23_20200923,loss of 10 points,100.0,1.0,0.98,0.02,0.0,0.0,100.0,58.73
+GFMXH06.7B23_20200923,loss of 15 points,100.0,1.0,0.79,0.21,0.0,0.0,100.0,33.33
+GFMXH06.7B23_20200923,loss of 20 points,100.0,1.0,0.7,0.3,0.0,0.0,100.0,46.03
+GFMXH06.7B23_20200923,"loss of 5 points, strongest when cool",53.97,1.0,1.0,0.0,0.0,0.0,68.25,12.7
+GFMXH06.7B23_20200923,"loss of 10 points, strongest when cool",95.24,1.0,0.87,0.13,0.0,0.0,100.0,66.67
+GFMXH06.7B23_20200923,"loss of 10 points, on and off every 10 min",41.27,1.0,1.0,0.0,0.0,0.0,50.79,4.76
+GFMXH06.7B23_20200923,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200923,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200923,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,28.57,0.0
+GFMXH06.7B23_20200923,loss of 10 points and sensor reads 20% low,95.24,1.0,1.0,0.0,0.0,0.0,100.0,49.21
+GFMXH06.7B23_20200923,loss of 10 points and sensor reads 50% low,22.22,1.0,1.0,0.0,0.0,0.0,44.44,0.0
+GFMXH06.7B23_20200923,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+GFMXH06.7B23_20200923,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GFMXH06.7B23_20200923,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200923,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200923,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200923,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200923,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GFMXH06.7B23_20200923,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GNVXH07570SB_1,nothing added,13.64,1.0,1.0,0.0,0.0,0.0,52.27,4.55
+GNVXH07570SB_1,loss of 5 points,97.73,1.0,0.74,0.26,0.0,0.0,100.0,75.0
+GNVXH07570SB_1,loss of 10 points,100.0,1.0,0.57,0.43,0.0,0.0,100.0,86.36
+GNVXH07570SB_1,loss of 15 points,100.0,1.0,0.41,0.59,0.0,0.0,100.0,61.36
+GNVXH07570SB_1,loss of 20 points,86.36,1.0,0.08,0.92,0.0,0.0,100.0,75.0
+GNVXH07570SB_1,"loss of 5 points, strongest when cool",95.45,1.0,0.71,0.29,0.0,0.0,100.0,72.73
+GNVXH07570SB_1,"loss of 10 points, strongest when cool",100.0,1.0,0.59,0.41,0.0,0.0,100.0,90.91
+GNVXH07570SB_1,"loss of 10 points, on and off every 10 min",75.0,1.0,0.7,0.3,0.0,0.0,75.0,70.45
+GNVXH07570SB_1,"loss of 10 points, 5 min in every 30",38.64,1.0,0.47,0.53,0.0,0.0,52.27,2.27
+GNVXH07570SB_1,sensor sinks by 10% an hour,4.55,1.0,1.0,0.0,0.0,0.0,11.36,2.27
+GNVXH07570SB_1,dead sensor that flickers by 2 ppm,100.0,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+GNVXH07570SB_1,loss of 10 points and sensor reads 20% low,100.0,1.0,0.73,0.27,0.0,0.0,100.0,86.36
+GNVXH07570SB_1,loss of 10 points and sensor reads 50% low,59.09,1.0,0.62,0.38,0.0,0.0,93.18,22.73
+GNVXH07570SB_1,loss of 10 points and drift of 30 ppm an hour,95.45,1.0,0.0,1.0,0.0,0.0,100.0,95.45
+GNVXH07570SB_1,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GNVXH07570SB_1,damp day: NOx 10% lower,6.82,1.0,1.0,0.0,0.0,0.0,25.0,4.55
+GNVXH07570SB_1,dry day: NOx 10% higher,38.64,1.0,0.65,0.35,0.0,0.0,63.64,6.82
+GNVXH07570SB_1,CO2 flow stuck at its median,15.91,1.0,0.43,0.57,0.0,0.0,38.64,4.55
+GNVXH07570SB_1,exhaust sensor stuck at 300 C,13.64,1.0,1.0,0.0,0.0,0.0,34.09,4.55
+GNVXH07570SB_1,values held for 5 s,0.0,0.0,,,,0.0,2.27,0.0
+GNVXH07570SB_1,"repaired: 10 points lost, then healthy",0.0,0.0,,,,13.64,0.0,0.0
+GNVXH07570SB_2,nothing added,0.0,0.0,,,,35.71,0.0,0.0
+GNVXH07570SB_2,loss of 5 points,90.48,1.0,1.0,0.0,0.0,0.0,100.0,45.24
+GNVXH07570SB_2,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,90.48
+GNVXH07570SB_2,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GNVXH07570SB_2,loss of 20 points,100.0,1.0,0.88,0.12,0.0,0.0,100.0,100.0
+GNVXH07570SB_2,"loss of 5 points, strongest when cool",90.48,1.0,1.0,0.0,0.0,0.0,92.86,45.24
+GNVXH07570SB_2,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+GNVXH07570SB_2,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,9.52,0.0
+GNVXH07570SB_2,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,35.71,0.0,0.0
+GNVXH07570SB_2,sensor sinks by 10% an hour,0.0,0.0,,,,76.19,0.0,0.0
+GNVXH07570SB_2,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_2,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,90.48
+GNVXH07570SB_2,loss of 10 points and sensor reads 50% low,78.57,1.0,1.0,0.0,0.0,0.0,80.95,42.86
+GNVXH07570SB_2,loss of 10 points and drift of 30 ppm an hour,97.62,1.0,0.0,1.0,0.0,0.0,100.0,95.24
+GNVXH07570SB_2,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GNVXH07570SB_2,damp day: NOx 10% lower,0.0,0.0,,,,50.0,0.0,0.0
+GNVXH07570SB_2,dry day: NOx 10% higher,0.0,0.0,,,,30.95,0.0,0.0
+GNVXH07570SB_2,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_2,exhaust sensor stuck at 300 C,0.0,0.0,,,,35.71,0.0,0.0
+GNVXH07570SB_2,values held for 5 s,0.0,0.0,,,,33.33,0.0,0.0
+GNVXH07570SB_2,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GNVXH07570SB_4,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_4,loss of 5 points,93.18,1.0,0.61,0.39,0.0,0.0,100.0,54.55
+GNVXH07570SB_4,loss of 10 points,100.0,1.0,0.7,0.3,0.0,0.0,100.0,100.0
+GNVXH07570SB_4,loss of 15 points,100.0,1.0,0.59,0.41,0.0,0.0,100.0,86.36
+GNVXH07570SB_4,loss of 20 points,95.45,1.0,0.55,0.45,0.0,0.0,100.0,84.09
+GNVXH07570SB_4,"loss of 5 points, strongest when cool",93.18,1.0,0.66,0.34,0.0,0.0,100.0,50.0
+GNVXH07570SB_4,"loss of 10 points, strongest when cool",100.0,1.0,0.75,0.25,0.0,0.0,100.0,100.0
+GNVXH07570SB_4,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_4,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_4,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_4,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_4,loss of 10 points and sensor reads 20% low,100.0,1.0,0.61,0.39,0.0,0.0,100.0,90.91
+GNVXH07570SB_4,loss of 10 points and sensor reads 50% low,100.0,1.0,0.66,0.34,0.0,0.0,100.0,61.36
+GNVXH07570SB_4,loss of 10 points and drift of 30 ppm an hour,93.18,1.0,0.0,1.0,0.0,0.0,100.0,93.18
+GNVXH07570SB_4,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GNVXH07570SB_4,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_4,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_4,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_4,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_4,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+GNVXH07570SB_4,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+GNVXH07570SB_5NVX447871,nothing added,0.0,0.0,,,,38.24,0.0,0.0
+GNVXH07570SB_5NVX447871,loss of 5 points,36.03,1.0,0.86,0.14,0.0,0.0,56.62,6.62
+GNVXH07570SB_5NVX447871,loss of 10 points,97.06,1.0,0.86,0.14,0.0,0.0,100.0,49.26
+GNVXH07570SB_5NVX447871,loss of 15 points,83.09,1.0,0.83,0.17,0.0,0.0,100.0,44.12
+GNVXH07570SB_5NVX447871,loss of 20 points,61.03,1.0,0.76,0.24,0.0,0.0,87.5,29.41
+GNVXH07570SB_5NVX447871,"loss of 5 points, strongest when cool",32.35,1.0,0.84,0.16,0.0,0.0,61.76,5.88
+GNVXH07570SB_5NVX447871,"loss of 10 points, strongest when cool",94.85,1.0,0.85,0.15,0.0,0.0,100.0,44.85
+GNVXH07570SB_5NVX447871,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,8.82,0.0
+GNVXH07570SB_5NVX447871,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,25.74,0.0,0.0
+GNVXH07570SB_5NVX447871,sensor sinks by 10% an hour,0.0,0.0,,,,38.24,0.0,0.0
+GNVXH07570SB_5NVX447871,dead sensor that flickers by 2 ppm,0.0,0.0,,,,100.0,0.0,0.0
+GNVXH07570SB_5NVX447871,loss of 10 points and sensor reads 20% low,72.79,1.0,0.81,0.19,0.0,0.0,94.12,38.97
+GNVXH07570SB_5NVX447871,loss of 10 points and sensor reads 50% low,21.32,1.0,0.76,0.24,0.0,0.0,36.76,4.41
+GNVXH07570SB_5NVX447871,loss of 10 points and drift of 30 ppm an hour,69.12,1.0,0.0,1.0,0.0,0.0,72.79,54.41
+GNVXH07570SB_5NVX447871,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+GNVXH07570SB_5NVX447871,damp day: NOx 10% lower,0.0,0.0,,,,38.24,0.0,0.0
+GNVXH07570SB_5NVX447871,dry day: NOx 10% higher,0.0,0.0,,,,38.24,0.0,0.0
+GNVXH07570SB_5NVX447871,CO2 flow stuck at its median,0.0,0.0,,,,34.56,0.0,0.0
+GNVXH07570SB_5NVX447871,exhaust sensor stuck at 300 C,0.0,0.0,,,,38.24,0.0,0.0
+GNVXH07570SB_5NVX447871,values held for 5 s,0.0,0.0,,,,38.24,0.0,0.0
+GNVXH07570SB_5NVX447871,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAS_230,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_230,loss of 5 points,55.0,1.0,1.0,0.0,0.0,0.0,76.0,16.0
+HCEXH0408BAS_230,loss of 10 points,81.0,1.0,1.0,0.0,0.0,0.0,100.0,55.0
+HCEXH0408BAS_230,loss of 15 points,96.0,1.0,1.0,0.0,0.0,0.0,100.0,67.0
+HCEXH0408BAS_230,loss of 20 points,87.0,1.0,0.87,0.13,0.0,0.0,100.0,45.0
+HCEXH0408BAS_230,"loss of 5 points, strongest when cool",56.0,1.0,1.0,0.0,0.0,0.0,62.0,2.0
+HCEXH0408BAS_230,"loss of 10 points, strongest when cool",82.0,1.0,1.0,0.0,0.0,0.0,100.0,65.0
+HCEXH0408BAS_230,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_230,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_230,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_230,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_230,loss of 10 points and sensor reads 20% low,75.0,1.0,1.0,0.0,0.0,0.0,86.0,50.0
+HCEXH0408BAS_230,loss of 10 points and sensor reads 50% low,38.0,1.0,1.0,0.0,0.0,0.0,66.0,9.0
+HCEXH0408BAS_230,loss of 10 points and drift of 30 ppm an hour,96.0,1.0,0.04,0.96,0.0,0.0,100.0,78.0
+HCEXH0408BAS_230,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0408BAS_230,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_230,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_230,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_230,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_230,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_230,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAS_232,nothing added,0.0,0.0,,,,25.68,0.0,0.0
+HCEXH0408BAS_232,loss of 5 points,35.14,1.0,1.0,0.0,0.0,0.0,62.16,33.78
+HCEXH0408BAS_232,loss of 10 points,78.38,1.0,1.0,0.0,0.0,0.0,100.0,37.84
+HCEXH0408BAS_232,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,55.41
+HCEXH0408BAS_232,loss of 20 points,87.84,1.0,1.0,0.0,0.0,0.0,100.0,22.97
+HCEXH0408BAS_232,"loss of 5 points, strongest when cool",55.41,1.0,1.0,0.0,0.0,0.0,100.0,33.78
+HCEXH0408BAS_232,"loss of 10 points, strongest when cool",98.65,1.0,1.0,0.0,0.0,0.0,100.0,39.19
+HCEXH0408BAS_232,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_232,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_232,sensor sinks by 10% an hour,0.0,0.0,,,,27.03,0.0,0.0
+HCEXH0408BAS_232,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_232,loss of 10 points and sensor reads 20% low,68.92,1.0,1.0,0.0,0.0,0.0,100.0,33.78
+HCEXH0408BAS_232,loss of 10 points and sensor reads 50% low,32.43,1.0,1.0,0.0,0.0,0.0,33.78,18.92
+HCEXH0408BAS_232,loss of 10 points and drift of 30 ppm an hour,82.43,1.0,0.23,0.77,0.0,0.0,100.0,16.22
+HCEXH0408BAS_232,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0408BAS_232,damp day: NOx 10% lower,0.0,0.0,,,,27.03,0.0,0.0
+HCEXH0408BAS_232,dry day: NOx 10% higher,0.0,0.0,,,,25.68,0.0,0.0
+HCEXH0408BAS_232,CO2 flow stuck at its median,0.0,0.0,,,,29.33,0.0,0.0
+HCEXH0408BAS_232,exhaust sensor stuck at 300 C,0.0,0.0,,,,25.68,0.0,0.0
+HCEXH0408BAS_232,values held for 5 s,0.0,0.0,,,,25.68,0.0,0.0
+HCEXH0408BAS_232,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAS_233,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_233,loss of 5 points,100.0,1.0,0.96,0.04,0.0,0.0,100.0,97.4
+HCEXH0408BAS_233,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0408BAS_233,loss of 15 points,100.0,1.0,0.61,0.39,0.0,0.0,100.0,58.44
+HCEXH0408BAS_233,loss of 20 points,55.84,1.0,0.21,0.79,0.0,0.0,100.0,25.97
+HCEXH0408BAS_233,"loss of 5 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,85.71
+HCEXH0408BAS_233,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0408BAS_233,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_233,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_233,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_233,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_233,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0408BAS_233,loss of 10 points and sensor reads 50% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,90.91
+HCEXH0408BAS_233,loss of 10 points and drift of 30 ppm an hour,70.13,1.0,0.09,0.91,0.0,0.0,100.0,64.94
+HCEXH0408BAS_233,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0408BAS_233,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_233,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_233,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_233,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_233,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_233,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAS_240,nothing added,0.0,0.0,,,,21.31,0.0,0.0
+HCEXH0408BAS_240,loss of 5 points,0.0,0.0,,,,0.0,19.67,0.0
+HCEXH0408BAS_240,loss of 10 points,54.1,1.0,1.0,0.0,0.0,0.0,67.21,32.79
+HCEXH0408BAS_240,loss of 15 points,73.77,1.0,1.0,0.0,0.0,0.0,83.61,40.98
+HCEXH0408BAS_240,loss of 20 points,78.69,1.0,0.71,0.29,0.0,0.0,78.69,29.51
+HCEXH0408BAS_240,"loss of 5 points, strongest when cool",0.0,0.0,,,,0.0,6.56,0.0
+HCEXH0408BAS_240,"loss of 10 points, strongest when cool",54.1,1.0,1.0,0.0,0.0,0.0,59.02,22.95
+HCEXH0408BAS_240,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_240,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_240,sensor sinks by 10% an hour,0.0,0.0,,,,29.51,0.0,0.0
+HCEXH0408BAS_240,dead sensor that flickers by 2 ppm,0.0,0.0,,,,75.41,0.0,0.0
+HCEXH0408BAS_240,loss of 10 points and sensor reads 20% low,40.98,1.0,1.0,0.0,0.0,0.0,40.98,36.07
+HCEXH0408BAS_240,loss of 10 points and sensor reads 50% low,13.11,1.0,1.0,0.0,0.0,0.0,39.34,0.0
+HCEXH0408BAS_240,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+HCEXH0408BAS_240,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,93.44,100.0,100.0
+HCEXH0408BAS_240,damp day: NOx 10% lower,0.0,0.0,,,,26.23,0.0,0.0
+HCEXH0408BAS_240,dry day: NOx 10% higher,0.0,0.0,,,,16.39,0.0,0.0
+HCEXH0408BAS_240,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_240,exhaust sensor stuck at 300 C,0.0,0.0,,,,21.31,0.0,0.0
+HCEXH0408BAS_240,values held for 5 s,0.0,0.0,,,,22.95,0.0,0.0
+HCEXH0408BAS_240,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAS_242,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_242,loss of 5 points,100.0,1.0,0.79,0.21,0.0,0.0,100.0,41.07
+HCEXH0408BAS_242,loss of 10 points,100.0,1.0,0.59,0.41,0.0,0.0,100.0,100.0
+HCEXH0408BAS_242,loss of 15 points,100.0,1.0,0.55,0.45,0.0,0.0,100.0,89.29
+HCEXH0408BAS_242,loss of 20 points,100.0,1.0,0.55,0.45,0.0,0.0,100.0,42.86
+HCEXH0408BAS_242,"loss of 5 points, strongest when cool",100.0,1.0,0.88,0.12,0.0,0.0,100.0,33.93
+HCEXH0408BAS_242,"loss of 10 points, strongest when cool",100.0,1.0,0.61,0.39,0.0,0.0,100.0,100.0
+HCEXH0408BAS_242,"loss of 10 points, on and off every 10 min",19.64,1.0,0.64,0.36,0.0,0.0,21.43,3.57
+HCEXH0408BAS_242,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_242,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_242,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_242,loss of 10 points and sensor reads 20% low,100.0,1.0,0.73,0.27,0.0,0.0,100.0,100.0
+HCEXH0408BAS_242,loss of 10 points and sensor reads 50% low,19.64,1.0,1.0,0.0,0.0,0.0,60.71,0.0
+HCEXH0408BAS_242,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,96.43
+HCEXH0408BAS_242,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0408BAS_242,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_242,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_242,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_242,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_242,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAS_242,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAT_1_255,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_255,loss of 5 points,100.0,1.0,0.62,0.38,0.0,0.0,100.0,68.35
+HCEXH0408BAT_1_255,loss of 10 points,100.0,1.0,0.32,0.68,0.0,0.0,100.0,100.0
+HCEXH0408BAT_1_255,loss of 15 points,100.0,1.0,0.29,0.71,0.0,0.0,100.0,69.62
+HCEXH0408BAT_1_255,loss of 20 points,92.41,1.0,0.05,0.95,0.0,0.0,100.0,56.96
+HCEXH0408BAT_1_255,"loss of 5 points, strongest when cool",100.0,1.0,0.53,0.47,0.0,0.0,100.0,44.3
+HCEXH0408BAT_1_255,"loss of 10 points, strongest when cool",100.0,1.0,0.53,0.47,0.0,0.0,100.0,97.47
+HCEXH0408BAT_1_255,"loss of 10 points, on and off every 10 min",1.27,1.0,1.0,0.0,0.0,0.0,6.33,0.0
+HCEXH0408BAT_1_255,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_255,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_255,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_255,loss of 10 points and sensor reads 20% low,100.0,1.0,0.27,0.73,0.0,0.0,100.0,89.87
+HCEXH0408BAT_1_255,loss of 10 points and sensor reads 50% low,12.66,1.0,0.8,0.2,0.0,0.0,56.96,0.0
+HCEXH0408BAT_1_255,loss of 10 points and drift of 30 ppm an hour,96.2,1.0,0.0,1.0,0.0,0.0,100.0,89.87
+HCEXH0408BAT_1_255,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0408BAT_1_255,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_255,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_255,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_255,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_255,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_255,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAT_1_256,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_256,loss of 5 points,100.0,1.0,0.96,0.04,0.0,0.0,100.0,47.83
+HCEXH0408BAT_1_256,loss of 10 points,100.0,1.0,0.54,0.46,0.0,0.0,100.0,76.09
+HCEXH0408BAT_1_256,loss of 15 points,100.0,1.0,0.52,0.48,0.0,0.0,100.0,56.52
+HCEXH0408BAT_1_256,loss of 20 points,100.0,1.0,0.41,0.59,0.0,0.0,100.0,56.52
+HCEXH0408BAT_1_256,"loss of 5 points, strongest when cool",100.0,1.0,0.98,0.02,0.0,0.0,100.0,47.83
+HCEXH0408BAT_1_256,"loss of 10 points, strongest when cool",100.0,1.0,0.48,0.52,0.0,0.0,100.0,73.91
+HCEXH0408BAT_1_256,"loss of 10 points, on and off every 10 min",71.74,1.0,0.58,0.42,0.0,0.0,95.65,47.83
+HCEXH0408BAT_1_256,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_256,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_256,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,47.83,0.0
+HCEXH0408BAT_1_256,loss of 10 points and sensor reads 20% low,100.0,1.0,0.83,0.17,0.0,0.0,100.0,69.57
+HCEXH0408BAT_1_256,loss of 10 points and sensor reads 50% low,23.91,1.0,1.0,0.0,0.0,0.0,50.0,0.0
+HCEXH0408BAT_1_256,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,89.13
+HCEXH0408BAT_1_256,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0408BAT_1_256,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_256,dry day: NOx 10% higher,2.17,1.0,1.0,0.0,0.0,0.0,43.48,0.0
+HCEXH0408BAT_1_256,CO2 flow stuck at its median,0.0,0.0,,,,0.0,17.39,0.0
+HCEXH0408BAT_1_256,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_256,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_256,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAT_1_257,nothing added,0.0,0.0,,,,0.0,12.0,0.0
+HCEXH0408BAT_1_257,loss of 5 points,98.0,1.0,0.86,0.14,0.0,0.0,100.0,70.0
+HCEXH0408BAT_1_257,loss of 10 points,100.0,1.0,0.96,0.04,0.0,0.0,100.0,100.0
+HCEXH0408BAT_1_257,loss of 15 points,100.0,1.0,0.72,0.28,0.0,0.0,100.0,68.0
+HCEXH0408BAT_1_257,loss of 20 points,76.0,1.0,0.45,0.55,0.0,0.0,100.0,44.0
+HCEXH0408BAT_1_257,"loss of 5 points, strongest when cool",100.0,1.0,0.76,0.24,0.0,0.0,100.0,62.0
+HCEXH0408BAT_1_257,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0408BAT_1_257,"loss of 10 points, on and off every 10 min",60.0,1.0,1.0,0.0,0.0,0.0,98.0,26.0
+HCEXH0408BAT_1_257,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,10.0,0.0
+HCEXH0408BAT_1_257,sensor sinks by 10% an hour,0.0,0.0,,,,14.0,0.0,0.0
+HCEXH0408BAT_1_257,dead sensor that flickers by 2 ppm,0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAT_1_257,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,92.0
+HCEXH0408BAT_1_257,loss of 10 points and sensor reads 50% low,64.0,1.0,0.81,0.19,0.0,0.0,76.0,16.0
+HCEXH0408BAT_1_257,loss of 10 points and drift of 30 ppm an hour,96.0,1.0,0.21,0.79,0.0,0.0,100.0,86.0
+HCEXH0408BAT_1_257,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,100.0,100.0,100.0
+HCEXH0408BAT_1_257,damp day: NOx 10% lower,0.0,0.0,,,,8.0,0.0,0.0
+HCEXH0408BAT_1_257,dry day: NOx 10% higher,10.0,1.0,1.0,0.0,0.0,0.0,38.0,0.0
+HCEXH0408BAT_1_257,CO2 flow stuck at its median,32.0,1.0,1.0,0.0,0.0,0.0,42.0,0.0
+HCEXH0408BAT_1_257,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,12.0,0.0
+HCEXH0408BAT_1_257,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_257,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAT_1_263,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_263,loss of 5 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0408BAT_1_263,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0408BAT_1_263,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,32.35
+HCEXH0408BAT_1_263,loss of 20 points,47.06,1.0,1.0,0.0,0.0,0.0,94.12,0.0
+HCEXH0408BAT_1_263,"loss of 5 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0408BAT_1_263,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0408BAT_1_263,"loss of 10 points, on and off every 10 min",38.24,1.0,1.0,0.0,0.0,0.0,82.35,23.53
+HCEXH0408BAT_1_263,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_263,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_263,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,70.59,0.0
+HCEXH0408BAT_1_263,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0408BAT_1_263,loss of 10 points and sensor reads 50% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,97.06
+HCEXH0408BAT_1_263,loss of 10 points and drift of 30 ppm an hour,82.35,1.0,0.11,0.89,0.0,0.0,100.0,73.53
+HCEXH0408BAT_1_263,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0408BAT_1_263,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_263,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_263,CO2 flow stuck at its median,100.0,1.0,1.0,0.0,0.0,0.0,100.0,14.71
+HCEXH0408BAT_1_263,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_263,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0408BAT_1_263,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAT_1_264,nothing added,0.0,0.0,,,,27.1,0.0,0.0
+HCEXH0408BAT_1_264,loss of 5 points,31.78,1.0,0.68,0.32,0.0,0.0,32.71,1.87
+HCEXH0408BAT_1_264,loss of 10 points,63.55,1.0,0.85,0.15,0.0,0.0,67.29,14.02
+HCEXH0408BAT_1_264,loss of 15 points,68.22,1.0,1.0,0.0,0.0,0.0,70.09,40.19
+HCEXH0408BAT_1_264,loss of 20 points,62.62,1.0,0.84,0.16,0.0,0.0,72.9,14.02
+HCEXH0408BAT_1_264,"loss of 5 points, strongest when cool",25.23,1.0,0.48,0.52,0.0,0.0,30.84,6.54
+HCEXH0408BAT_1_264,"loss of 10 points, strongest when cool",57.94,1.0,0.87,0.13,0.0,0.0,66.36,28.97
+HCEXH0408BAT_1_264,"loss of 10 points, on and off every 10 min",8.41,1.0,0.56,0.44,0.0,0.0,22.43,0.0
+HCEXH0408BAT_1_264,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,13.08,0.0,0.0
+HCEXH0408BAT_1_264,sensor sinks by 10% an hour,0.0,0.0,,,,34.58,0.0,0.0
+HCEXH0408BAT_1_264,dead sensor that flickers by 2 ppm,0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0408BAT_1_264,loss of 10 points and sensor reads 20% low,33.64,1.0,0.89,0.11,0.0,0.0,45.79,13.08
+HCEXH0408BAT_1_264,loss of 10 points and sensor reads 50% low,16.82,1.0,0.94,0.06,0.0,0.0,25.23,0.0
+HCEXH0408BAT_1_264,loss of 10 points and drift of 30 ppm an hour,83.18,1.0,0.0,1.0,0.0,0.0,91.59,66.36
+HCEXH0408BAT_1_264,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0408BAT_1_264,damp day: NOx 10% lower,0.0,0.0,,,,28.97,0.0,0.0
+HCEXH0408BAT_1_264,dry day: NOx 10% higher,0.0,0.0,,,,10.28,0.0,0.0
+HCEXH0408BAT_1_264,CO2 flow stuck at its median,0.0,0.0,,,,32.71,1.87,0.0
+HCEXH0408BAT_1_264,exhaust sensor stuck at 300 C,0.0,0.0,,,,27.1,0.0,0.0
+HCEXH0408BAT_1_264,values held for 5 s,0.0,0.0,,,,27.1,0.0,0.0
+HCEXH0408BAT_1_264,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0540LAX_250,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_250,loss of 5 points,9.68,1.0,1.0,0.0,0.0,0.0,56.45,0.0
+HCEXH0540LAX_250,loss of 10 points,95.16,1.0,1.0,0.0,0.0,0.0,100.0,35.48
+HCEXH0540LAX_250,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,69.35
+HCEXH0540LAX_250,loss of 20 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,88.71
+HCEXH0540LAX_250,"loss of 5 points, strongest when cool",8.06,1.0,1.0,0.0,0.0,0.0,69.35,0.0
+HCEXH0540LAX_250,"loss of 10 points, strongest when cool",95.16,1.0,1.0,0.0,0.0,0.0,100.0,37.1
+HCEXH0540LAX_250,"loss of 10 points, on and off every 10 min",17.74,1.0,1.0,0.0,0.0,0.0,30.65,0.0
+HCEXH0540LAX_250,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_250,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_250,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_250,loss of 10 points and sensor reads 20% low,69.35,1.0,1.0,0.0,0.0,0.0,87.1,14.52
+HCEXH0540LAX_250,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_250,loss of 10 points and drift of 30 ppm an hour,62.9,1.0,0.0,1.0,0.0,0.0,100.0,56.45
+HCEXH0540LAX_250,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0540LAX_250,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_250,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_250,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_250,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_250,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_250,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0540LAX_251,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_251,loss of 5 points,91.07,1.0,1.0,0.0,0.0,0.0,100.0,78.57
+HCEXH0540LAX_251,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0540LAX_251,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0540LAX_251,loss of 20 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,82.14
+HCEXH0540LAX_251,"loss of 5 points, strongest when cool",96.43,1.0,1.0,0.0,0.0,0.0,100.0,82.14
+HCEXH0540LAX_251,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0540LAX_251,"loss of 10 points, on and off every 10 min",1.79,1.0,1.0,0.0,0.0,0.0,7.14,0.0
+HCEXH0540LAX_251,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_251,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_251,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_251,loss of 10 points and sensor reads 20% low,94.64,1.0,1.0,0.0,0.0,0.0,100.0,76.79
+HCEXH0540LAX_251,loss of 10 points and sensor reads 50% low,37.5,1.0,1.0,0.0,0.0,0.0,50.0,0.0
+HCEXH0540LAX_251,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,96.43
+HCEXH0540LAX_251,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0540LAX_251,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_251,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_251,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_251,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_251,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_251,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0540LAX_253,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,loss of 5 points,0.0,0.0,,,,0.0,19.61,0.0
+HCEXH0540LAX_253,loss of 10 points,28.43,1.0,1.0,0.0,0.0,0.0,32.35,26.47
+HCEXH0540LAX_253,loss of 15 points,34.31,1.0,1.0,0.0,0.0,0.0,50.0,26.47
+HCEXH0540LAX_253,loss of 20 points,38.24,1.0,1.0,0.0,0.0,0.0,47.06,17.65
+HCEXH0540LAX_253,"loss of 5 points, strongest when cool",7.84,1.0,1.0,0.0,0.0,0.0,22.55,0.0
+HCEXH0540LAX_253,"loss of 10 points, strongest when cool",28.43,1.0,1.0,0.0,0.0,0.0,29.41,26.47
+HCEXH0540LAX_253,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,loss of 10 points and sensor reads 20% low,11.76,1.0,1.0,0.0,0.0,0.0,25.49,0.0
+HCEXH0540LAX_253,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,79.41
+HCEXH0540LAX_253,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0540LAX_253,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_253,"repaired: 10 points lost, then healthy",0.0,0.0,,,,80.39,0.0,0.0
+HCEXH0540LAX_261,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_261,loss of 5 points,97.73,1.0,1.0,0.0,0.0,0.0,100.0,65.91
+HCEXH0540LAX_261,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0540LAX_261,loss of 15 points,100.0,1.0,0.86,0.14,0.0,0.0,100.0,65.91
+HCEXH0540LAX_261,loss of 20 points,90.91,1.0,0.62,0.38,0.0,0.0,100.0,29.55
+HCEXH0540LAX_261,"loss of 5 points, strongest when cool",100.0,1.0,0.91,0.09,0.0,0.0,100.0,50.0
+HCEXH0540LAX_261,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0540LAX_261,"loss of 10 points, on and off every 10 min",2.27,1.0,1.0,0.0,0.0,0.0,45.45,0.0
+HCEXH0540LAX_261,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_261,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_261,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,34.09,0.0
+HCEXH0540LAX_261,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HCEXH0540LAX_261,loss of 10 points and sensor reads 50% low,97.73,1.0,0.93,0.07,0.0,0.0,100.0,52.27
+HCEXH0540LAX_261,loss of 10 points and drift of 30 ppm an hour,68.18,1.0,0.0,1.0,0.0,0.0,100.0,65.91
+HCEXH0540LAX_261,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0540LAX_261,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_261,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_261,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_261,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_261,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_261,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HCEXH0540LAX_262,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_262,loss of 5 points,54.17,1.0,1.0,0.0,0.0,0.0,100.0,12.5
+HCEXH0540LAX_262,loss of 10 points,79.17,1.0,1.0,0.0,0.0,0.0,100.0,54.17
+HCEXH0540LAX_262,loss of 15 points,79.17,1.0,1.0,0.0,0.0,0.0,100.0,45.83
+HCEXH0540LAX_262,loss of 20 points,87.5,1.0,1.0,0.0,0.0,0.0,87.5,37.5
+HCEXH0540LAX_262,"loss of 5 points, strongest when cool",37.5,1.0,1.0,0.0,0.0,0.0,79.17,0.0
+HCEXH0540LAX_262,"loss of 10 points, strongest when cool",79.17,1.0,1.0,0.0,0.0,0.0,100.0,50.0
+HCEXH0540LAX_262,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_262,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_262,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_262,dead sensor that flickers by 2 ppm,100.0,1.0,1.0,0.0,0.0,0.0,100.0,20.83
+HCEXH0540LAX_262,loss of 10 points and sensor reads 20% low,66.67,1.0,1.0,0.0,0.0,0.0,100.0,41.67
+HCEXH0540LAX_262,loss of 10 points and sensor reads 50% low,37.5,1.0,1.0,0.0,0.0,0.0,41.67,0.0
+HCEXH0540LAX_262,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+HCEXH0540LAX_262,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HCEXH0540LAX_262,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_262,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_262,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_262,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_262,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HCEXH0540LAX_262,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HFMXH06.7P4A_20220803,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20220803,loss of 5 points,57.58,1.0,0.97,0.03,0.0,0.0,59.09,9.09
+HFMXH06.7P4A_20220803,loss of 10 points,96.97,1.0,0.94,0.06,0.0,0.0,98.48,66.67
+HFMXH06.7P4A_20220803,loss of 15 points,100.0,1.0,0.95,0.05,0.0,0.0,100.0,84.85
+HFMXH06.7P4A_20220803,loss of 20 points,92.42,1.0,0.84,0.16,0.0,0.0,100.0,34.85
+HFMXH06.7P4A_20220803,"loss of 5 points, strongest when cool",54.55,1.0,0.94,0.06,0.0,0.0,59.09,4.55
+HFMXH06.7P4A_20220803,"loss of 10 points, strongest when cool",98.48,1.0,0.89,0.11,0.0,0.0,100.0,63.64
+HFMXH06.7P4A_20220803,"loss of 10 points, on and off every 10 min",7.58,1.0,1.0,0.0,0.0,0.0,7.58,0.0
+HFMXH06.7P4A_20220803,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,13.64,0.0
+HFMXH06.7P4A_20220803,sensor sinks by 10% an hour,0.0,0.0,,,,4.55,0.0,0.0
+HFMXH06.7P4A_20220803,dead sensor that flickers by 2 ppm,0.0,0.0,,,,63.64,34.85,0.0
+HFMXH06.7P4A_20220803,loss of 10 points and sensor reads 20% low,63.64,1.0,0.95,0.05,0.0,0.0,84.85,33.33
+HFMXH06.7P4A_20220803,loss of 10 points and sensor reads 50% low,18.18,1.0,1.0,0.0,0.0,0.0,34.85,0.0
+HFMXH06.7P4A_20220803,loss of 10 points and drift of 30 ppm an hour,92.42,1.0,0.3,0.7,0.0,0.0,100.0,63.64
+HFMXH06.7P4A_20220803,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HFMXH06.7P4A_20220803,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20220803,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20220803,CO2 flow stuck at its median,0.0,0.0,,,,0.0,3.03,0.0
+HFMXH06.7P4A_20220803,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20220803,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20220803,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HFMXH06.7P4A_20220831,nothing added,0.0,0.0,,,,93.33,0.0,0.0
+HFMXH06.7P4A_20220831,loss of 5 points,60.0,1.0,0.59,0.41,0.0,0.0,93.33,17.78
+HFMXH06.7P4A_20220831,loss of 10 points,100.0,1.0,0.58,0.42,0.0,0.0,100.0,100.0
+HFMXH06.7P4A_20220831,loss of 15 points,100.0,1.0,0.53,0.47,0.0,0.0,100.0,95.56
+HFMXH06.7P4A_20220831,loss of 20 points,100.0,1.0,0.44,0.56,0.0,0.0,100.0,75.56
+HFMXH06.7P4A_20220831,"loss of 5 points, strongest when cool",62.22,1.0,0.71,0.29,0.0,0.0,93.33,22.22
+HFMXH06.7P4A_20220831,"loss of 10 points, strongest when cool",100.0,1.0,0.62,0.38,0.0,0.0,100.0,100.0
+HFMXH06.7P4A_20220831,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20220831,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,35.56,0.0,0.0
+HFMXH06.7P4A_20220831,sensor sinks by 10% an hour,0.0,0.0,,,,93.33,0.0,0.0
+HFMXH06.7P4A_20220831,dead sensor that flickers by 2 ppm,0.0,0.0,,,,100.0,0.0,0.0
+HFMXH06.7P4A_20220831,loss of 10 points and sensor reads 20% low,100.0,1.0,0.71,0.29,0.0,0.0,100.0,100.0
+HFMXH06.7P4A_20220831,loss of 10 points and sensor reads 50% low,33.33,1.0,0.47,0.53,0.0,0.0,77.78,17.78
+HFMXH06.7P4A_20220831,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,97.78
+HFMXH06.7P4A_20220831,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HFMXH06.7P4A_20220831,damp day: NOx 10% lower,0.0,0.0,,,,95.56,0.0,0.0
+HFMXH06.7P4A_20220831,dry day: NOx 10% higher,0.0,0.0,,,,91.11,0.0,0.0
+HFMXH06.7P4A_20220831,CO2 flow stuck at its median,0.0,0.0,,,,95.56,0.0,0.0
+HFMXH06.7P4A_20220831,exhaust sensor stuck at 300 C,0.0,0.0,,,,93.33,0.0,0.0
+HFMXH06.7P4A_20220831,values held for 5 s,0.0,0.0,,,,93.33,0.0,0.0
+HFMXH06.7P4A_20220831,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HFMXH06.7P4A_20221019,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221019,loss of 5 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HFMXH06.7P4A_20221019,loss of 10 points,100.0,1.0,0.86,0.14,0.0,0.0,100.0,100.0
+HFMXH06.7P4A_20221019,loss of 15 points,100.0,1.0,0.56,0.44,0.0,0.0,100.0,78.95
+HFMXH06.7P4A_20221019,loss of 20 points,78.95,1.0,0.33,0.67,0.0,0.0,100.0,52.63
+HFMXH06.7P4A_20221019,"loss of 5 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,92.98
+HFMXH06.7P4A_20221019,"loss of 10 points, strongest when cool",100.0,1.0,0.95,0.05,0.0,0.0,100.0,100.0
+HFMXH06.7P4A_20221019,"loss of 10 points, on and off every 10 min",36.84,1.0,0.86,0.14,0.0,0.0,52.63,29.82
+HFMXH06.7P4A_20221019,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221019,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221019,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221019,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+HFMXH06.7P4A_20221019,loss of 10 points and sensor reads 50% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,68.42
+HFMXH06.7P4A_20221019,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+HFMXH06.7P4A_20221019,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HFMXH06.7P4A_20221019,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221019,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221019,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221019,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221019,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221019,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HFMXH06.7P4A_20221103,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,loss of 5 points,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,loss of 10 points,69.23,1.0,1.0,0.0,0.0,0.0,92.31,7.69
+HFMXH06.7P4A_20221103,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,69.23
+HFMXH06.7P4A_20221103,loss of 20 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,76.92
+HFMXH06.7P4A_20221103,"loss of 5 points, strongest when cool",0.0,0.0,,,,0.0,7.69,0.0
+HFMXH06.7P4A_20221103,"loss of 10 points, strongest when cool",69.23,1.0,1.0,0.0,0.0,0.0,69.23,15.38
+HFMXH06.7P4A_20221103,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,loss of 10 points and sensor reads 20% low,61.54,1.0,1.0,0.0,0.0,0.0,69.23,0.0
+HFMXH06.7P4A_20221103,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+HFMXH06.7P4A_20221103,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HFMXH06.7P4A_20221103,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HFMXH06.7P4A_20221103,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+HPCRH12.9M02_PCR17V03T1,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V03T1,loss of 5 points,11.36,1.0,1.0,0.0,0.0,0.0,11.36,1.14
+HPCRH12.9M02_PCR17V03T1,loss of 10 points,11.36,1.0,1.0,0.0,0.0,0.0,21.59,2.27
+HPCRH12.9M02_PCR17V03T1,loss of 15 points,11.36,1.0,1.0,0.0,0.0,0.0,14.77,0.0
+HPCRH12.9M02_PCR17V03T1,loss of 20 points,6.82,1.0,1.0,0.0,0.0,0.0,18.18,0.0
+HPCRH12.9M02_PCR17V03T1,"loss of 5 points, strongest when cool",10.23,1.0,1.0,0.0,0.0,0.0,11.36,0.0
+HPCRH12.9M02_PCR17V03T1,"loss of 10 points, strongest when cool",11.36,1.0,1.0,0.0,0.0,0.0,17.05,6.82
+HPCRH12.9M02_PCR17V03T1,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V03T1,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V03T1,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V03T1,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,17.05,0.0
+HPCRH12.9M02_PCR17V03T1,loss of 10 points and sensor reads 20% low,11.36,1.0,1.0,0.0,0.0,0.0,11.36,9.09
+HPCRH12.9M02_PCR17V03T1,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,9.09,0.0
+HPCRH12.9M02_PCR17V03T1,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.12,0.88,0.0,0.0,100.0,85.23
+HPCRH12.9M02_PCR17V03T1,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HPCRH12.9M02_PCR17V03T1,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V03T1,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V03T1,CO2 flow stuck at its median,0.0,0.0,,,,17.07,0.0,0.0
+HPCRH12.9M02_PCR17V03T1,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V03T1,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V03T1,"repaired: 10 points lost, then healthy",0.0,0.0,,,,62.5,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,loss of 5 points,13.41,1.0,1.0,0.0,0.0,0.0,13.41,0.0
+HPCRH12.9M02_PCR17V04T1,loss of 10 points,13.41,1.0,0.73,0.27,0.0,0.0,13.41,1.22
+HPCRH12.9M02_PCR17V04T1,loss of 15 points,14.63,1.0,0.75,0.25,0.0,0.0,15.85,2.44
+HPCRH12.9M02_PCR17V04T1,loss of 20 points,10.98,1.0,0.67,0.33,0.0,0.0,15.85,3.66
+HPCRH12.9M02_PCR17V04T1,"loss of 5 points, strongest when cool",10.98,1.0,1.0,0.0,0.0,0.0,10.98,0.0
+HPCRH12.9M02_PCR17V04T1,"loss of 10 points, strongest when cool",13.41,1.0,0.82,0.18,0.0,0.0,13.41,0.0
+HPCRH12.9M02_PCR17V04T1,"loss of 10 points, on and off every 10 min",13.41,1.0,0.73,0.27,0.0,0.0,13.41,2.44
+HPCRH12.9M02_PCR17V04T1,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,sensor sinks by 10% an hour,0.0,0.0,,,,26.83,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,dead sensor that flickers by 2 ppm,0.0,0.0,,,,100.0,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,loss of 10 points and sensor reads 20% low,13.41,1.0,0.91,0.09,0.0,0.0,13.41,1.22
+HPCRH12.9M02_PCR17V04T1,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,47.56,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,loss of 10 points and drift of 30 ppm an hour,90.24,1.0,0.0,1.0,0.0,0.0,100.0,59.76
+HPCRH12.9M02_PCR17V04T1,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HPCRH12.9M02_PCR17V04T1,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,CO2 flow stuck at its median,0.0,0.0,,,,51.7,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V04T1,"repaired: 10 points lost, then healthy",0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V05T1,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V05T1,loss of 5 points,14.46,1.0,1.0,0.0,0.0,0.0,21.69,0.0
+HPCRH12.9M02_PCR17V05T1,loss of 10 points,15.66,1.0,1.0,0.0,0.0,0.0,36.14,1.2
+HPCRH12.9M02_PCR17V05T1,loss of 15 points,15.66,1.0,1.0,0.0,0.0,0.0,15.66,0.0
+HPCRH12.9M02_PCR17V05T1,loss of 20 points,15.66,1.0,1.0,0.0,0.0,0.0,16.87,0.0
+HPCRH12.9M02_PCR17V05T1,"loss of 5 points, strongest when cool",14.46,1.0,1.0,0.0,0.0,0.0,18.07,1.2
+HPCRH12.9M02_PCR17V05T1,"loss of 10 points, strongest when cool",15.66,1.0,1.0,0.0,0.0,0.0,39.76,4.82
+HPCRH12.9M02_PCR17V05T1,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,1.2,0.0
+HPCRH12.9M02_PCR17V05T1,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V05T1,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V05T1,dead sensor that flickers by 2 ppm,0.0,0.0,,,,21.69,0.0,0.0
+HPCRH12.9M02_PCR17V05T1,loss of 10 points and sensor reads 20% low,14.46,1.0,1.0,0.0,0.0,0.0,27.71,2.41
+HPCRH12.9M02_PCR17V05T1,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,3.61,0.0
+HPCRH12.9M02_PCR17V05T1,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.04,0.96,0.0,0.0,100.0,96.39
+HPCRH12.9M02_PCR17V05T1,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+HPCRH12.9M02_PCR17V05T1,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V05T1,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V05T1,CO2 flow stuck at its median,17.78,1.0,0.0,0.0,1.0,46.11,17.78,8.89
+HPCRH12.9M02_PCR17V05T1,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V05T1,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+HPCRH12.9M02_PCR17V05T1,"repaired: 10 points lost, then healthy",0.0,0.0,,,,21.69,0.0,0.0
+JCEXH0912XAW_254,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JCEXH0912XAW_254,loss of 5 points,11.27,1.0,1.0,0.0,0.0,0.0,14.08,8.45
+JCEXH0912XAW_254,loss of 10 points,18.31,1.0,0.62,0.38,0.0,0.0,28.17,12.68
+JCEXH0912XAW_254,loss of 15 points,39.44,1.0,0.75,0.25,0.0,0.0,40.85,18.31
+JCEXH0912XAW_254,loss of 20 points,42.25,1.0,0.57,0.43,0.0,0.0,42.25,18.31
+JCEXH0912XAW_254,"loss of 5 points, strongest when cool",11.27,1.0,1.0,0.0,0.0,0.0,14.08,5.63
+JCEXH0912XAW_254,"loss of 10 points, strongest when cool",38.03,1.0,0.85,0.15,0.0,0.0,38.03,9.86
+JCEXH0912XAW_254,"loss of 10 points, on and off every 10 min",4.23,1.0,1.0,0.0,0.0,0.0,4.23,0.0
+JCEXH0912XAW_254,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JCEXH0912XAW_254,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JCEXH0912XAW_254,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,1.41,0.0
+JCEXH0912XAW_254,loss of 10 points and sensor reads 20% low,11.27,1.0,1.0,0.0,0.0,0.0,16.9,9.86
+JCEXH0912XAW_254,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+JCEXH0912XAW_254,loss of 10 points and drift of 30 ppm an hour,85.92,1.0,0.0,1.0,0.0,0.0,98.59,85.92
+JCEXH0912XAW_254,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JCEXH0912XAW_254,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JCEXH0912XAW_254,dry day: NOx 10% higher,0.0,0.0,,,,0.0,1.41,0.0
+JCEXH0912XAW_254,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+JCEXH0912XAW_254,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JCEXH0912XAW_254,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JCEXH0912XAW_254,"repaired: 10 points lost, then healthy",0.0,0.0,,,,67.61,0.0,0.0
+JDDXH14.8EAD_F0101,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0101,loss of 5 points,77.57,1.0,1.0,0.0,0.0,0.0,100.0,51.4
+JDDXH14.8EAD_F0101,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,96.26
+JDDXH14.8EAD_F0101,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,96.26
+JDDXH14.8EAD_F0101,loss of 20 points,100.0,1.0,0.85,0.15,0.0,0.0,100.0,50.47
+JDDXH14.8EAD_F0101,"loss of 5 points, strongest when cool",74.77,1.0,1.0,0.0,0.0,0.0,95.33,50.47
+JDDXH14.8EAD_F0101,"loss of 10 points, strongest when cool",98.13,1.0,1.0,0.0,0.0,0.0,100.0,94.39
+JDDXH14.8EAD_F0101,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0101,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0101,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0101,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0101,loss of 10 points and sensor reads 20% low,95.33,1.0,1.0,0.0,0.0,0.0,100.0,91.59
+JDDXH14.8EAD_F0101,loss of 10 points and sensor reads 50% low,42.99,1.0,1.0,0.0,0.0,0.0,80.37,22.43
+JDDXH14.8EAD_F0101,loss of 10 points and drift of 30 ppm an hour,99.07,1.0,0.0,1.0,0.0,0.0,100.0,85.98
+JDDXH14.8EAD_F0101,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0101,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0101,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0101,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0101,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0101,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0101,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+JDDXH14.8EAD_F0102,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0102,loss of 5 points,84.48,1.0,1.0,0.0,0.0,0.0,86.21,82.76
+JDDXH14.8EAD_F0102,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,81.03
+JDDXH14.8EAD_F0102,loss of 15 points,100.0,1.0,0.93,0.07,0.0,0.0,100.0,51.72
+JDDXH14.8EAD_F0102,loss of 20 points,81.03,1.0,0.4,0.6,0.0,0.0,100.0,5.17
+JDDXH14.8EAD_F0102,"loss of 5 points, strongest when cool",86.21,1.0,1.0,0.0,0.0,0.0,86.21,82.76
+JDDXH14.8EAD_F0102,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,74.14
+JDDXH14.8EAD_F0102,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,1.72,0.0
+JDDXH14.8EAD_F0102,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0102,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0102,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0102,loss of 10 points and sensor reads 20% low,87.93,1.0,1.0,0.0,0.0,0.0,100.0,87.93
+JDDXH14.8EAD_F0102,loss of 10 points and sensor reads 50% low,84.48,1.0,1.0,0.0,0.0,0.0,86.21,82.76
+JDDXH14.8EAD_F0102,loss of 10 points and drift of 30 ppm an hour,93.1,1.0,0.11,0.89,0.0,0.0,100.0,91.38
+JDDXH14.8EAD_F0102,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0102,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0102,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0102,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0102,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0102,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0102,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+JDDXH14.8EAD_F0105,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0105,loss of 5 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0105,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0105,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0105,loss of 20 points,100.0,1.0,0.64,0.36,0.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0105,"loss of 5 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0105,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0105,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0105,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0105,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0105,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0105,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0105,loss of 10 points and sensor reads 50% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+JDDXH14.8EAD_F0105,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0105,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JDDXH14.8EAD_F0105,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0105,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0105,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0105,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0105,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JDDXH14.8EAD_F0105,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+JNVXH07570SA_1NVX46304,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_1NVX46304,loss of 5 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,42.86
+JNVXH07570SA_1NVX46304,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+JNVXH07570SA_1NVX46304,loss of 15 points,28.57,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+JNVXH07570SA_1NVX46304,loss of 20 points,0.0,0.0,,,,0.0,71.43,0.0
+JNVXH07570SA_1NVX46304,"loss of 5 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,38.1
+JNVXH07570SA_1NVX46304,"loss of 10 points, strongest when cool",95.24,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+JNVXH07570SA_1NVX46304,"loss of 10 points, on and off every 10 min",71.43,1.0,1.0,0.0,0.0,0.0,76.19,0.0
+JNVXH07570SA_1NVX46304,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_1NVX46304,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_1NVX46304,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,100.0,0.0
+JNVXH07570SA_1NVX46304,loss of 10 points and sensor reads 20% low,90.48,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+JNVXH07570SA_1NVX46304,loss of 10 points and sensor reads 50% low,71.43,1.0,1.0,0.0,0.0,0.0,76.19,0.0
+JNVXH07570SA_1NVX46304,loss of 10 points and drift of 30 ppm an hour,23.81,1.0,0.0,1.0,0.0,0.0,57.14,0.0
+JNVXH07570SA_1NVX46304,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JNVXH07570SA_1NVX46304,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_1NVX46304,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_1NVX46304,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_1NVX46304,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_1NVX46304,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_1NVX46304,"repaired: 10 points lost, then healthy",0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_3NVX46035,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_3NVX46035,loss of 5 points,100.0,1.0,0.56,0.44,0.0,0.0,100.0,61.11
+JNVXH07570SA_3NVX46035,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JNVXH07570SA_3NVX46035,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JNVXH07570SA_3NVX46035,loss of 20 points,100.0,1.0,0.22,0.78,0.0,0.0,100.0,77.78
+JNVXH07570SA_3NVX46035,"loss of 5 points, strongest when cool",100.0,1.0,0.67,0.33,0.0,0.0,100.0,61.11
+JNVXH07570SA_3NVX46035,"loss of 10 points, strongest when cool",100.0,1.0,0.78,0.22,0.0,0.0,100.0,100.0
+JNVXH07570SA_3NVX46035,"loss of 10 points, on and off every 10 min",16.67,1.0,1.0,0.0,0.0,0.0,16.67,0.0
+JNVXH07570SA_3NVX46035,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_3NVX46035,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_3NVX46035,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,100.0,0.0
+JNVXH07570SA_3NVX46035,loss of 10 points and sensor reads 20% low,100.0,1.0,0.39,0.61,0.0,0.0,100.0,83.33
+JNVXH07570SA_3NVX46035,loss of 10 points and sensor reads 50% low,77.78,1.0,0.79,0.21,0.0,0.0,100.0,0.0
+JNVXH07570SA_3NVX46035,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,33.33
+JNVXH07570SA_3NVX46035,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JNVXH07570SA_3NVX46035,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_3NVX46035,dry day: NOx 10% higher,0.0,0.0,,,,0.0,16.67,0.0
+JNVXH07570SA_3NVX46035,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_3NVX46035,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_3NVX46035,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_3NVX46035,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+JNVXH07570SA_4NVX09807,nothing added,0.0,0.0,,,,27.78,5.56,0.0
+JNVXH07570SA_4NVX09807,loss of 5 points,27.78,1.0,0.8,0.2,0.0,0.0,72.22,0.0
+JNVXH07570SA_4NVX09807,loss of 10 points,94.44,1.0,0.82,0.18,0.0,0.0,94.44,22.22
+JNVXH07570SA_4NVX09807,loss of 15 points,100.0,1.0,0.94,0.06,0.0,0.0,100.0,33.33
+JNVXH07570SA_4NVX09807,loss of 20 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,77.78
+JNVXH07570SA_4NVX09807,"loss of 5 points, strongest when cool",16.67,1.0,1.0,0.0,0.0,0.0,66.67,0.0
+JNVXH07570SA_4NVX09807,"loss of 10 points, strongest when cool",72.22,1.0,0.85,0.15,0.0,0.0,77.78,11.11
+JNVXH07570SA_4NVX09807,"loss of 10 points, on and off every 10 min",22.22,1.0,1.0,0.0,0.0,0.0,22.22,0.0
+JNVXH07570SA_4NVX09807,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,5.56,11.11,0.0
+JNVXH07570SA_4NVX09807,sensor sinks by 10% an hour,0.0,0.0,,,,72.22,5.56,0.0
+JNVXH07570SA_4NVX09807,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,72.22,0.0
+JNVXH07570SA_4NVX09807,loss of 10 points and sensor reads 20% low,61.11,1.0,0.64,0.36,0.0,0.0,77.78,22.22
+JNVXH07570SA_4NVX09807,loss of 10 points and sensor reads 50% low,11.11,1.0,1.0,0.0,0.0,72.22,22.22,0.0
+JNVXH07570SA_4NVX09807,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+JNVXH07570SA_4NVX09807,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JNVXH07570SA_4NVX09807,damp day: NOx 10% lower,0.0,0.0,,,,66.67,0.0,0.0
+JNVXH07570SA_4NVX09807,dry day: NOx 10% higher,0.0,0.0,,,,22.22,11.11,0.0
+JNVXH07570SA_4NVX09807,CO2 flow stuck at its median,0.0,0.0,,,,0.0,5.56,0.0
+JNVXH07570SA_4NVX09807,exhaust sensor stuck at 300 C,0.0,0.0,,,,27.78,5.56,0.0
+JNVXH07570SA_4NVX09807,values held for 5 s,0.0,0.0,,,,66.67,0.0,0.0
+JNVXH07570SA_4NVX09807,"repaired: 10 points lost, then healthy",0.0,0.0,,,,72.22,0.0,0.0
+JNVXH07570SA_5NVX55016,nothing added,17.09,1.0,0.91,0.09,0.0,0.0,21.61,1.51
+JNVXH07570SA_5NVX55016,loss of 5 points,45.73,1.0,0.86,0.14,0.0,0.0,57.79,25.13
+JNVXH07570SA_5NVX55016,loss of 10 points,69.85,1.0,0.96,0.04,0.0,0.0,78.39,50.75
+JNVXH07570SA_5NVX55016,loss of 15 points,74.87,1.0,0.84,0.16,0.0,0.0,79.9,52.76
+JNVXH07570SA_5NVX55016,loss of 20 points,63.32,1.0,0.71,0.29,0.0,0.0,77.89,18.59
+JNVXH07570SA_5NVX55016,"loss of 5 points, strongest when cool",45.23,1.0,0.86,0.14,0.0,0.0,57.29,27.64
+JNVXH07570SA_5NVX55016,"loss of 10 points, strongest when cool",69.85,1.0,0.9,0.1,0.0,0.0,78.39,56.28
+JNVXH07570SA_5NVX55016,"loss of 10 points, on and off every 10 min",40.7,1.0,0.74,0.26,0.0,0.0,51.26,21.11
+JNVXH07570SA_5NVX55016,"loss of 10 points, 5 min in every 30",20.1,1.0,0.9,0.1,0.0,0.0,21.61,2.01
+JNVXH07570SA_5NVX55016,sensor sinks by 10% an hour,7.54,1.0,0.87,0.13,0.0,3.02,8.04,0.0
+JNVXH07570SA_5NVX55016,dead sensor that flickers by 2 ppm,0.0,0.0,,,,89.45,1.51,0.0
+JNVXH07570SA_5NVX55016,loss of 10 points and sensor reads 20% low,49.75,1.0,0.82,0.18,0.0,0.0,61.81,36.18
+JNVXH07570SA_5NVX55016,loss of 10 points and sensor reads 50% low,31.66,1.0,0.67,0.33,0.0,0.0,33.17,9.55
+JNVXH07570SA_5NVX55016,loss of 10 points and drift of 30 ppm an hour,81.91,1.0,0.07,0.93,0.0,0.0,99.5,59.8
+JNVXH07570SA_5NVX55016,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,100.0,100.0,100.0
+JNVXH07570SA_5NVX55016,damp day: NOx 10% lower,6.53,1.0,0.85,0.15,0.0,0.0,8.54,0.0
+JNVXH07570SA_5NVX55016,dry day: NOx 10% higher,22.11,1.0,0.91,0.09,0.0,0.0,23.62,2.01
+JNVXH07570SA_5NVX55016,CO2 flow stuck at its median,17.09,1.0,0.91,0.09,0.0,0.0,22.11,1.51
+JNVXH07570SA_5NVX55016,exhaust sensor stuck at 300 C,17.09,1.0,0.91,0.09,0.0,0.0,21.61,1.51
+JNVXH07570SA_5NVX55016,values held for 5 s,3.52,1.0,0.0,1.0,0.0,0.0,12.06,1.01
+JNVXH07570SA_5NVX55016,"repaired: 10 points lost, then healthy",1.51,1.0,0.0,1.0,0.0,100.0,1.51,0.0
+JNVXH07570SA_6NVX39194,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_6NVX39194,loss of 5 points,0.0,0.0,,,,0.0,45.0,0.0
+JNVXH07570SA_6NVX39194,loss of 10 points,45.0,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+JNVXH07570SA_6NVX39194,loss of 15 points,55.0,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+JNVXH07570SA_6NVX39194,loss of 20 points,0.0,0.0,,,,0.0,80.0,0.0
+JNVXH07570SA_6NVX39194,"loss of 5 points, strongest when cool",0.0,0.0,,,,0.0,10.0,0.0
+JNVXH07570SA_6NVX39194,"loss of 10 points, strongest when cool",35.0,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+JNVXH07570SA_6NVX39194,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_6NVX39194,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_6NVX39194,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_6NVX39194,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,100.0,0.0
+JNVXH07570SA_6NVX39194,loss of 10 points and sensor reads 20% low,0.0,0.0,,,,0.0,40.0,0.0
+JNVXH07570SA_6NVX39194,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_6NVX39194,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,50.0
+JNVXH07570SA_6NVX39194,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JNVXH07570SA_6NVX39194,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_6NVX39194,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_6NVX39194,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_6NVX39194,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_6NVX39194,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_6NVX39194,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+JNVXH07570SA_7NVX01773,nothing added,1.75,1.0,1.0,0.0,0.0,0.0,12.28,0.0
+JNVXH07570SA_7NVX01773,loss of 5 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,94.74
+JNVXH07570SA_7NVX01773,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JNVXH07570SA_7NVX01773,loss of 15 points,100.0,1.0,0.93,0.07,0.0,0.0,100.0,45.61
+JNVXH07570SA_7NVX01773,loss of 20 points,66.67,1.0,0.63,0.37,0.0,0.0,100.0,17.54
+JNVXH07570SA_7NVX01773,"loss of 5 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,94.74
+JNVXH07570SA_7NVX01773,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JNVXH07570SA_7NVX01773,"loss of 10 points, on and off every 10 min",52.63,1.0,1.0,0.0,0.0,0.0,77.19,17.54
+JNVXH07570SA_7NVX01773,"loss of 10 points, 5 min in every 30",10.53,1.0,1.0,0.0,0.0,0.0,29.82,0.0
+JNVXH07570SA_7NVX01773,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_7NVX01773,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,85.96,0.0
+JNVXH07570SA_7NVX01773,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JNVXH07570SA_7NVX01773,loss of 10 points and sensor reads 50% low,82.46,1.0,1.0,0.0,0.0,0.0,84.21,66.67
+JNVXH07570SA_7NVX01773,loss of 10 points and drift of 30 ppm an hour,63.16,1.0,0.08,0.92,0.0,0.0,100.0,52.63
+JNVXH07570SA_7NVX01773,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JNVXH07570SA_7NVX01773,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_7NVX01773,dry day: NOx 10% higher,5.26,1.0,1.0,0.0,0.0,0.0,22.81,0.0
+JNVXH07570SA_7NVX01773,CO2 flow stuck at its median,5.26,1.0,1.0,0.0,0.0,0.0,8.77,0.0
+JNVXH07570SA_7NVX01773,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,10.53,0.0
+JNVXH07570SA_7NVX01773,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JNVXH07570SA_7NVX01773,"repaired: 10 points lost, then healthy",0.0,0.0,,,,94.74,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,loss of 5 points,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,loss of 10 points,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,loss of 15 points,0.0,0.0,,,,0.0,15.56,0.0
+JPCRH12.9M01_PCR18V01T2,loss of 20 points,8.89,1.0,1.0,0.0,0.0,0.0,17.78,0.0
+JPCRH12.9M01_PCR18V01T2,"loss of 5 points, strongest when cool",0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,"loss of 10 points, strongest when cool",0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,dead sensor that flickers by 2 ppm,0.0,0.0,,,,75.56,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,loss of 10 points and sensor reads 20% low,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,loss of 10 points and drift of 30 ppm an hour,55.56,1.0,0.0,1.0,0.0,0.0,100.0,28.89
+JPCRH12.9M01_PCR18V01T2,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JPCRH12.9M01_PCR18V01T2,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,CO2 flow stuck at its median,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V01T2,"repaired: 10 points lost, then healthy",0.0,0.0,,,,40.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,loss of 5 points,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,loss of 10 points,21.43,1.0,1.0,0.0,0.0,0.0,28.57,0.0
+JPCRH12.9M01_PCR18V02T3,loss of 15 points,28.57,1.0,1.0,0.0,0.0,0.0,28.57,0.0
+JPCRH12.9M01_PCR18V02T3,loss of 20 points,25.0,1.0,1.0,0.0,0.0,0.0,32.14,0.0
+JPCRH12.9M01_PCR18V02T3,"loss of 5 points, strongest when cool",0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,"loss of 10 points, strongest when cool",21.43,1.0,1.0,0.0,0.0,0.0,28.57,0.0
+JPCRH12.9M01_PCR18V02T3,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,dead sensor that flickers by 2 ppm,0.0,0.0,,,,100.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,loss of 10 points and sensor reads 20% low,0.0,0.0,,,,0.0,21.43,0.0
+JPCRH12.9M01_PCR18V02T3,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+JPCRH12.9M01_PCR18V02T3,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JPCRH12.9M01_PCR18V02T3,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,CO2 flow stuck at its median,41.86,1.0,0.0,0.0,1.0,50.0,41.86,0.0
+JPCRH12.9M01_PCR18V02T3,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V02T3,"repaired: 10 points lost, then healthy",0.0,0.0,,,,57.14,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,nothing added,0.0,0.0,,,,100.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,loss of 5 points,0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,loss of 10 points,100.0,1.0,0.9,0.1,0.0,0.0,100.0,37.93
+JPCRH12.9M01_PCR18V03T1,loss of 15 points,100.0,1.0,0.66,0.34,0.0,0.0,100.0,97.7
+JPCRH12.9M01_PCR18V03T1,loss of 20 points,100.0,1.0,0.4,0.6,0.0,0.0,100.0,100.0
+JPCRH12.9M01_PCR18V03T1,"loss of 5 points, strongest when cool",0.0,0.0,,,,0.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,"loss of 10 points, strongest when cool",100.0,1.0,0.9,0.1,0.0,0.0,100.0,29.89
+JPCRH12.9M01_PCR18V03T1,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,19.54,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,100.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,sensor sinks by 10% an hour,0.0,0.0,,,,100.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,dead sensor that flickers by 2 ppm,0.0,0.0,,,,100.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,loss of 10 points and sensor reads 20% low,60.92,1.0,1.0,0.0,0.0,0.0,87.36,4.6
+JPCRH12.9M01_PCR18V03T1,loss of 10 points and sensor reads 50% low,1.15,1.0,1.0,0.0,0.0,0.0,24.14,0.0
+JPCRH12.9M01_PCR18V03T1,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+JPCRH12.9M01_PCR18V03T1,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JPCRH12.9M01_PCR18V03T1,damp day: NOx 10% lower,0.0,0.0,,,,100.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,dry day: NOx 10% higher,0.0,0.0,,,,100.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,CO2 flow stuck at its median,0.0,0.0,,,,100.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,exhaust sensor stuck at 300 C,0.0,0.0,,,,100.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,values held for 5 s,0.0,0.0,,,,100.0,0.0,0.0
+JPCRH12.9M01_PCR18V03T1,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+JVPTH12.8G01_VPT003775,nothing added,1.09,1.0,1.0,0.0,0.0,6.52,2.17,0.0
+JVPTH12.8G01_VPT003775,loss of 5 points,68.48,1.0,1.0,0.0,0.0,0.0,77.17,4.35
+JVPTH12.8G01_VPT003775,loss of 10 points,70.65,1.0,1.0,0.0,0.0,0.0,93.48,28.26
+JVPTH12.8G01_VPT003775,loss of 15 points,64.13,1.0,0.98,0.02,0.0,0.0,88.04,6.52
+JVPTH12.8G01_VPT003775,loss of 20 points,41.3,1.0,1.0,0.0,0.0,0.0,83.7,0.0
+JVPTH12.8G01_VPT003775,"loss of 5 points, strongest when cool",70.65,1.0,1.0,0.0,0.0,0.0,77.17,4.35
+JVPTH12.8G01_VPT003775,"loss of 10 points, strongest when cool",76.09,1.0,1.0,0.0,0.0,0.0,91.3,34.78
+JVPTH12.8G01_VPT003775,"loss of 10 points, on and off every 10 min",36.96,1.0,1.0,0.0,0.0,0.0,50.0,0.0
+JVPTH12.8G01_VPT003775,"loss of 10 points, 5 min in every 30",9.78,1.0,1.0,0.0,0.0,0.0,23.91,0.0
+JVPTH12.8G01_VPT003775,sensor sinks by 10% an hour,0.0,0.0,,,,44.57,0.0,0.0
+JVPTH12.8G01_VPT003775,dead sensor that flickers by 2 ppm,56.52,1.0,1.0,0.0,0.0,29.35,66.3,0.0
+JVPTH12.8G01_VPT003775,loss of 10 points and sensor reads 20% low,78.26,1.0,1.0,0.0,0.0,0.0,81.52,44.57
+JVPTH12.8G01_VPT003775,loss of 10 points and sensor reads 50% low,47.83,1.0,1.0,0.0,0.0,0.0,58.7,7.61
+JVPTH12.8G01_VPT003775,loss of 10 points and drift of 30 ppm an hour,21.74,1.0,0.0,1.0,0.0,0.0,41.3,1.09
+JVPTH12.8G01_VPT003775,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,100.0,100.0,100.0
+JVPTH12.8G01_VPT003775,damp day: NOx 10% lower,0.0,0.0,,,,10.87,1.09,0.0
+JVPTH12.8G01_VPT003775,dry day: NOx 10% higher,1.09,1.0,1.0,0.0,0.0,0.0,7.61,0.0
+JVPTH12.8G01_VPT003775,CO2 flow stuck at its median,0.0,0.0,,,,0.0,6.06,0.0
+JVPTH12.8G01_VPT003775,exhaust sensor stuck at 300 C,1.09,1.0,1.0,0.0,0.0,6.52,2.17,0.0
+JVPTH12.8G01_VPT003775,values held for 5 s,2.17,1.0,0.0,1.0,0.0,8.7,2.17,0.0
+JVPTH12.8G01_VPT003775,"repaired: 10 points lost, then healthy",0.0,0.0,,,,94.57,0.0,0.0
+JVPTH12.8G01_VPT0072902,nothing added,0.0,0.0,,,,1.75,0.0,0.0
+JVPTH12.8G01_VPT0072902,loss of 5 points,80.7,1.0,0.8,0.2,0.0,0.0,94.74,40.35
+JVPTH12.8G01_VPT0072902,loss of 10 points,96.49,1.0,0.8,0.2,0.0,0.0,100.0,66.67
+JVPTH12.8G01_VPT0072902,loss of 15 points,100.0,1.0,0.77,0.23,0.0,0.0,100.0,54.39
+JVPTH12.8G01_VPT0072902,loss of 20 points,56.14,1.0,0.72,0.28,0.0,0.0,92.98,14.04
+JVPTH12.8G01_VPT0072902,"loss of 5 points, strongest when cool",64.91,1.0,0.76,0.24,0.0,0.0,92.98,36.84
+JVPTH12.8G01_VPT0072902,"loss of 10 points, strongest when cool",96.49,1.0,0.8,0.2,0.0,0.0,100.0,66.67
+JVPTH12.8G01_VPT0072902,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT0072902,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT0072902,sensor sinks by 10% an hour,0.0,0.0,,,,100.0,0.0,0.0
+JVPTH12.8G01_VPT0072902,dead sensor that flickers by 2 ppm,0.0,0.0,,,,0.0,100.0,0.0
+JVPTH12.8G01_VPT0072902,loss of 10 points and sensor reads 20% low,68.42,1.0,0.74,0.26,0.0,0.0,94.74,43.86
+JVPTH12.8G01_VPT0072902,loss of 10 points and sensor reads 50% low,28.07,1.0,0.81,0.19,0.0,0.0,29.82,14.04
+JVPTH12.8G01_VPT0072902,loss of 10 points and drift of 30 ppm an hour,71.93,1.0,0.0,1.0,0.0,0.0,84.21,40.35
+JVPTH12.8G01_VPT0072902,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JVPTH12.8G01_VPT0072902,damp day: NOx 10% lower,0.0,0.0,,,,7.02,0.0,0.0
+JVPTH12.8G01_VPT0072902,dry day: NOx 10% higher,0.0,0.0,,,,0.0,5.26,0.0
+JVPTH12.8G01_VPT0072902,CO2 flow stuck at its median,0.0,0.0,,,,29.67,0.0,0.0
+JVPTH12.8G01_VPT0072902,exhaust sensor stuck at 300 C,0.0,0.0,,,,1.75,0.0,0.0
+JVPTH12.8G01_VPT0072902,values held for 5 s,0.0,0.0,,,,5.26,0.0,0.0
+JVPTH12.8G01_VPT0072902,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+JVPTH12.8G01_VPT209222,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209222,loss of 5 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,81.82
+JVPTH12.8G01_VPT209222,loss of 10 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JVPTH12.8G01_VPT209222,loss of 15 points,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JVPTH12.8G01_VPT209222,loss of 20 points,100.0,1.0,0.45,0.55,0.0,0.0,100.0,54.55
+JVPTH12.8G01_VPT209222,"loss of 5 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,81.82
+JVPTH12.8G01_VPT209222,"loss of 10 points, strongest when cool",100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JVPTH12.8G01_VPT209222,"loss of 10 points, on and off every 10 min",0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209222,"loss of 10 points, 5 min in every 30",0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209222,sensor sinks by 10% an hour,0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209222,dead sensor that flickers by 2 ppm,0.0,0.0,,,,100.0,0.0,0.0
+JVPTH12.8G01_VPT209222,loss of 10 points and sensor reads 20% low,100.0,1.0,1.0,0.0,0.0,0.0,100.0,100.0
+JVPTH12.8G01_VPT209222,loss of 10 points and sensor reads 50% low,0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209222,loss of 10 points and drift of 30 ppm an hour,100.0,1.0,0.0,1.0,0.0,0.0,100.0,100.0
+JVPTH12.8G01_VPT209222,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JVPTH12.8G01_VPT209222,damp day: NOx 10% lower,0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209222,dry day: NOx 10% higher,0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209222,CO2 flow stuck at its median,0.0,0.0,,,,0.0,54.55,0.0
+JVPTH12.8G01_VPT209222,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209222,values held for 5 s,0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209222,"repaired: 10 points lost, then healthy",0.0,0.0,,,,100.0,0.0,0.0
+JVPTH12.8G01_VPT209225,nothing added,0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209225,loss of 5 points,61.17,1.0,1.0,0.0,0.0,0.0,69.9,59.22
+JVPTH12.8G01_VPT209225,loss of 10 points,59.22,1.0,1.0,0.0,0.0,0.0,67.96,4.85
+JVPTH12.8G01_VPT209225,loss of 15 points,30.1,1.0,1.0,0.0,0.0,0.0,46.6,0.0
+JVPTH12.8G01_VPT209225,loss of 20 points,0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209225,"loss of 5 points, strongest when cool",61.17,1.0,1.0,0.0,0.0,0.0,68.93,49.51
+JVPTH12.8G01_VPT209225,"loss of 10 points, strongest when cool",46.6,1.0,1.0,0.0,0.0,0.0,65.05,0.0
+JVPTH12.8G01_VPT209225,"loss of 10 points, on and off every 10 min",51.46,1.0,1.0,0.0,0.0,0.0,59.22,33.98
+JVPTH12.8G01_VPT209225,"loss of 10 points, 5 min in every 30",14.56,1.0,1.0,0.0,0.0,0.0,15.53,0.0
+JVPTH12.8G01_VPT209225,sensor sinks by 10% an hour,0.97,1.0,0.0,1.0,0.0,5.83,7.77,0.0
+JVPTH12.8G01_VPT209225,dead sensor that flickers by 2 ppm,23.3,1.0,1.0,0.0,0.0,0.0,100.0,0.0
+JVPTH12.8G01_VPT209225,loss of 10 points and sensor reads 20% low,59.22,1.0,1.0,0.0,0.0,0.0,69.9,28.16
+JVPTH12.8G01_VPT209225,loss of 10 points and sensor reads 50% low,75.73,1.0,0.78,0.22,0.0,0.0,75.73,60.19
+JVPTH12.8G01_VPT209225,loss of 10 points and drift of 30 ppm an hour,16.5,1.0,1.0,0.0,0.0,0.0,53.4,0.0
+JVPTH12.8G01_VPT209225,"loss of 10 points, then stuck sensor",100.0,1.0,0.0,0.0,1.0,0.0,100.0,100.0
+JVPTH12.8G01_VPT209225,damp day: NOx 10% lower,0.0,0.0,,,,1.94,1.94,0.0
+JVPTH12.8G01_VPT209225,dry day: NOx 10% higher,0.0,0.0,,,,0.0,3.88,0.0
+JVPTH12.8G01_VPT209225,CO2 flow stuck at its median,0.0,0.0,,,,0.0,7.83,0.0
+JVPTH12.8G01_VPT209225,exhaust sensor stuck at 300 C,0.0,0.0,,,,0.0,0.0,0.0
+JVPTH12.8G01_VPT209225,values held for 5 s,24.27,1.0,0.0,1.0,0.0,0.0,26.21,17.48
+JVPTH12.8G01_VPT209225,"repaired: 10 points lost, then healthy",0.0,0.0,,,,67.96,0.0,0.0

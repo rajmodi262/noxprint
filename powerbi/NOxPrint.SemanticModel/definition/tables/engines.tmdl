@@ -1,0 +1,169 @@
+table engines
+	lineageTag: 7b12b66c-9406-4f89-a685-3a9c02e8e3bf
+
+	measure Engines = COUNTROWS(engines)
+		formatString: #,0
+		lineageTag: 646c3ff0-eb9b-490b-854c-3422b9a80c2b
+
+	measure 'Engines above limit' = CALCULATE(COUNTROWS(engines), engines[above_limit] = 1) + 0
+		formatString: #,0
+		lineageTag: 730fbdc7-fdaf-431e-a66a-e6f4c89aa37f
+
+	measure 'Above limit %' = DIVIDE([Engines above limit], COUNT(engines[level]))
+		formatString: 0%
+		lineageTag: 0bf7b1d5-55ee-4221-9acb-d1202e048c9c
+
+	measure 'Middle NOx level' = MEDIAN(engines[level])
+		formatString: 0.00
+		lineageTag: 2b6fba49-82fc-42a8-ace2-906fd2844a95
+
+	measure 'NOx level' = AVERAGE(engines[level])
+		formatString: 0.00
+		lineageTag: aa5418a3-72a2-45ce-8a1e-40ed0dbae065
+
+	measure 'Miles driven' = AVERAGE(engines[miles])
+		formatString: #,0
+		lineageTag: 997ffbd8-4b43-4c82-af82-3c34de910518
+
+	measure 'Failed official test %' = DIVIDE(CALCULATE(COUNTROWS(engines), FILTER(engines, NOT ISBLANK(engines[nox_pass_ratio]) && engines[nox_pass_ratio] < 0.9)), COUNT(engines[nox_pass_ratio]))
+		formatString: 0%
+		lineageTag: f32dc7d1-d284-4ca0-9030-51ccafa98247
+
+	measure 'Plume place' = MAX(engines[plume])
+		formatString: 0.00
+		lineageTag: 7c2d7fa9-3d51-4c6c-94d0-d6a19a2d6f3d
+
+	measure 'Plume height' = MAX(engines[height])
+		formatString: 0.00
+		lineageTag: dcbf6180-a6ff-4282-8053-e176a7765435
+
+	measure 'Recalled above limit' = CALCULATE([Above limit %], engines[test_group] = "Recalled families, tested 2011 to 2015")
+		formatString: 0%
+		lineageTag: ba7c2b1f-fb80-4d0e-88e4-0c84a1e2f677
+
+	measure 'Others above limit' = CALCULATE([Above limit %], engines[test_group] = "Other families, tested 2011 to 2015")
+		formatString: 0%
+		lineageTag: a3eff8ab-4aea-430c-9c7a-10e7a06ec13e
+
+	measure 'Big print' = VAR e = IF(COUNTROWS(VALUES(engines[engine])) = 1, VALUES(engines[engine]), "2014_BCEXH0912XAQ_170") RETURN SUBSTITUTE(CALCULATE(MAX(engines[nox_print]), engines[engine] = e), "</svg>", "<style>@media (prefers-reduced-motion:no-preference){.r{transform-origin:200px 200px;animation:r 9s linear infinite}@keyframes r{to{transform:rotate(360deg)}}}</style><path class='r' d='M200 200L200 8A192 192 0 0 1 265 19Z' fill='%23eaf2f6' opacity='.16'/></svg>")
+		lineageTag: 47941dca-7aa9-4554-81aa-a4276a2da71a
+		dataCategory: ImageUrl
+
+	measure Story = VAR e = IF(COUNTROWS(VALUES(engines[engine])) = 1, VALUES(engines[engine]), "2014_BCEXH0912XAQ_170") RETURN VAR m = CALCULATE(MAX(engines[miles]), engines[engine] = e) VAR p = CALCULATE(MIN(engines[nox_pass_ratio]), engines[engine] = e) VAR v = CALCULATE(MAX(engines[level]), engines[engine] = e) VAR c = CALCULATE(CONCATENATEX(VALUES(codes[part]), LOWER(codes[part]), ", "), engines[engine] = e) RETURN e & UNICHAR(10) & UNICHAR(10) & IF(ISBLANK(m), "Mileage not known", FORMAT(m, "#,0") & " miles") & UNICHAR(10) & IF(ISBLANK(v), "NOx level could not be measured", IF(v > 0.5942, "Above the limit for similar engines", "Under the limit for similar engines")) & UNICHAR(10) & IF(ISBLANK(p), "No official result", IF(p < 0.9, "Failed the official NOx test", "Passed the official NOx test")) & UNICHAR(10) & IF(c = "", "No stored fault code for a listed part", "Stored fault codes for: " & c)
+		lineageTag: 200a497d-c2ee-4b3d-af08-4d37f44bab9f
+
+	measure 'Filters on X-ray' = VAR s = IF(ISFILTERED(engines[test_group]), "Group of engines: " & IF(COUNTROWS(VALUES(engines[test_group])) > 3, COUNTROWS(VALUES(engines[test_group])) & " chosen", CONCATENATEX(VALUES(engines[test_group]), engines[test_group], ", ")) & ". ", "") & IF(ISFILTERED(engines[nox_result]), "Result: " & IF(COUNTROWS(VALUES(engines[nox_result])) > 3, COUNTROWS(VALUES(engines[nox_result])) & " chosen", CONCATENATEX(VALUES(engines[nox_result]), engines[nox_result], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: 53810dde-fd43-46c4-984a-03233133f9d8
+
+	measure 'Filters on NOx prints' = VAR s = IF(ISFILTERED(engines[test_group]), "Group of engines: " & IF(COUNTROWS(VALUES(engines[test_group])) > 3, COUNTROWS(VALUES(engines[test_group])) & " chosen", CONCATENATEX(VALUES(engines[test_group]), engines[test_group], ", ")) & ". ", "") & IF(ISFILTERED(engines[nox_result]), "Result: " & IF(COUNTROWS(VALUES(engines[nox_result])) > 3, COUNTROWS(VALUES(engines[nox_result])) & " chosen", CONCATENATEX(VALUES(engines[nox_result]), engines[nox_result], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: 4fa700b1-09b4-487d-a822-5fcf4de44255
+
+	column engine
+		dataType: string
+		lineageTag: 69368b4f-85a5-466e-a1f3-ad623ceb3f78
+		summarizeBy: none
+		sourceColumn: engine
+
+	column family
+		dataType: string
+		lineageTag: 738f5929-16cc-4756-adb6-0abd94477051
+		summarizeBy: none
+		sourceColumn: family
+
+	column test_group
+		dataType: string
+		lineageTag: 88dc5d53-82b4-401b-b83c-253146ac8ac9
+		summarizeBy: none
+		sourceColumn: test_group
+
+	column recordings
+		dataType: int64
+		lineageTag: 02d33dd6-328b-4eef-9bf8-98da3789c0c4
+		summarizeBy: none
+		sourceColumn: recordings
+
+	column miles
+		dataType: double
+		lineageTag: abc2ded2-bd67-44db-b053-accd493f3ac9
+		summarizeBy: none
+		sourceColumn: miles
+
+	column level
+		dataType: double
+		lineageTag: 8b7c8684-1303-40c5-b2b0-5b2fe5116a43
+		summarizeBy: none
+		sourceColumn: level
+
+	column nox_pass_ratio
+		dataType: double
+		lineageTag: f64743ea-ff64-4325-92e4-09705b702de3
+		summarizeBy: none
+		sourceColumn: nox_pass_ratio
+
+	column above_limit
+		dataType: int64
+		lineageTag: cbcb3ad3-7984-4f15-a8ea-d372a033d5d7
+		summarizeBy: none
+		sourceColumn: above_limit
+
+	column trip_check
+		dataType: string
+		lineageTag: 083aa450-06de-4b3a-b90b-b02f91a5b122
+		summarizeBy: none
+		sourceColumn: trip_check
+
+	column nox_print
+		dataType: string
+		lineageTag: efb28834-7d53-4fc7-903c-82faef0d0920
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: nox_print
+
+	column plume
+		dataType: double
+		isHidden
+		lineageTag: 0a4457a7-bad3-45e6-8739-f30abc9536eb
+		summarizeBy: none
+		sourceColumn: plume
+
+	column height
+		dataType: double
+		isHidden
+		lineageTag: a364aafb-9d01-459c-aeb0-64d6a19e1140
+		summarizeBy: none
+		sourceColumn: height
+
+	column nox_result
+		dataType: string
+		lineageTag: ab2b5798-f8f5-44ba-b2c7-aed548033569
+		summarizeBy: none
+		sourceColumn: nox_result
+
+	column level_band
+		dataType: string
+		lineageTag: 4d63b0f8-7e1f-40c5-b4d9-2ffe5999c6e7
+		summarizeBy: none
+		sourceColumn: level_band
+
+	column nox_level
+		dataType: string
+		lineageTag: d2db97ed-f2f2-4e0b-a848-ee72d937a43b
+		summarizeBy: none
+		sourceColumn: nox_level
+		sortByColumn: level_no
+
+	column level_no
+		dataType: int64
+		lineageTag: ce37ac3f-6219-4e71-8265-d071adc99019
+		summarizeBy: none
+		sourceColumn: level_no
+
+	partition engines = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="engines"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "engines.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"engine", type text}, {"family", type text}, {"test_group", type text}, {"recordings", Int64.Type}, {"miles", type number}, {"level", type number}, {"nox_pass_ratio", type number}, {"above_limit", Int64.Type}, {"trip_check", type text}, {"nox_print", type text}, {"plume", type number}, {"height", type number}, {"nox_result", type text}, {"level_band", type text}, {"nox_level", type text}, {"level_no", Int64.Type}}, "en-US")
+				in
+					Typed
+

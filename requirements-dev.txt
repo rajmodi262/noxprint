@@ -1,0 +1,7 @@
+# Only for the experiments, the Excel files and the build. The app itself needs requirements.txt.
+-r requirements.txt
+scipy==1.15.3
+openpyxl==3.1.5
+psycopg2-binary==2.9.12
+pyinstaller==5.13.2
+ruff==0.15.12

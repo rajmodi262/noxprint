@@ -1,0 +1,86 @@
+{
+ "name": "theme.json",
+ "dataColors": [
+  "#338ced",
+  "#e76624",
+  "#00a888",
+  "#d28e05",
+  "#e24d8b",
+  "#0aac23"
+ ],
+ "background": "#0B161E",
+ "foreground": "#EAF2F6",
+ "tableAccent": "#43D6E6",
+ "textClasses": {
+  "label": {
+   "fontFace": "Segoe UI",
+   "color": "#EAF2F6"
+  },
+  "title": {
+   "fontFace": "Segoe UI Semibold",
+   "color": "#EAF2F6"
+  },
+  "callout": {
+   "fontFace": "Segoe UI Semibold",
+   "color": "#EAF2F6"
+  }
+ },
+ "visualStyles": {
+  "page": {
+   "*": {
+    "filterCard": [
+     {
+      "$id": "Applied",
+      "backgroundColor": {
+       "solid": {
+        "color": "#4A3312"
+       }
+      },
+      "foregroundColor": {
+       "solid": {
+        "color": "#EAF2F6"
+       }
+      },
+      "inputBoxColor": {
+       "solid": {
+        "color": "#4A3312"
+       }
+      },
+      "borderColor": {
+       "solid": {
+        "color": "#FFB454"
+       }
+      },
+      "border": true,
+      "transparency": 0
+     },
+     {
+      "$id": "Available",
+      "backgroundColor": {
+       "solid": {
+        "color": "#0B161E"
+       }
+      },
+      "foregroundColor": {
+       "solid": {
+        "color": "#EAF2F6"
+       }
+      },
+      "inputBoxColor": {
+       "solid": {
+        "color": "#0B161E"
+       }
+      },
+      "borderColor": {
+       "solid": {
+        "color": "#2B414D"
+       }
+      },
+      "border": true,
+      "transparency": 0
+     }
+    ]
+   }
+  }
+ }
+}

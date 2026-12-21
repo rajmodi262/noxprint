@@ -1,0 +1,28 @@
+table codes
+	lineageTag: f2628a04-01c6-4a9f-a744-6dcbd398e2b5
+
+	measure 'Engines with a code' = DISTINCTCOUNT(codes[engine])
+		formatString: #,0
+		lineageTag: 4512b726-2a9b-4497-853a-df3bf20f352e
+
+	column engine
+		dataType: string
+		lineageTag: 5642ca61-a1f1-4ead-9897-c2116adc0ba4
+		summarizeBy: none
+		sourceColumn: engine
+
+	column part
+		dataType: string
+		lineageTag: 49457141-1b28-4c68-879d-47ab328f55a5
+		summarizeBy: none
+		sourceColumn: part
+
+	partition codes = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="codes"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "codes.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"engine", type text}, {"part", type text}}, "en-US")
+				in
+					Typed
+

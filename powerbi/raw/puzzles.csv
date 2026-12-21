@@ -1,0 +1,9 @@
+trip,truth,said,right,size
+1,The catalyst got weaker,The catalyst got weaker,1,", 10 points"
+2,The sensor drifts,The catalyst got weaker,0,", 10 ppm per hour"
+3,Nothing is wrong,Nothing is wrong,1,
+4,The sensor is stuck,The sensor is stuck,1,
+5,The catalyst got weaker,Nothing is wrong,0,", 10 points"
+6,The sensor drifts,The sensor drifts,1,", 10 ppm per hour"
+7,Nothing is wrong,The catalyst got weaker,0,
+8,The catalyst got weaker,The catalyst got weaker,1,", 5 points"

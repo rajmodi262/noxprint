@@ -1,0 +1,18 @@
+table prevented
+	lineageTag: 9f940f05-fb52-4b34-a88b-be7e35758d08
+
+	column prevented_pct
+		dataType: int64
+		lineageTag: 3af23686-28ba-4146-81ec-40dceba23fc5
+		summarizeBy: none
+		sourceColumn: prevented_pct
+
+	partition prevented = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="prevented"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "prevented.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"prevented_pct", Int64.Type}}, "en-US")
+				in
+					Typed
+

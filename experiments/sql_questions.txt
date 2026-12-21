@@ -1,0 +1,65 @@
+Trips per result
+SELECT result, COUNT(*) AS trips FROM results GROUP BY result ORDER BY trips DESC
+                  result  trips
+No unusual pattern found    128
+         Not enough data     30
+         Unusual pattern      7
+
+Families with the most unusual trips
+SELECT t.family, SUM(r.result = 'Unusual pattern') AS unusual, COUNT(*) AS trips FROM trips t JOIN results r USING (trip_no) GROUP BY t.family HAVING unusual > 0 ORDER BY unusual DESC, t.family
+      family  unusual  trips
+JNVXH07570SA        2      8
+DCEXH0408BAP        1      7
+FGMXH06.6590        1      5
+FVPTH12.8G01        1      5
+GNVXH07570SB        1      5
+JVPTH12.8G01        1      4
+
+Dirtiest trip of each file set (window function)
+SELECT * FROM (SELECT files, truck, ROUND(ratio_median, 2) AS ratio, RANK() OVER (PARTITION BY files ORDER BY ratio_median DESC) AS place FROM trips) WHERE place = 1
+ files                   truck  ratio  place
+  2016 FNVXH05700SA_NVX0616163   3.34      1
+  2018        FCEXH0912XAU_238   1.38      1
+sealed      JDDXH14.8EAD_F0103   2.69      1
+
+Hours by result
+SELECT r.result, ROUND(SUM(t.hours)) AS hours, ROUND(AVG(t.usable_pct)) AS usable_pct FROM trips t JOIN results r USING (trip_no) GROUP BY r.result
+                  result  hours  usable_pct
+No unusual pattern found 1041.0        60.0
+         Not enough data  248.0        20.0
+         Unusual pattern   65.0        55.0
+
+Why trips were too short
+SELECT CASE WHEN cold_pct > 60 THEN 'mostly cold' WHEN hours < 4 THEN 'short recording' WHEN regen_pct > 10 THEN 'filter cleaning' ELSE 'other' END AS reason, COUNT(*) AS trips FROM trips JOIN results USING (trip_no) WHERE result = 'Not enough data' GROUP BY reason ORDER BY trips DESC
+         reason  trips
+    mostly cold     20
+          other      8
+short recording      1
+filter cleaning      1
+
+Trucks with more than one trip
+SELECT COUNT(*) AS trucks FROM (SELECT truck_name FROM (SELECT CASE WHEN truck LIKE '%-1' OR truck LIKE '%-2' THEN SUBSTR(truck, 1, LENGTH(truck) - 2) ELSE truck END AS truck_name FROM trips) GROUP BY truck_name HAVING COUNT(*) > 1)
+ trucks
+      7
+
+Trips above the mean of their own family by 3 times
+SELECT COUNT(*) AS trips FROM trips t WHERE ratio_median > 3 * (SELECT AVG(ratio_median) FROM trips x WHERE x.family = t.family)
+ trips
+     3
+
+Running total of NOx: trips until half
+WITH s AS (SELECT nox_total_g, SUM(nox_total_g) OVER (ORDER BY nox_total_g DESC, trip_no) AS run, SUM(nox_total_g) OVER () AS total FROM trips) SELECT COUNT(*) AS trips FROM s WHERE run - nox_total_g < total / 2
+ trips
+    38
+
+Missing power by file set
+SELECT files, ROUND(AVG(missing_power_kw_pct), 1) AS pct, SUM(missing_power_kw_pct > 50) AS trips_over_half FROM trips GROUP BY files
+ files  pct  trips_over_half
+  2016 16.2                6
+  2018 13.0                1
+sealed  6.6                1
+
+NULL check
+SELECT SUM(efficiency IS NULL) AS no_efficiency, SUM(cold_reference IS NULL) AS no_reference FROM trips
+ no_efficiency  no_reference
+            25            24

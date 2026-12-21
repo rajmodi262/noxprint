@@ -1,0 +1,36 @@
+run,what,drop,cylinder,limit,alarm
+AF_Clogging_40_Load,normal part,-1.8653349607092213,2,-3.2902826603704187,False
+AF_Clogging_40_Load,Air filter blocked,-0.9676693436455819,2,-3.2902826603704187,False
+AF_Clogging_60_Load,normal part,-0.41917783629452954,1,-3.2902826603704187,False
+AF_Clogging_60_Load,Air filter blocked,-0.44244097109229763,1,-3.2902826603704187,False
+AF_Clogging_75_Load,normal part,-2.741902216975349,1,-3.037561311405796,False
+AF_Clogging_75_Load,Air filter blocked,-1.8557282067425054,1,-3.037561311405796,False
+AF_Clogging_85_Load,normal part,-0.475210739426168,3,-3.2902826603704187,False
+AF_Clogging_85_Load,Air filter blocked,-0.4981079949484881,3,-3.2902826603704187,False
+AC_Fouling_40_Load,normal part,-0.8387290476555882,1,-3.2902826603704187,False
+AC_Fouling_40_Load,Air cooler dirty,-1.1244752098607638,1,-3.2902826603704187,False
+AC_Fouling_60_Load,normal part,-0.945570701349078,3,-3.2902826603704187,False
+AC_Fouling_60_Load,Air cooler dirty,-0.5352567188853854,3,-3.2902826603704187,False
+AC_Fouling_75_Load,normal part,-2.5313010928381634,2,-3.2902826603704187,False
+AC_Fouling_75_Load,Air cooler dirty,-1.7979781824339585,1,-3.2902826603704187,False
+AC_Fouling_85_Load,normal part,-1.0298452055343315,2,-3.2902826603704187,False
+AC_Fouling_85_Load,Air cooler dirty,-0.03289524370194985,1,-3.2902826603704187,False
+Turbine_Degradation_40_Load,normal part,-0.9414989294819787,2,-3.2902826603704187,False
+Turbine_Degradation_40_Load,Turbine worn,-0.8084068570919192,2,-3.2902826603704187,False
+Turbine_Degradation_60_Load,normal part,-0.5683112882098937,2,-3.2902826603704187,False
+Turbine_Degradation_60_Load,Turbine worn,-0.85964809846514,3,-3.2902826603704187,False
+Turbine_Degradation_85_Load,normal part,-1.2749071187842498,3,-3.2902826603704187,False
+Turbine_Degradation_85_Load,Turbine worn,-1.181561384792325,3,-3.2902826603704187,False
+CW_Pump_Cavitation_60_Load,normal part,-0.8123347782966115,3,-3.2902826603704187,False
+CW_Pump_Cavitation_60_Load,Water pump fault,-0.26786362803354624,3,-3.2902826603704187,False
+CW_Pump_Cavitation_85_Load,normal part,-0.8619810408922723,1,-3.2902826603704187,False
+CW_Pump_Cavitation_85_Load,Water pump fault,-0.9467330418052651,2,-3.2902826603704187,False
+one hole blocked,"3000 Nm, 46 minutes",-6.12834722546277,3,-3.2902826603704187,True
+one hole blocked,"4000 Nm, 50 minutes",-4.791305082273977,3,-3.2902826603704187,True
+one hole blocked,"4500 Nm, 15 minutes",-5.1671456144755545,3,-3.2902826603704187,True
+one hole blocked,"5000 Nm, 68 minutes",-6.846066994556135,3,-3.2902826603704187,True
+two holes blocked,"3000 Nm, 27 minutes",-12.82458911799712,3,-3.2902826603704187,True
+two holes blocked,"3500 Nm, 44 minutes",-14.25198549737606,3,-3.2902826603704187,True
+two holes blocked,"4000 Nm, 44 minutes",-12.004565208186014,3,-3.2902826603704187,True
+two holes blocked,"4500 Nm, 45 minutes",-14.011488479209978,3,-3.2902826603704187,True
+two holes blocked,"5000 Nm, 28 minutes",-15.014847221147628,3,-3.2902826603704187,True

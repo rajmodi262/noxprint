@@ -1,0 +1,20 @@
+Second method, made after the first result. Not a new test.
+
+             fault  load  false_alarm  alarm  minutes  same_time              named  times_limit  second   not_measured
+Air filter blocked    40         True   True        5       True Air filter blocked         12.0     1.1               
+Air filter blocked    60        False   True        5       True Air filter blocked          7.8     0.6               
+Air filter blocked    75        False   True        5       True Air filter blocked          9.2     0.3               
+Air filter blocked    85        False   True        5       True Air filter blocked          8.7    -0.0               
+  Air cooler dirty    40        False   True       50      False   Air cooler dirty          2.2     0.8               
+  Air cooler dirty    60        False   True       11       True   Air cooler dirty          4.9     1.0               
+  Air cooler dirty    75         True   True       54      False   Air cooler dirty          1.7     1.2               
+  Air cooler dirty    85        False   True        5       True   Air cooler dirty          5.6    -0.0 filter, outlet
+      Turbine worn    40         True   True       21       True       Turbine worn         14.3     0.1               
+      Turbine worn    60        False   True       18       True       Turbine worn         10.3     0.2               
+      Turbine worn    85        False   True       17       True       Turbine worn          8.5     0.2               
+  Water pump fault    60        False   True        5       True   Water pump fault          2.1     0.3 filter, outlet
+  Water pump fault    85        False   True       70      False   Water pump fault          1.2    -0.7 filter, outlet
+
+Found 13/13, normal parts alarm 3/13, named right 13/13
+Found when watched only as long as the normal part: 10/13
+Middle time to alarm: 11 minutes

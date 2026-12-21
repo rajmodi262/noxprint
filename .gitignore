@@ -1,0 +1,14 @@
+# Raw recordings are not republished (docs/PRIOR_WORK.md) and take 6.5 GB. Build results are made again by build_app.ps1.
+/data/
+dist/
+build/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.pbix
+**/.pbi/
+# Study PDFs and the film are large and not code.
+private/interview_module/*.pdf
+film/*.mp4
+film/*.blend1

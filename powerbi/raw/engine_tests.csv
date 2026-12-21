@@ -1,0 +1,10 @@
+place,engine,about,faults,tested,first_pct,first_rule,first_words,later_pct,later_words,also,also_rule
+1,Marine diesel: blocked injector,"Japan, 2 runs never opened before",Real damage,Blocked injector found,100,Pass,9 of 9 load steps,,,Other parts with an alarm: 0 of 26,Pass
+2,Second marine diesel,"China, 40 snapshots, 10 faults",Real damage,Right system named,55,Fail,22 of 40,,,Faults found: 39 of 40,Pass
+3,Marine diesel on a test bench,"Japan, 13 runs",Real damage,Right part named,46,Fail,6 of 13,100,13 of 13 with one sign per part,Faults found: 10 of 13,Pass
+4,Petrol engine on a test bench,"Linköping University, 18 runs",Sensor errors made in the controller,Faults found,94,Pass,17 of 18,94,"17 of 18, false alarms 2 of 18",Fault-free parts with an alarm: 16 of 19,Fail
+5,Ship main engine by hand,"Gloria, hourly rounds",Simulated,One cylinder +25 °C,14,Fail,14%,97,"97% by day, two new years, new rule: pass",Unchanged rounds with an alarm: 0%,Pass
+6,Ship main engine by sensor,"Gloria, 1,071 running hours",Simulated,One cylinder +25 °C,6,Fail,6%,93,93% against the recent past,Unchanged hours with an alarm: 0%,Pass
+7,Port generator,"Gloria, 609 running hours",Simulated,Oil pressure 10% lower,100,Pass,100%,,,Unchanged hours with an alarm: 1%,Pass
+8,Starboard generator,"Gloria, 657 running hours",Simulated,Oil pressure 10% lower,100,Pass,100%,,,Unchanged hours with an alarm: 4%,Pass
+9,Scania truck fleet,"5,045 trucks, one unnamed part",Real repairs,Repairs found by checking 5% of trucks,17,Pass,"17%, 3.4 times chance",,,A truck's own past adds too little,Fail

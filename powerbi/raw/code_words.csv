@@ -1,0 +1,10 @@
+part,pattern
+Catalyst,SCR Catalyst|Catalyst Conversion
+NOx sensor,NOx(?! Conversion)
+Urea system,Diesel Exhaust Fluid|Reductant|Urea|\yDEF\y
+Particle filter,Particulate Filter|\yDPF\y
+EGR,EGR|Exhaust Gas Recirculation
+Coolant,Coolant
+Fuel,Fuel(?! Economy)
+Electrical supply,Power Supply|Battery
+Data link,Lost Communication|Multiplex|J1939|Network Data

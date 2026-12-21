@@ -1,0 +1,12 @@
+5046 validation trucks, 136 repairs within 48 time steps (2.7%)
+ROC AUC: level only 0.687, level and own past 0.711, age only 0.430
+C1 AUC 0.711 (95% range 0.672 to 0.749)  (development)
+C2 repairs among the top 5%: 2.9 times the fleet average  (development)
+C3 own past adds +0.024 AUC (95% range +0.005 to +0.043)  (development)
+
+Trucks checked   repairs found   checks with no repair, for each one found
+           2%              8%            8
+           5%             15%           12
+          10%             26%           13
+          20%             43%           16
+          30%             57%           18

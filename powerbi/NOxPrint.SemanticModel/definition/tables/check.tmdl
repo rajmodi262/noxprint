@@ -1,0 +1,21 @@
+table check
+	lineageTag: ee1d86a5-be31-4064-9fed-c516c26d338e
+
+	measure 'Filters on Fleet' = VAR s = IF(ISFILTERED(check[check_pct]), "Share of trucks to check: " & IF(COUNTROWS(VALUES(check[check_pct])) > 3, COUNTROWS(VALUES(check[check_pct])) & " chosen", CONCATENATEX(VALUES(check[check_pct]), check[check_pct], ", ")) & ". ", "") & IF(ISFILTERED(trucks[truck_type]), "Truck type: " & IF(COUNTROWS(VALUES(trucks[truck_type])) > 3, COUNTROWS(VALUES(trucks[truck_type])) & " chosen", CONCATENATEX(VALUES(trucks[truck_type]), trucks[truck_type], ", ")) & ". ", "") & IF(ISFILTERED(trucks[age_band]), "Time in service: " & IF(COUNTROWS(VALUES(trucks[age_band])) > 3, COUNTROWS(VALUES(trucks[age_band])) & " chosen", CONCATENATEX(VALUES(trucks[age_band]), trucks[age_band], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: 90c53b30-4c28-459f-846c-1453de6e3cdf
+
+	column check_pct
+		dataType: int64
+		lineageTag: 53ea6e12-b81c-41ed-a06e-322a2f8cc1f4
+		summarizeBy: none
+		sourceColumn: check_pct
+
+	partition check = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="check"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "check.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"check_pct", Int64.Type}}, "en-US")
+				in
+					Typed
+

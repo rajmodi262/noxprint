@@ -1,0 +1,15 @@
+{
+ "frozen_at": "2026-12-19T20:05:06",
+ "learned_on": "2018 set, 34 trucks",
+ "own_limit": 1.052372211545873,
+ "fixed_limit": -0.8189028381956049,
+ "window": 300,
+ "step": 60,
+ "persist": 30,
+ "offset": 0.05,
+ "pass_rules": [
+  "own minus fixed at x3 >= 10 points",
+  "own >= fixed at x3 on >= 60% of trucks",
+  "healthy alarms per truck <= 1"
+ ]
+}

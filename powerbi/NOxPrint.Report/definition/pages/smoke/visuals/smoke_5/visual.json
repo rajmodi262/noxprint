@@ -1,0 +1,434 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+ "name": "smoke_5",
+ "position": {
+  "x": 500,
+  "y": 96,
+  "z": 5000,
+  "width": 764,
+  "height": 500,
+  "tabOrder": 5000
+ },
+ "visual": {
+  "visualType": "scatterChart",
+  "drillFilterOtherVisuals": true,
+  "query": {
+   "queryState": {
+    "Category": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "engines"
+          }
+         },
+         "Property": "engine"
+        }
+       },
+       "queryRef": "engines.engine",
+       "nativeQueryRef": "engine"
+      }
+     ]
+    },
+    "X": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "engines"
+          }
+         },
+         "Property": "Plume place"
+        }
+       },
+       "queryRef": "engines.Plume place",
+       "nativeQueryRef": "Plume place"
+      }
+     ]
+    },
+    "Y": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "engines"
+          }
+         },
+         "Property": "Plume height"
+        }
+       },
+       "queryRef": "engines.Plume height",
+       "nativeQueryRef": "Plume height"
+      }
+     ]
+    },
+    "Series": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "families"
+          }
+         },
+         "Property": "recalled"
+        }
+       },
+       "queryRef": "families.recalled",
+       "nativeQueryRef": "recalled"
+      }
+     ]
+    },
+    "Tooltips": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "engines"
+          }
+         },
+         "Property": "NOx level"
+        }
+       },
+       "queryRef": "engines.NOx level",
+       "nativeQueryRef": "NOx level"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "engines"
+          }
+         },
+         "Property": "Miles driven"
+        }
+       },
+       "queryRef": "engines.Miles driven",
+       "nativeQueryRef": "Miles driven"
+      }
+     ]
+    }
+   }
+  },
+  "objects": {
+   "dataPoint": [
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#FF5A3C'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "families"
+             }
+            },
+            "Property": "recalled"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'Yes'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "properties": {
+      "fill": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#43D6E6'"
+          }
+         }
+        }
+       }
+      }
+     },
+     "selector": {
+      "data": [
+       {
+        "scopeId": {
+         "Comparison": {
+          "ComparisonKind": 0,
+          "Left": {
+           "Column": {
+            "Expression": {
+             "SourceRef": {
+              "Entity": "families"
+             }
+            },
+            "Property": "recalled"
+           }
+          },
+          "Right": {
+           "Literal": {
+            "Value": "'No'"
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "legend": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "categoryAxis": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "gridlineShow": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "showAxisTitle": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "start": {
+       "expr": {
+        "Literal": {
+         "Value": "0.4D"
+        }
+       }
+      },
+      "end": {
+       "expr": {
+        "Literal": {
+         "Value": "4.65D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "bubbles": [
+    {
+     "properties": {
+      "bubbleSize": {
+       "expr": {
+        "Literal": {
+         "Value": "-12D"
+        }
+       }
+      },
+      "markerRangeType": {
+       "expr": {
+        "Literal": {
+         "Value": "'auto'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "fillPoint": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "valueAxis": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "gridlineShow": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "showAxisTitle": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "start": {
+       "expr": {
+        "Literal": {
+         "Value": "-2.2D"
+        }
+       }
+      },
+      "end": {
+       "expr": {
+        "Literal": {
+         "Value": "1.1D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "y1AxisReferenceLine": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "displayName": {
+       "expr": {
+        "Literal": {
+         "Value": "'Limit, 0.59 g per kg'"
+        }
+       }
+      },
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "-0.2261D"
+        }
+       }
+      },
+      "lineColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#EAF2F6'"
+          }
+         }
+        }
+       }
+      },
+      "style": {
+       "expr": {
+        "Literal": {
+         "Value": "'dashed'"
+        }
+       }
+      },
+      "dataLabelShow": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     },
+     "selector": {
+      "id": "1"
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "general": [
+    {
+     "properties": {
+      "altText": {
+       "expr": {
+        "Literal": {
+         "Value": "'NOx level of 250 engines in four groups'"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

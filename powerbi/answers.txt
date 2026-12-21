@@ -1,0 +1,198 @@
+1. Do engines from recalled families let out more NOx than others tested in the same years?
+                            test_group  engines  above_limit  pct
+Recalled families, tested 2011 to 2015       54           31   57
+          Training data, 2016 and 2018       78            9   12
+       Sealed test data, 2019 and 2021       77            6    8
+   Other families, tested 2011 to 2015       41            1    2
+
+2. Which engine families have the most engines above the limit?
+      family  recalled  engines  above_limit  mean_level
+ ECEH0729XBA        No        5            5        3.98
+ACEXH0408BAL       Yes        3            3        1.31
+ BGMXH066590        No        1            1        1.57
+BCEXH0912XAQ       Yes        8            7        1.06
+ACEXH0408BAH       Yes       12            7        0.86
+ACEXH0540LAR       Yes        9            5        0.63
+BCEXH0729XAC       Yes       11            6        1.18
+DCEXH0408BAP        No        4            2        0.72
+HPCRH12.9M02        No        5            2        0.48
+BCEXH0505CAC       Yes        6            2        0.39
+JNVXH07570SA        No        8            2        0.51
+BCEXH0540LAQ       Yes        5            1        0.46
+FVPTH12.8G01        No        5            1        0.43
+HCEXH0408BAT        No        5            1        0.35
+JPCRH12.9M01        No        5            1        0.30
+EVPTH12.8G01        No        6            1        0.46
+
+3. The worst engine in each test group (window function)
+                            test_group                    engine  level
+   Other families, tested 2011 to 2015  2011_BGMXH066590_GMX9199   1.57
+Recalled families, tested 2011 to 2015   2011_ACEXH0408BAH_PP115   3.61
+       Sealed test data, 2019 and 2021    JNVXH07570SA_4NVX09807   1.05
+          Training data, 2016 and 2018           ECEH0729XBA_197   9.68
+
+4. Does NOx rise with mileage? Compared inside fixed mileage bands, so old and new engines are not mixed.
+           miles_band  recalled  engines  mean_level
+     1. under 100,000        No       14        0.19
+     1. under 100,000       Yes       31        0.72
+2. 100,000 to 200,000        No       11        0.17
+2. 100,000 to 200,000       Yes        9        0.97
+      3. over 200,000        No       16        0.17
+      3. over 200,000       Yes       13        1.12
+
+5. Do engines above the limit fail the official NOx test more often? (a pass ratio under 0.9 is a fail)
+above_limit  engines  failed  failed_pct
+          0      198       4         2.0
+          1       46       7        15.2
+
+6. Which parts have stored fault codes most often?
+             part  engines  pct_of_engines
+          Coolant       20             7.3
+      Urea system       16             5.9
+             Fuel       14             5.1
+        Data link       12             4.4
+Electrical supply       12             4.4
+  Particle filter        8             2.9
+       NOx sensor        6             2.2
+         Catalyst        3             1.1
+              EGR        3             1.1
+
+7. Engines to check first: above the limit, and a stored code for the catalyst, a NOx sensor or the urea system
+               engine     miles  level  nox_pass_ratio              codes_for
+2015_BCEXH0729XAC_173  327833.0   3.46            0.98            Urea system
+2015_BCEXH0729XAC_185  327172.0   2.91             1.0            Urea system
+     DCEXH0408BAP_205  108194.0   1.80             1.0             NOx sensor
+2014_BCEXH0912XAQ_170  418244.0   1.56            0.73               Catalyst
+2014_BCEXH0912XAQ_171   90364.0   1.14             1.0  Catalyst, Urea system
+2013_ACEXH0408BAH_151    2714.0   0.63             1.0            Urea system
+
+8. How much better is NOxPrint than a fixed limit? (self-join, simulated faults)
+                        fault  size  noxprint  fixed_limit  points_more
+                 Sensor stuck   0.0      97.0          2.0         95.0
+Sensor drifts 10 ppm per hour  10.0      84.0         17.0         67.0
+     Catalyst loses 10 points  10.0      80.0         22.0         58.0
+      Catalyst loses 5 points   5.0      57.0          6.0         51.0
+Sensor drifts 30 ppm per hour  30.0      98.0         52.0         46.0
+      Catalyst loses 2 points   2.0      16.0          3.0         13.0
+                Nothing added   0.0       1.0          2.0         -1.0
+
+9. How few engines make half of the total level? (running total)
+engines_for_half  engines
+              27      250
+
+10. What is missing?
+engines  no_level  no_miles  no_official_result
+    273        23         6                   6
+
+11. Ship engine: which cylinders changed most against the other five, year by year? (LAG)
+cylinder  year  gap_c  change_c
+       4  2025    1.7      24.7
+       6  2025  -19.2     -21.9
+       3  2023    0.3      18.7
+       1  2025    0.2     -15.8
+       1  2023   13.5     -14.3
+
+12. Ship engine: how many hourly rounds repeat the six numbers of the round before? (LAG)
+year  rounds  repeated  repeated_pct
+2022    1585       853            54
+2023    2350      1432            61
+2024    2583      1387            54
+2025     575       321            56
+
+13. Ship generators: typing errors in the hand-written records
+     side  year  rounds  wrong_columns  impossible_voltage
+     port  2021    1400              0                   5
+     port  2023    3082              0                  24
+     port  2024     670             14                  14
+     port  2025     644              0                   1
+starboard  2021     970              0                   6
+starboard  2023    1300              0                  25
+starboard  2024     354              0                   1
+starboard  2025     661              2                   0
+
+14. Ship generators at the same load (90 to 130 kW): did oil pressure or exhaust temperature move?
+     side  year  rounds  oil_psi  exhaust_c
+     port  2021     996     59.5        290
+     port  2023    2236     64.6        300
+     port  2024     502     63.7        303
+     port  2025     470     61.4        299
+starboard  2021     675     73.1        337
+starboard  2023     820     60.3        309
+starboard  2024     272     60.7        308
+starboard  2025     532     60.1        301
+
+15. Real faults on the test engine: found, named correctly, and how fast
+             fault  runs  found  named_right  false_alarms  mean_minutes
+  Air cooler dirty     4      4            4             1            36
+      Turbine worn     3      3            2             0            48
+  Water pump fault     2      2            0             1            10
+Air filter blocked     4      1            0             0            85
+
+16. US emergency generators, 2013 to 2022: failures per generator per year
+                failure  events  per_generator_year  pct_of_failures
+         Will not start      89               0.037             29.2
+Fails while taking load     101               0.042             33.1
+   Fails after one hour     115               0.048             37.7
+
+17. All engines tested: which results failed under rules written first, and what changed later?
+                         engine  faults                                  tested  first_pct  first_rule  later_pct  change
+     Ship main engine by sensor    made                     One cylinder +25 °C          6        Fail       93.0    87.0
+       Ship main engine by hand    made                     One cylinder +25 °C         14        Fail       97.0    83.0
+  Marine diesel on a test bench    real                        Right part named         46        Fail      100.0    54.0
+           Second marine diesel    real                      Right system named         55        Fail                   
+             Scania truck fleet    real  Repairs found by checking 5% of trucks         17        Pass                   
+  Petrol engine on a test bench    made                            Faults found         94        Pass       94.0     0.0
+Marine diesel: blocked injector    real                  Blocked injector found        100        Pass                   
+                 Port generator    made                  Oil pressure 10% lower        100        Pass                   
+            Starboard generator    made                  Oil pressure 10% lower        100        Pass                   
+
+18. mtu engines in official type tests: normal NOx level and the share removed by the catalyst on the same model (self-join)
+      model  without_catalyst  with_catalyst  removed_pct  above_truck_limit
+20V4000G94S              7.35           0.77           89               True
+
+19. Ship sensors: which cylinder moved most from its usual gap, month by month?
+ month    cylinder  change_c
+09 Sep  Cylinder 6       1.8
+09 Sep  Cylinder 3      -0.6
+10 Oct  Cylinder 2       5.4
+10 Oct  Cylinder 5       4.8
+11 Nov  Cylinder 6      13.6
+11 Nov  Cylinder 3     -12.7
+12 Dec  Cylinder 3     -13.4
+12 Dec  Cylinder 5      11.1
+
+20. Blocked injector: mean change of each cylinder's peak pressure against its usual gap
+             kind  cylinder_1  cylinder_2  cylinder_3  minutes
+           Normal        -0.4        -0.4         0.8      720
+ One hole blocked         3.9         2.4        -5.9      179
+      Other fault        -0.3        -0.4         0.7     1333
+Two holes blocked         8.1         6.9       -13.6      188
+
+21. New engine: which faults are mistaken for which? (one row for each run)
+                  fault                       named  runs
+    Combustion too late  Exhaust valve closes early     4
+         Cylinder leaks  Exhaust valve closes early     4
+    Injection too early  Exhaust valve closes early     4
+         Turbine fouled  Exhaust valve closes early     4
+        Low compression              Cylinder leaks     2
+        Low compression  Exhaust valve closes early     2
+      One weak cylinder           Compressor fouled     2
+      One weak cylinder     Injector nozzle blocked     2
+     Air cooler blocked         Injection too early     1
+     Air cooler blocked             Low compression     1
+     Air cooler blocked                    no alarm     1
+      Compressor fouled             Low compression     1
+Injector nozzle blocked           One weak cylinder     1
+
+22. Truck fleet: repairs found in each tenth of the list, with a running share
+tenth  trucks  repairs  found_so_far_pct
+    1     505       34              23.9
+    2     504       29              44.4
+    3     505       20              58.5
+    4     504       14              68.3
+    5     505       13              77.5
+    6     504       14              87.3
+    7     505        9              93.7
+    8     504        7              98.6
+    9     505        2             100.0
+   10     504        0             100.0

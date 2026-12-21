@@ -1,0 +1,7 @@
+Limit 19.0 C, set on 2022
+2022 (the method was built on it): 56 blocks, unchanged alarms 2%, simulated +15 C 10%, +25 C 96%, +40 C 100%, +25 C growing over 240 rounds 68%
+2023: 87 blocks, unchanged alarms 0%, simulated +15 C 7%, +25 C 98%, +40 C 100%, +25 C growing over 240 rounds 71%
+2024: 97 blocks, unchanged alarms 5%, simulated +15 C 13%, +25 C 97%, +40 C 99%, +25 C growing over 240 rounds 73%
+2025: 13 blocks, unchanged alarms 0%, simulated +15 C 14%, +25 C 97%, +40 C 100%, +25 C growing over 240 rounds 83%
+S7 simulated +25 C found, worse year 97%  PASS
+S8 unchanged alarms, worse year      5%  PASS

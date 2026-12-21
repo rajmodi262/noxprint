@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "proof_0",
+  "position": {
+    "x": 200,
+    "y": 0,
+    "z": 0,
+    "width": 1080,
+    "height": 720,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "engineScene3D7F21A9",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rules"
+                    }
+                  },
+                  "Property": "rule"
+                }
+              },
+              "queryRef": "rules.rule",
+              "nativeQueryRef": "rule"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rules"
+                    }
+                  },
+                  "Property": "about"
+                }
+              },
+              "queryRef": "rules.about",
+              "nativeQueryRef": "about"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rules"
+                    }
+                  },
+                  "Property": "passed"
+                }
+              },
+              "queryRef": "rules.passed",
+              "nativeQueryRef": "passed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rules"
+                    }
+                  },
+                  "Property": "what"
+                }
+              },
+              "queryRef": "rules.what",
+              "nativeQueryRef": "what"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "rules"
+                    }
+                  },
+                  "Property": "result"
+                }
+              },
+              "queryRef": "rules.result",
+              "nativeQueryRef": "result"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'One piston for each of 29 rules. The failed ones stand still'"
+                }
+              }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "scene": [
+        {
+          "properties": {
+            "page": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Proof'"
+                }
+              }
+            },
+            "ground": {
+              "expr": {
+                "Literal": {
+                  "Value": "'#141216'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

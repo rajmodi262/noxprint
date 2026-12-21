@@ -1,0 +1,113 @@
+table sensor_hours
+	lineageTag: e2162f17-1eb6-4500-ae90-68bc5a628909
+
+	measure Temperature = AVERAGE(sensor_hours[temp_c])
+		formatString: 0
+		lineageTag: a3eab418-1a1f-46db-b0de-9840646085b9
+
+	measure 'Change from usual' = ROUND(AVERAGE(sensor_hours[change_c]), 0)
+		formatString: +0;-0;0
+		lineageTag: cc859b5a-1279-4867-88aa-f753da5b1bd5
+
+	measure 'Running hours' = DISTINCTCOUNT(sensor_hours[hour])
+		formatString: #,0
+		lineageTag: d09780a6-bbc5-40f0-a8a5-8b39f6d6c666
+
+	measure 'Average speed' = AVERAGE(sensor_hours[speed_rpm])
+		formatString: 0
+		lineageTag: 9ca6d54f-664c-4e28-bbf0-7d38bf542eec
+
+	measure 'Highest hourly temperature' = MAX(sensor_hours[temp_c])
+		formatString: 0
+		lineageTag: 7dd70946-3d75-40c3-b0ef-dec6780de706
+
+	measure 'Heat colour' = VAR v = [Change from usual] RETURN SWITCH(TRUE(), ISBLANK(v), "#0B161E", v >= 15, "#FF5A3C", v >= 8, "#A8402C", v >= 4, "#5C2E26", v > -4, "#16252F", v > -8, "#1B4A55", v > -15, "#277E8C", "#43D6E6")
+		lineageTag: bfd3e246-43ab-4f1c-b968-cdcfddc8bb54
+
+	measure 'Heat text' = VAR v = [Change from usual] RETURN IF(ABS(v) >= 15, "#03070B", "#EAF2F6")
+		lineageTag: 08dbf8c1-3d4e-4585-a8de-084f62c53fa5
+
+	measure 'Filters on Ship sensors' = VAR s = IF(ISFILTERED(sensor_hours[month]), "Month: " & IF(COUNTROWS(VALUES(sensor_hours[month])) > 3, COUNTROWS(VALUES(sensor_hours[month])) & " chosen", CONCATENATEX(VALUES(sensor_hours[month]), sensor_hours[month], ", ")) & ". ", "") & IF(ISFILTERED(sensor_hours[speed]), "Engine speed: " & IF(COUNTROWS(VALUES(sensor_hours[speed])) > 3, COUNTROWS(VALUES(sensor_hours[speed])) & " chosen", CONCATENATEX(VALUES(sensor_hours[speed]), sensor_hours[speed], ", ")) & ". ", "") & IF(ISFILTERED(sensor_hours[no]), "Cylinder: " & IF(COUNTROWS(VALUES(sensor_hours[no])) > 3, COUNTROWS(VALUES(sensor_hours[no])) & " chosen", CONCATENATEX(VALUES(sensor_hours[no]), sensor_hours[no], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: 32a0e074-647b-4324-8ad7-a5eeba2c5336
+
+	column hour
+		dataType: int64
+		lineageTag: 13d452d0-e718-4046-b866-7d93980c2cf9
+		summarizeBy: none
+		sourceColumn: hour
+
+	column day
+		dataType: string
+		lineageTag: 0d13bfb6-4f52-4fcc-8b4f-5a8e4968895f
+		summarizeBy: none
+		sourceColumn: day
+
+	column day_no
+		dataType: int64
+		lineageTag: 195d57fc-1c74-4572-ad88-0ab41b78d1f8
+		summarizeBy: none
+		sourceColumn: day_no
+
+	column week
+		dataType: string
+		lineageTag: 710eb264-1d58-4129-a036-a49861837d9b
+		summarizeBy: none
+		sourceColumn: week
+
+	column month
+		dataType: string
+		lineageTag: 57380023-2489-4e27-a714-46ab7f5f95cc
+		summarizeBy: none
+		sourceColumn: month
+
+	column speed_rpm
+		dataType: double
+		lineageTag: 78604bfd-1755-45fd-a878-739988ec5fa7
+		summarizeBy: none
+		sourceColumn: speed_rpm
+
+	column speed_20
+		dataType: int64
+		lineageTag: 5505d0d5-bdf1-4bc4-aae2-369443040f20
+		summarizeBy: none
+		sourceColumn: speed_20
+
+	column speed
+		dataType: string
+		lineageTag: 9e6fbd4a-17f4-4f3b-bfc5-4729240f9617
+		summarizeBy: none
+		sourceColumn: speed
+
+	column cylinder
+		dataType: string
+		lineageTag: ee4e7d43-39d6-4cb6-97f5-1545ffbeb670
+		summarizeBy: none
+		sourceColumn: cylinder
+
+	column no
+		dataType: string
+		lineageTag: e454ad48-20f2-41dd-9ac6-a25256abeaaf
+		summarizeBy: none
+		sourceColumn: no
+
+	column temp_c
+		dataType: double
+		lineageTag: c28cd847-99be-43ec-a3aa-eb88c44ee655
+		summarizeBy: none
+		sourceColumn: temp_c
+
+	column change_c
+		dataType: double
+		lineageTag: 93e293ce-0b2f-454f-a7dc-d5a120f0c8ee
+		summarizeBy: none
+		sourceColumn: change_c
+
+	partition sensor_hours = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="sensor_hours"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "sensor_hours.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"hour", Int64.Type}, {"day", type text}, {"day_no", Int64.Type}, {"week", type text}, {"month", type text}, {"speed_rpm", type number}, {"speed_20", Int64.Type}, {"speed", type text}, {"cylinder", type text}, {"no", type text}, {"temp_c", type number}, {"change_c", type number}}, "en-US")
+				in
+					Typed
+

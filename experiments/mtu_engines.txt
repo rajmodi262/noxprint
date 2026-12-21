@@ -1,0 +1,52 @@
+231 nonroad test results of mtu engines, 16 models, model years 2012 to 2026
+
+        model                       tier   scr  first  last  tests  nox    co2  ratio
+  20V4000G94S Tier 4 (Final or Phase In)  True   2026  2026      3 0.56 724.49   0.77
+ 12V 4000 T94             Interim Tier 4 False   2012  2014      3 2.90 690.00   4.20
+12V 4000 T94L             Interim Tier 4 False   2013  2014      2 2.90 690.00   4.20
+   12V2000S56             Interim Tier 4 False   2012  2012      3 2.90 686.16   4.23
+  16V2000G56S             Interim Tier 4 False   2014  2014      3 3.20 734.30   4.36
+   6R1600G80S                     Tier 3 False   2012  2024     26 3.40 759.45   4.47
+   12V4000C65 Tier 4 (Final or Phase In) False   2015  2026     36 3.00 652.17   4.61
+   12V2000S96             Interim Tier 4 False   2013  2014      6 3.20 686.16   4.66
+   12V1600C70 Tier 4 (Final or Phase In) False   2015  2019     15 3.10 650.94   4.76
+  20V4000G94S                     Tier 2 False   2020  2026     21 5.19 705.91   7.35
+  12V1600G91S                     Tier 2 False   2022  2026     15 5.01 666.95   7.51
+ 12V2000 ADEC                     Tier 2 False   2012  2012      1 5.33 695.85   7.66
+       8V2000                     Tier 2 False   2012  2020     13 5.33 695.85   7.66
+  20V4000G83L                     Tier 2 False   2012  2020      9 5.37 690.00   7.78
+  12V1600G90S                     Tier 2 False   2018  2026     27 5.42 662.90   8.18
+  16V2000G86S                     Tier 2 False   2015  2026     36 5.70 682.43   8.36
+  12V1600G80S                     Tier 2 False   2012  2017      6 5.86 665.83   8.80
+   6R1600G80S                     Tier 2 False   2012  2017      6 5.88 665.91   8.83
+
+The same engine model, 20V4000G94S, certified with and without an NOx catalyst (two engine families):
+  without 7.35 g/kg, with 0.77 g/kg: 89% of the NOx is removed on the test cycle
+  the truck limit of 0.5942 g/kg would call this healthy engine too high: True
+  if the catalyst lost 5 points, the level would go from 0.77 to 1.14 g/kg (+47%)  (calculated)
+  if it lost 10 points: 1.51 g/kg (+95%)  (calculated)
+
+All makers above 560 kW: 416 results with an NOx catalyst, middle 2.09 g/kg, middle 80% 0.27 to 4.39; 82% are above the truck limit
+
+Ship engines: 326 test results of mtu engines with CO2, model years 2015 to 2026
+                         tests   nox  ratio
+model          catalyst                    
+12V2000M86     N            18  5.00   7.10
+12V2000M96     N            27  5.00   7.11
+12V4000M64 E2  nan           3  4.36   6.08
+12V4000M64 E3  nan           3  4.39   6.38
+16V2000M97L    Y            33  1.90   2.81
+16V4000M34S D2 nan          12  4.67   6.15
+16V4000M34S E2 nan          12  4.69   6.67
+16V4000M64 E2  nan          12  4.66   6.63
+16V4000M64 E3  nan          12  4.84   7.23
+16V4000M65L E2 Y            42  1.30   2.03
+16V4000M65L E3 Y            45  1.40   2.22
+6R1600M20S     nan           6  4.36   5.64
+8V4000M24S D2  nan           2  4.13   5.37
+8V4000M24S E2  nan           2  4.24   6.02
+8V4000M54 E2   nan           6  4.26   5.99
+8V4000M54 E3   nan           6  4.16   6.05
+nan            N            77  5.00   7.11
+               Y             6  1.40   2.22
+               nan           2  5.00   7.10

@@ -1,0 +1,60 @@
+table inventory
+	lineageTag: f92fba07-9f8a-4c0b-a86a-35399652bf19
+
+	measure Cables = VAR k = SELECTEDVALUE(inventory[kind], "Data") VAR n = COUNTROWS(FILTER(inventory, inventory[kind] = k)) VAR used = COUNTROWS(FILTER(inventory, inventory[kind] = k && inventory[status] = "Used")) + 0 RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 490'><g font-family='Segoe UI'><style>@media (prefers-reduced-motion:no-preference){.run{animation:run 2.6s linear infinite}@keyframes run{from{transform:translateX(440px)}to{transform:translateX(800px)}}.cut{animation:spark 1.7s steps(2,jump-none) infinite}@keyframes spark{50%25{opacity:.2}}.core{animation:core 3s ease-in-out infinite}@keyframes core{50%25{opacity:.55}}}</style><rect class='core' x='800' y='0' width='96' height='484' rx='14' fill='%2343d6e6' opacity='.3'/><rect x='806' y='6' width='84' height='472' rx='10' fill='%23050b10' stroke='%2343d6e6'/><text x='848' y='226' font-size='46' font-weight='600' fill='%23eaf2f6' text-anchor='middle'>" & used & "</text><text x='848' y='250' font-size='15' font-weight='400' fill='%239fb4c0' text-anchor='middle'>of " & n & "</text><text x='848' y='272' font-size='15' font-weight='400' fill='%239fb4c0' text-anchor='middle'>are used</text>" & CONCATENATEX(FILTER(inventory, inventory[kind] = k), "<g transform='translate(0 " & (44 * (RANKX(FILTER(inventory, inventory[kind] = k), inventory[place], , ASC) - 1)) & ")'>" & inventory[drawing] & "</g>", "", inventory[place]) & "</g></svg>"
+		lineageTag: d3a6a740-c531-4512-861b-d7f9dd271d3c
+		dataCategory: ImageUrl
+
+	measure Items = COUNTROWS(inventory)
+		formatString: 0
+		lineageTag: 12224d4d-83ca-4726-aad5-675d5f2b8f98
+
+	measure 'Filters on Used or not' = VAR s = IF(ISFILTERED(inventory[kind]), "What to look at: " & IF(COUNTROWS(VALUES(inventory[kind])) > 3, COUNTROWS(VALUES(inventory[kind])) & " chosen", CONCATENATEX(VALUES(inventory[kind]), inventory[kind], ", ")) & ". ", "") & IF(ISFILTERED(inventory[status]), "State: " & IF(COUNTROWS(VALUES(inventory[status])) > 3, COUNTROWS(VALUES(inventory[status])) & " chosen", CONCATENATEX(VALUES(inventory[status]), inventory[status], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: b209b361-38f5-4444-ba0c-aee41c07d47c
+
+	column kind
+		dataType: string
+		lineageTag: 3eeca072-fa16-4ffe-a1b0-28afa4906761
+		summarizeBy: none
+		sourceColumn: kind
+
+	column item
+		dataType: string
+		lineageTag: 601c81eb-2a8d-4056-b178-334c192add8c
+		summarizeBy: none
+		sourceColumn: item
+
+	column status
+		dataType: string
+		lineageTag: 4329ae96-687f-4d05-8b3d-a96dd1a39602
+		summarizeBy: none
+		sourceColumn: status
+
+	column why
+		dataType: string
+		lineageTag: 49bb9f10-45f3-462c-8647-1d4073f4a1aa
+		summarizeBy: none
+		sourceColumn: why
+
+	column place
+		dataType: int64
+		lineageTag: 9a19ebef-f51a-45f2-9088-0f4b4e1c5da4
+		summarizeBy: none
+		sourceColumn: place
+
+	column drawing
+		dataType: string
+		isHidden
+		lineageTag: 79291c1b-d4f6-4923-b755-77f6a11955dd
+		summarizeBy: none
+		sourceColumn: drawing
+
+	partition inventory = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="inventory"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "inventory.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"kind", type text}, {"item", type text}, {"status", type text}, {"why", type text}, {"place", Int64.Type}, {"drawing", type text}}, "en-US")
+				in
+					Typed
+

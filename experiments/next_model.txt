@@ -1,0 +1,21 @@
+Tried on 73 development trucks, whole engine families left out. These are ideas, not results of NOxPrint.
+
+Checks flagged % when every version has its own limit for 5% healthy checks
+                        loss 2  loss 5  loss 10  drift 10   stuck  avg precision  Brier
+as it is                18.746  50.716   62.644    78.426  88.993          0.979  0.077
+without level features  28.344  55.919   71.520    86.171  70.170          0.974  0.088
+only level features      9.917  36.794   51.072    70.873  83.319          0.973  0.089
+monotone                12.616  43.320   56.074    79.483  49.524          0.971  0.082
+features with noise     13.355  50.302   67.324    75.372  86.092          0.980  0.078
+gaussian process        18.544  46.530   60.046    67.494  44.030          0.948  0.132
+
+Calibration of the present score: Brier 0.0774, after isotonic regression on other families 0.0791
+Precision at recall: 50% -> 99.7%, 70% -> 97.9%, 80% -> 96.0%, 90% -> 94.1%, 95% -> 91.5% (every fault type as common as no fault)
+
+Size of a catalyst loss in points, one answer per truck. Conformal half width 4.3 points, aimed at 90%
+      said  error  inside  trucks
+size                             
+0.0   0.92   0.93    0.82      73
+2.0   2.76   0.95    0.82      73
+5.0   5.36   1.02    0.84      73
+10.0  9.41   1.08    0.93      73

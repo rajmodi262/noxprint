@@ -1,0 +1,24 @@
+table cylinders
+	lineageTag: 64dc1de9-85b7-4929-b0d4-d5ea60bcbb42
+
+	column no
+		dataType: int64
+		lineageTag: b7a4fd4a-4d67-4c6e-b7b4-83cdc16b3f3f
+		summarizeBy: none
+		sourceColumn: no
+
+	column cylinder
+		dataType: string
+		lineageTag: 72caca3e-df11-4f39-8f1a-a466ec386d8f
+		summarizeBy: none
+		sourceColumn: cylinder
+
+	partition cylinders = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="cylinders"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "cylinders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"no", Int64.Type}, {"cylinder", type text}}, "en-US")
+				in
+					Typed
+

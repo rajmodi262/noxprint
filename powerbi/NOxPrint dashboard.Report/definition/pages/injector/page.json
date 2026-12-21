@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "injector",
+  "displayName": "Injector",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#141216'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#141216'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "injector_injector_kind",
+        "displayName": "State of the injector",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "injector"
+              }
+            },
+            "Property": "kind"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "injector_injector_load",
+        "displayName": "Engine load, Nm",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "injector"
+              }
+            },
+            "Property": "load"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "injector_injector_cylinder",
+        "displayName": "Cylinder",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "injector"
+              }
+            },
+            "Property": "cylinder"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "injector_injector_run",
+        "displayName": "Test run",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "injector"
+              }
+            },
+            "Property": "run"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "injector_0",
+      "target": "injector_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "injector_0",
+      "target": "injector_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "injector_5",
+      "target": "injector_16",
+      "type": "NoFilter"
+    },
+    {
+      "source": "injector_16",
+      "target": "injector_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "injector_16",
+      "target": "injector_7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "injector_17",
+      "target": "injector_5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "injector_17",
+      "target": "injector_7",
+      "type": "NoFilter"
+    }
+  ]
+}

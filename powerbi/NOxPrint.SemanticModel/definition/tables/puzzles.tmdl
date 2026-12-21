@@ -1,0 +1,74 @@
+table puzzles
+	lineageTag: 7ffce4ab-6e00-4958-88cf-564bc264edf0
+
+	measure 'Trip picture' = VAR t = SELECTEDVALUE(puzzles[trip], 1) VAR g = IF(ISFILTERED(guesses[guess]), SELECTEDVALUE(guesses[guess])) RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 412'><g font-family='Segoe UI'><style>@media (prefers-reduced-motion:no-preference){.t{stroke-dasharray:4000;animation:draw 5s linear}@keyframes draw{from{stroke-dashoffset:4000}to{stroke-dashoffset:0}}}</style>" & CALCULATE(MAX(puzzles[drawing]), puzzles[trip] = t) & IF(ISBLANK(g), "", "<path d='" & CALCULATE(MAX(puzzles[alarm_path]), puzzles[trip] = t) & "' stroke='%23ff5a3c' stroke-width='12'/><text x='770' y='268' font-size='13' font-weight='400' fill='%23eaf2f6' text-anchor='end'>red: NOxPrint raised the alarm</text>") & "</g></svg>"
+		lineageTag: f4212692-bc80-4b9a-9456-aac16785fcbf
+		dataCategory: ImageUrl
+
+	measure Verdict = VAR t = SELECTEDVALUE(puzzles[trip], 1) VAR g = IF(ISFILTERED(guesses[guess]), SELECTEDVALUE(guesses[guess])) VAR truth = CALCULATE(MAX(puzzles[truth]), puzzles[trip] = t) VAR said = CALCULATE(MAX(puzzles[said]), puzzles[trip] = t) RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 300'><g font-family='Segoe UI'><style>@media (prefers-reduced-motion:no-preference){.q{animation:beat 1.8s ease-in-out infinite}@keyframes beat{50%25{opacity:.35}}}</style>" & IF(ISBLANK(g), "<text class='q' x='220' y='190' font-size='190' font-weight='600' text-anchor='middle' fill='%23ffb454'>?</text><text x='220' y='250' font-size='17' font-weight='400' fill='%23eaf2f6' text-anchor='middle'>Choose one of the four answers</text><text x='220' y='276' font-size='14' font-weight='400' fill='%239fb4c0' text-anchor='middle'>The truth appears here</text>", "<text x='0' y='24' font-size='14' font-weight='400' fill='%239fb4c0' text-anchor='start'>The truth</text><text x='0' y='56' font-size='27' font-weight='600' fill='%23ffb454' text-anchor='start'>" & truth & "</text><text x='0' y='80' font-size='14' font-weight='400' fill='%239fb4c0' text-anchor='start'>" & IF(truth = "Nothing is wrong", "Nothing was added to this trip", "Added by simulation to a real trip" & CALCULATE(MAX(puzzles[size]), puzzles[trip] = t)) & "</text>" & "<circle cx='22' cy='134' r='15' fill='" & IF(g = truth, "%2343d6e6", "%23ff5a3c") & "'/><path fill='none' stroke='%2303070b' stroke-width='4' d='" & IF(g = truth, "M14 134l6 7l11 -13", "M15 127l14 14m0 -14l-14 14") & "'/><text x='52' y='126' font-size='14' font-weight='400' fill='%239fb4c0' text-anchor='start'>You said</text><text x='52' y='148' font-size='19' font-weight='600' fill='%23eaf2f6' text-anchor='start'>" & g & "</text>" & "<circle cx='22' cy='204' r='15' fill='" & IF(said = truth, "%2343d6e6", "%23ff5a3c") & "'/><path fill='none' stroke='%2303070b' stroke-width='4' d='" & IF(said = truth, "M14 204l6 7l11 -13", "M15 197l14 14m0 -14l-14 14") & "'/><text x='52' y='196' font-size='14' font-weight='400' fill='%239fb4c0' text-anchor='start'>NOxPrint said</text><text x='52' y='218' font-size='19' font-weight='600' fill='%23eaf2f6' text-anchor='start'>" & said & "</text>" & "<text x='0' y='272' font-size='21' font-weight='600' fill='%23eaf2f6' text-anchor='start'>" & SWITCH(TRUE(), g = truth && said <> truth, "You beat NOxPrint.", g = truth, "You both got it.", said = truth, "NOxPrint wins this one.", "This one fooled you both.") & "</text>") & "</g></svg>"
+		lineageTag: 4c8bd625-d3de-4759-9d21-6d4730366aa1
+		dataCategory: ImageUrl
+
+	measure Score = VAR a = CALCULATE(SUM(puzzles[right]), ALL(puzzles)) VAR n = COUNTROWS(ALL(puzzles)) RETURN "NOxPrint is right in " & a & " of these " & n & " trips. I chose them so that it also fails."
+		lineageTag: ef8376dd-36f4-4ec9-a222-7ca96e2d1068
+
+	measure 'Filters on Guess' = VAR s = IF(ISFILTERED(puzzles[trip]), "Trip: " & IF(COUNTROWS(VALUES(puzzles[trip])) > 3, COUNTROWS(VALUES(puzzles[trip])) & " chosen", CONCATENATEX(VALUES(puzzles[trip]), puzzles[trip], ", ")) & ". ", "") & IF(ISFILTERED(guesses[guess]), "Your answer: " & IF(COUNTROWS(VALUES(guesses[guess])) > 3, COUNTROWS(VALUES(guesses[guess])) & " chosen", CONCATENATEX(VALUES(guesses[guess]), guesses[guess], ", ")) & ". ", "") RETURN IF(s = "", "No filter is on. You see everything.", "Filters on. " & s)
+		lineageTag: b59fe60b-7ab3-40eb-b753-74886f878b6b
+
+	column trip
+		dataType: int64
+		lineageTag: 3b750766-daf3-4a2c-9abb-d6f5ac34b2d9
+		summarizeBy: none
+		sourceColumn: trip
+
+	column truth
+		dataType: string
+		isHidden
+		lineageTag: 3d84ed56-ae6e-4786-b4f8-fab5730fdda4
+		summarizeBy: none
+		sourceColumn: truth
+
+	column said
+		dataType: string
+		isHidden
+		lineageTag: 299c0cb3-c20e-4f0f-b202-e2c74384c232
+		summarizeBy: none
+		sourceColumn: said
+
+	column right
+		dataType: int64
+		isHidden
+		lineageTag: 067884b1-7d44-4c4a-bcdb-5f561fb556b2
+		summarizeBy: none
+		sourceColumn: right
+
+	column size
+		dataType: string
+		formatString: 0
+		lineageTag: e7b7a2cc-fe22-4651-a2c6-b8e541adb333
+		summarizeBy: none
+		sourceColumn: size
+
+	column alarm_path
+		dataType: string
+		isHidden
+		lineageTag: f77664cb-17dc-4f74-a477-b037ca41a814
+		summarizeBy: none
+		sourceColumn: alarm_path
+
+	column drawing
+		dataType: string
+		isHidden
+		lineageTag: 67279e5e-e5ec-4ac0-9e62-5fc2742325cc
+		summarizeBy: none
+		sourceColumn: drawing
+
+	partition puzzles = m
+		mode: import
+		source =
+				let
+					Rows = if Source = "Database" then PostgreSQL.Database(Server, "noxprint"){[Schema="report", Item="puzzles"]}[Data] else Table.PromoteHeaders(Csv.Document(File.Contents(Folder & "puzzles.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Rows, {{"trip", Int64.Type}, {"truth", type text}, {"said", type text}, {"right", Int64.Type}, {"size", type text}, {"alarm_path", type text}, {"drawing", type text}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,6 @@
+Real sensor failure, found by comparing each cylinder with the other five
+  cyl_3_temp_c: reads 600 C in 46 recorded minutes from 2025-10-19 16:55:00 to 2025-10-19 18:14:00; the other five between 100 and 402 C
+
+Hours at a speed and heat that the normal part had seen: 235 of 321 in the test part
+all hours: limit 44.2 C, unchanged alarms 0%, simulated +25 C found 4%, +30 C found 8%, +40 C found 32%, +50 C found 72%
+only hours like the normal part: limit 42.8 C, unchanged alarms 0%, simulated +25 C found 7%, +30 C found 12%, +40 C found 38%, +50 C found 74%

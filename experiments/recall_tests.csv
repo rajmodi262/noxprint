@@ -1,0 +1,117 @@
+year,family,engine,test,file,rows,miles,codes,action
+2011,ACEXH0408BAH,2011_ACEXH0408BAH_126,126,2011_ACEXH0408BAH__126.parquet,17675,51774.0,,
+2011,ACEXH0408BAH,2011_ACEXH0408BAH_127,127,2011_ACEXH0408BAH__127.parquet,15109,49953.0,,
+2011,ACEXH0408BAH,2011_ACEXH0408BAH_129,129,2011_ACEXH0408BAH__129.parquet,14770,84641.0,,
+2011,ACEXH0408BAH,2011_ACEXH0408BAH_PP115,PP115,2011_ACEXH0408BAH__PP115.parquet,18904,13932.0,Null,Null
+2011,ACEXH0408BAH,2011_ACEXH0408BAH_PP116,PP116,2011_ACEXH0408BAH__PP116.parquet,12905,1198.0,Diesel Particulate Filter Active Regeneration Inhibited Due to System Timeout - Condition Exists,No action was taken.
+2011,ACEXH0408BAH,2011_ACEXH0408BAH_PP117,PP117,2011_ACEXH0408BAH__PP117.parquet,28229,30153.0,Null,Null
+2011,ACEXH0408BAL,2011_ACEXH0408BAL_124,124,2011_ACEXH0408BAL__124.parquet,30099,26900.0,,
+2011,ACEXH0408BAL,2011_ACEXH0408BAL_125,125,2011_ACEXH0408BAL__125.parquet,19163,7903.0,,
+2011,ACEXH0408BAL,2011_ACEXH0408BAL_PP112,PP112,2011_ACEXH0408BAL__PP112.parquet,18234,12325.0,Null,Null
+2011,ACEXH0408BAL,2011_ACEXH0408BAL_PP113,PP113,2011_ACEXH0408BAL__PP113.parquet,12557,4457.0,Null,Null
+2011,ACEXH0408BAL,2011_ACEXH0408BAL_PP122,PP122,2011_ACEXH0408BAL__PP122.parquet,21969,13976.0,Null,Null
+2011,ACEXH0540LAR,2011_ACEXH0540LAR_123,123,2011_ACEXH0540LAR__123.parquet,20213,89128.0,Null,Null
+2011,ACEXH0540LAR,2011_ACEXH0540LAR_PP118,PP118,2011_ACEXH0540LAR__PP118.parquet,42518,57392.0,Null,Null
+2011,ACEXH0540LAR,2011_ACEXH0540LAR_PP119,PP119,2011_ACEXH0540LAR__PP119.parquet,24156,70789.0,Null,Null
+2011,ACEXH0540LAR,2011_ACEXH0540LAR_PP120,PP120,2011_ACEXH0540LAR__PP120.parquet,32596,60935.0,Null,Null
+2011,ACEXH0540LAR,2011_ACEXH0540LAR_PP121,PP121,2011_ACEXH0540LAR__PP121.parquet,34010,64594.0,Null,Null
+2011,ADDXH148EED,2011_ADDXH148EED_2011F101,2011F101,2011_ADDXH148EED__2011F101.parquet,46980,68876.0,Null,Null
+2011,ADDXH148EED,2011_ADDXH148EED_2011F102,2011F102,2011_ADDXH148EED__2011F102.parquet,35450,67038.0,Null,Null
+2011,ADDXH148EED,2011_ADDXH148EED_2011F103,2011F103,2011_ADDXH148EED__2011F103.parquet,45217,104796.0,,
+2011,ADDXH148EED,2011_ADDXH148EED_2011F104,2011F104,2011_ADDXH148EED__2011F104.parquet,45979,5000.0,,
+2011,ADDXH148EED,2011_ADDXH148EED_2011F105,2011F105,2011_ADDXH148EED__2011F105.parquet,45544,115883.0,,
+2011,AVPTH128S01,2011_AVPTH128S01_VPT292920,VPT292920,2011_AVPTH128S01__VPT292920.parquet,50137,256633.0,SID 231 SAE J1939 data link FMI 2 Data erratic,Code was inactive and did not require action.
+2011,AVPTH128S01,2011_AVPTH128S01_VPT296991,VPT296991,2011_AVPTH128S01__VPT296991.parquet,37805,210684.0,No EMD/OBD related faults occured during the test,
+2011,AVPTH128S01,2011_AVPTH128S01_VPT296993,VPT296993,2011_AVPTH128S01__VPT296993.parquet,44773,217660.0,No EMD/OBD related faults occured during the test,
+2011,AVPTH128S01,2011_AVPTH128S01_VPT532170,VPT532170,2011_AVPTH128S01__VPT532170.parquet,32712,53485.0,SPN  411 - Engine Exhaust Gas Recirculation Differential Pressure FMI 5 Active  1,Dealer was called for diagnosis. The Differencial pressure sensor was diagnosed as bad and was replaced.
+2011,AVPTH128S01,2011_AVPTH128S01_VPT532171,VPT532171,2011_AVPTH128S01__VPT532171.parquet,42490,21222.0,No EMD/OBD related faults occured during the test,
+2011,BGMXH066590,2011_BGMXH066590_GMX2261,GMX2261_5,2011_BGMXH066590__GMX2261_5.parquet,35029,45046.0,,
+2011,BGMXH066590,2011_BGMXH066590_GMX5506,GMX5506_4,2011_BGMXH066590__GMX5506_4.parquet,25502,49029.0,,
+2011,BGMXH066590,2011_BGMXH066590_GMX8829,GMX8829_2,2011_BGMXH066590__GMX8829_2.parquet,27224,27089.0,,
+2011,BGMXH066590,2011_BGMXH066590_GMX9199,GMX9199_1,2011_BGMXH066590__GMX9199_1.parquet,25939,47076.0,,
+2011,BGMXH066590,2011_BGMXH066590_GMX9246,GMX9246_3,2011_BGMXH066590__GMX9246_3.parquet,22703,36873.0,,
+2012,ACEXH0540LAR,2012_ACEXH0540LAR_131,131,2012_ACEXH0540LAR__131.parquet,21540,114393.0,,
+2012,ACEXH0540LAR,2012_ACEXH0540LAR_132,132,2012_ACEXH0540LAR__132.parquet,24894,99547.0,,
+2012,ACEXH0540LAR,2012_ACEXH0540LAR_133,133,2012_ACEXH0540LAR__133.parquet,37551,107884.0,,
+2012,ACEXH0540LAR,2012_ACEXH0540LAR_134,134,2012_ACEXH0540LAR__134.parquet,19881,119719.0,,
+2012,ACEXH0540LAR,2012_ACEXH0540LAR_142,142,2012_ACEXH0540LAR__142.parquet,35288,165145.0,,
+2012,ADDXH148EED,2012_ADDXH148EED_2012F101,2012F101,2012_ADDXH148EED__2012F101.parquet,45162,173235.0,,
+2012,ADDXH148EED,2012_ADDXH148EED_2012F102,2012F102,2012_ADDXH148EED__2012F102.parquet,43024,173538.0,delta P out of calib,Replaced EGR Pressure sensor with used one from another vehicle.
+2012,ADDXH148EED,2012_ADDXH148EED_2012F103,2012F103,2012_ADDXH148EED__2012F103.parquet,53955,217707.0,,
+2012,ADDXH148EED,2012_ADDXH148EED_2012F105,2012F105,2012_ADDXH148EED__2012F105.parquet,40568,180115.0,,
+2012,BCEXH0505CAC,2012_BCEXH0505CAC_143,143,2012_BCEXH0505CAC__143.parquet,40233,56725.0,"1673, Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data valid but below normal operational range - Most Severe Level, 0196, Coolant Level Sensor 1 Circuit - Voltage below normal, or shorted to low source",No action was taken.
+2012,BCEXH0505CAC,2012_BCEXH0505CAC_145,145,2012_BCEXH0505CAC__145.parquet,23155,81971.0,,
+2012,BCEXH0505CAC,2012_BCEXH0505CAC_146,146,2012_BCEXH0505CAC__146.parquet,28540,41997.0,"0196 Coolant Level Sensor 1 Circuit - Voltage below normal, or shorted to low source, 0559 Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level, 0195 Coolant Level Sensor 1 Circuit - Voltage above normal, or shorted to high source","Codes were inactive, so no action was taken."
+2012,BCEXH0505CAC,2012_BCEXH0505CAC_147,147,2012_BCEXH0505CAC__147.parquet,13182,34240.0,0559 Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level 0143 Engine Oil Rifle Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level 0415 Engine Oil Rifle Pressure - Data valid but below normal operational range - Most ,"Codes were inactive, so no action was taken."
+2012,BCEXH0505CAC,2012_BCEXH0505CAC_148,148,2012_BCEXH0505CAC__148.parquet,32214,46211.0,"1117 Power Supply Lost With Ignition On - Data erratic, intermittent or incorrect, 0222 Barometric Pressure Sensor Circuit - Voltage below normal, or shorted to low source, 0691 Turbocharger 1 Compressor Intake Temperature Circuit - Voltage above normal, or shorted to high source, 0197 Coolant Level","Codes were inactive, so no action was taken."
+2012,BCEXH0505CAC,2012_BCEXH0505CAC_149,149,2012_BCEXH0505CAC__149.parquet,33097,131637.0,,
+2012,BCEXH0540LAQ,2012_BCEXH0540LAQ_138,138,2012_BCEXH0540LAQ__138.parquet,30456,75587.0,,
+2012,BCEXH0540LAQ,2012_BCEXH0540LAQ_139,139,2012_BCEXH0540LAQ__139.parquet,34670,59401.0,,
+2012,BCEXH0540LAQ,2012_BCEXH0540LAQ_140,140,2012_BCEXH0540LAQ__140.parquet,33123,60913.0,"Power Supply Lost With Ignition On - Data erratic, intermittent or incorrect",Code was inactive so no action was taken.
+2012,BCEXH0540LAQ,2012_BCEXH0540LAQ_141,141,2012_BCEXH0540LAQ__141.parquet,35862,67822.0,"2448, Coolant Level - Data Valid But Below Normal Operating Range - Least Severe Level, 0281, Engine Fuel Pump Pressurizing Assembly 1 - Mechanical System Not Responding Or Out Of Adjustment",None Taken
+2012,BCEXH0540LAQ,2012_BCEXH0540LAQ_144,144,2012_BCEXH0540LAQ__144.parquet,33632,72082.0,"1117, Power Supply Lost With Ignition On, 1688, Aftertreatment Diesel Exhaust Fluid Controller, 0559, Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range","Codes were inactive, so no action was taken."
+2012,BCEXH0912XAQ,2012_BCEXH0912XAQ_128,128,2012_BCEXH0912XAQ__128.parquet,37910,,,
+2012,BCEXH0912XAQ,2012_BCEXH0912XAQ_130,130,2012_BCEXH0912XAQ__130.parquet,25810,111116.0,,
+2012,BCEXH0912XAQ,2012_BCEXH0912XAQ_135,135,2012_BCEXH0912XAQ__135.parquet,43704,75849.0,,
+2012,BCEXH0912XAQ,2012_BCEXH0912XAQ_136,136,2012_BCEXH0912XAQ__136.parquet,37482,67046.0,,
+2012,BCEXH0912XAQ,2012_BCEXH0912XAQ_137,137,2012_BCEXH0912XAQ__137.parquet,38466,64953.0,,
+2012,BHMXH077JVC,2012_BHMXH077JVC_53233,53233,2012_BHMXH077JVC__53233.parquet,20927,62118.0,none,none
+2012,BHMXH077JVC,2012_BHMXH077JVC_53245,53245,2012_BHMXH077JVC__53245.parquet,23072,109650.0,none,none
+2012,BHMXH077JVC,2012_BHMXH077JVC_53946,53946,2012_BHMXH077JVC__53946.parquet,18055,33017.0,none,none
+2012,BHMXH077JVC,2012_BHMXH077JVC_53951,53951,2012_BHMXH077JVC__53951.parquet,22080,31305.0,none,none
+2012,BHMXH077JVC,2012_BHMXH077JVC_53956,53956,2012_BHMXH077JVC__53956.parquet,20132,32576.0,none,none
+2012,BSZXH0523FA,2012_BSZXH0523FA_HOME1471,HOME1471,2012_BSZXH0523FA__HOME1471.parquet,26579,30200.0,EMD Code 1 Desc Text,EMD Code 1 Act Text
+2012,BSZXH0523FA,2012_BSZXH0523FA_STAP0824,STAP0824,2012_BSZXH0523FA__STAP0824.parquet,38864,40719.0,EMD Code 1 Desc Text,EMD Code 1 Act Text
+2012,BSZXH0523FA,2012_BSZXH0523FA_STAP1050,STAP1050,2012_BSZXH0523FA__STAP1050.parquet,40592,53760.0,EMD Code 1 Desc Text,EMD Code 1 Act Text
+2012,BSZXH0523FA,2012_BSZXH0523FA_STAP1062,STAP1062,2012_BSZXH0523FA__STAP1062.parquet,41428,37884.0,EMD Code 1 Desc Text,EMD Code 1 Act Text
+2012,BSZXH0523FA,2012_BSZXH0523FA_STAP1083,STAP1083,2012_BSZXH0523FA__STAP1083.parquet,36633,32978.0,EMD Code 1 Desc Text,EMD Code 1 Act Text
+2013,ACEXH0408BAH,2013_ACEXH0408BAH_150,150,2013_ACEXH0408BAH__150.parquet,44771,96342.0,"0197 Coolant Level - Data Valid But Below Normal Operating Range - Moderately Severe Level, 3714 Engine Protection Torque Derate - Condition Exists, 3753 Diesel Particulate Filter Active Regeneration Inhibited Due to System Timeout - Condition Exists","Prior to testing, the coolant reservoir was filled to the manufacure specified level.  Upon restarting the truck, no faults were active."
+2013,ACEXH0408BAH,2013_ACEXH0408BAH_151,151,2013_ACEXH0408BAH__151.parquet,14371,2714.0,"3597 Aftertreatment Diesel Exhaust Fluid Controller - Abnormal update rate, 1117 Power Supply Lost With Ignition On - Data erratic, intermittent or incorrect, 0559 Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level","Codes were inactive, so no action was taken."
+2013,ACEXH0408BAH,2013_ACEXH0408BAH_152,152,2013_ACEXH0408BAH__152.parquet,20378,41538.0,"0418 Water in Fuel Indicator - Data Valid But Above Normal Operating Range - Least Severe Level, 0559 Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level","Fuel filter water separator was drained, vehicle was deamed acceptable for testing."
+2013,ACEXH0408BAH,2013_ACEXH0408BAH_153,153,2013_ACEXH0408BAH__153.parquet,19847,79878.0,,
+2013,ACEXH0408BAH,2013_ACEXH0408BAH_154,154,2013_ACEXH0408BAH__154.parquet,31429,90254.0,,
+2013,ACEXH0408BAH,2013_ACEXH0408BAH_155,155,2013_ACEXH0408BAH__155.parquet,14570,166697.0,0286 SAE J1939 Multiplexing Configuration Error - Out of Calibration,"Codes were inactive, so no action was taken."
+2013,CVPTH161S01,2013_CVPTH161S01_VPT136865,VPT136865,2013_CVPTH161S01__VPT136865.parquet,40095,166211.0,PID 84 Vehicle speed FMI 10 Abnormally large variations Inactive 20x,"speed sensor replaced, fault cleared"
+2013,CVPTH161S01,2013_CVPTH161S01_VPT139278,VPT139278,2013_CVPTH161S01__VPT139278.parquet,33548,126711.0,"PSID 229 SAE J1939 Data Link, SubNet 1, MID 233 FMI 9 Abnormal update rate Inactive 4x 9/26/2013 - 11/21/2013",battery connections cleaned and fault cleared
+2013,CVPTH161S01,2013_CVPTH161S01_VPT146451,VPT146451,2013_CVPTH161S01__VPT146451.parquet,39511,78364.0,PID 84 Vehicle speed FMI 10 Abnormally large variations Inactive 5x 9/12/2013 - 2/25/2014,"no action taken, fault cleared"
+2013,CVPTH161S01,2013_CVPTH161S01_VPT147865,VPT147865,2013_CVPTH161S01__VPT147865.parquet,40480,153331.0,"PSID 229 SAE J1939 Data Link, SubNet 1, MID 233 FMI 9 Abnormal update rate Inactive 12x 3/12/2014","no action taken, fault cleared"
+2013,CVPTH161S01,2013_CVPTH161S01_VPT148721,VPT148721,2013_CVPTH161S01__VPT148721.parquet,36802,106731.0,PID 84 Vehicle speed FMI 10 Abnormally large variations Inactive 10x 11/12/2013 - 3/15/2014,"no action taken, fault cleared"
+2014,BCEXH0729XAC,2014_BCEXH0729XAC_161,161,2014_BCEXH0729XAC__161.parquet,46595,404329.0,"3232, Aftertreatment 1 Intake Nox Sensor - Abnormal update rate, 2771, Aftertreatment 1 Outlet Nox Sensor - Abnormal update rate","Codes were inactive, so no action was taken."
+2014,BCEXH0729XAC,2014_BCEXH0729XAC_162,162,2014_BCEXH0729XAC__162.parquet,45804,279524.0,,
+2014,BCEXH0729XAC,2014_BCEXH0729XAC_166,166,2014_BCEXH0729XAC__166.parquet,51080,251662.0,"2789,Engine Coolant Temperature - Data Valid But Below Normal Operating Range, 3582, Aftertreatment SCR Catalyst Conversion Efficiency - Data Valid But Below Normal Operating Range","Codes were inactive, so no action was taken."
+2014,BCEXH0729XAC,2014_BCEXH0729XAC_167,167,2014_BCEXH0729XAC__167.parquet,46097,200680.0,"3697, Engine Control Module Calibration Memory - Bad Intelligent Device or Component, 418, Water in Fuel Indicator - Data Valid But Above Normal Operating Range, 1852, Water in Fuel Indicator - Data Valid But Above Normal Operating Range - Moderately Severe Level, 2789, Engine Coolant Temperature - ","Codes were inactive, so no action was taken."
+2014,BCEXH0729XAC,2014_BCEXH0729XAC_169,169,2014_BCEXH0729XAC__169.parquet,41441,238722.0,"2448,11,Inactive,Maintenance ,Coolant Level - Data Valid But Below Normal Operating Range;2272,Inactive,1,Amber ,EGR Valve Position Circuit - Voltage Below Normal or Shorted to Low Source;1228,Inactive,1,Amber ,""EGR Valve Position - Data Erratic, Intermittent, or Incorrect",Fault codes were inactive no action was taken
+2014,BCEXH0912XAQ,2014_BCEXH0912XAQ_163,163,2014_BCEXH0912XAQ__163.parquet,41527,266079.0,"1117-Power Supply Lost With Ignition On - Data erratic, intermittent or incorrect; 0556-Crankcase Pressure - Data valid but above normal operational range; 1942-Crankcase Pressure - Data erratic, intermittent or incorrect; 1911-Injector Metering Rail 1 Pressure - Data valid but above normal operatio","Codes were inactive, so no action was taken."
+2014,BCEXH0912XAQ,2014_BCEXH0912XAQ_164,164,2014_BCEXH0912XAQ__164.parquet,21099,134758.0,3383-Engine Exhaust Gas Recirculation (EGR) System - Data Valid But Above Normal Operating Range; 0151-Engine Coolant Temperature - Data valid but above normal operational range; 1932-Aftertreatment Doser; 2963-Engine Coolant Temperature - Data Valid But Above Normal Operating Range; 0731-Engine Spe,"Codes were inactive, so no action was taken."
+2014,BCEXH0912XAQ,2014_BCEXH0912XAQ_165,165,2014_BCEXH0912XAQ__165.parquet,46378,280915.0,2448 - Coolant Level - Data Valid But Below Normal Operating Range,"Codes were inactive, so no action was taken"
+2014,BCEXH0912XAQ,2014_BCEXH0912XAQ_168,168,2014_BCEXH0912XAQ__168.parquet,17805,174850.0,"3135, Aftertreatment 1 Diesel Particulate Filter Outlet Pressure - Data Erratic, Intermittent, or Incorrect, 1942, Crankcase Pressure - Data Erratic, Intermittent, or Incorrect, 2448, Coolant Level - Data Valid But Below Normal Operating Range","Codes were inactive, so no action was taken."
+2014,BCEXH0912XAQ,2014_BCEXH0912XAQ_170,170,2014_BCEXH0912XAQ__170.parquet,28523,418244.0,3751-Aftertreatment SCR Catalyst System – Mechanical System Mot Responding or Out of Adjustment; 2639-Aftertreatment Diesel Particulate Filter Differential Pressure – Data Valid But Above Normal Operating Range – Least Severe Level; 2448-Coolant Level – Data Valid But Below Normal Operating Range – ,"Code 3751 was active, but it was decided to test the truck anyway.  The remaining fault codes were inactive."
+2014,BCEXH0912XAQ,2014_BCEXH0912XAQ_171,171,2014_BCEXH0912XAQ__171.parquet,17736,90364.0,3582 - Aftertreatment SCR Catalyst Conversion Efficiency - Data Valid But Below Normal Operating Range - Moderately Severe Level; 1117 - Power Supply Lost With Ignition On - Data Erratic. Intermittent. Or Incorrect; 0418 - Water in Fuel Indicator - Data Valid But Above Normal Operating Range - Least,"Codes were inactive, so no action was taken."
+2014,BVPTH108S01,2014_BVPTH108S01_VPT024381,VPT024381,2014_BVPTH108S01__VPT024381.parquet,39938,203488.0,PID 190 Engine Speed FMI 0 Data valid but above normal range Inactive 1x 3/19/2014,no action taken
+2014,BVPTH108S01,2014_BVPTH108S01_VPT024382,VPT024382,2014_BVPTH108S01__VPT024382.parquet,39929,192844.0,PID 190 Engine Speed FMI 0 Data valid but above normal range Inactive 1x 12/28/2012,no action taken
+2014,BVPTH108S01,2014_BVPTH108S01_VPT545318,VPT545318,2014_BVPTH108S01__VPT545318.parquet,27183,344060.0,"PPID 270 SPN 3226: Aftertreatment Outlet NOx, FMI 3: Voltage above normal or shorted high, Inactive, 1X 7/23/2014","No action taken, fault was cleared, EMS and ACM software updated on 9/2/2014"
+2014,BVPTH108S01,2014_BVPTH108S01_VPT553513,VPT553513,2014_BVPTH108S01__VPT553513.parquet,31839,397935.0,"PSID 229 SPN 1231: SAE J1939 Data Link 2, FMI 9: Abnormal update rate, Inactive 3X 8/28/2014","No action taken, fault was cleared, EMS and ACM software updated on 8/28/2014"
+2014,BVPTH108S01,2014_BVPTH108S01_VPT558208,VPT558208,2014_BVPTH108S01__VPT558208.parquet,26386,253493.0,"PSID 229 SPN 1231: SAE J1939 Data Link 2, FMI 9: Abnormal update rate, Inactive 3X 8/28/2014","No action taken, fault was cleared, EMS and ACM software updated on 8/28/2014"
+2014,CDDXH128FED,2014_CDDXH128FED_2014F101,2014F101,2014_CDDXH128FED__2014F101.parquet,29355,160472.0,,
+2014,CDDXH128FED,2014_CDDXH128FED_2014F102,2014F102,2014_CDDXH128FED__2014F102.parquet,35541,164307.0,,
+2014,CDDXH128FED,2014_CDDXH128FED_2014F103,2014F103,2014_CDDXH128FED__2014F103.parquet,33501,168367.0,,
+2014,CDDXH128FED,2014_CDDXH128FED_2014F104,2014F104,2014_CDDXH128FED__2014F104.parquet,33857,206168.0,,
+2014,CDDXH128FED,2014_CDDXH128FED_2014F105,2014F105,2014_CDDXH128FED__2014F105.parquet,25252,215650.0,,
+2015,BCEXH0729XAC,2015_BCEXH0729XAC_172,172,2015_BCEXH0729XAC__172.parquet,45610,374008.0,,
+2015,BCEXH0729XAC,2015_BCEXH0729XAC_173,173,2015_BCEXH0729XAC__173.parquet,47635,327833.0,"2789,Engine Coolant Temperature - Data Valid But Below Normal Operating Range; 2288, Turbocharger 1 Speed - Data Valid But Above Normal Operating Range; 3497, Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range; 0125, Intake Manifold 1 Pressure - Data Valid",Active Faults 0125 and 2973 were addressed by the customer's service personnel following the Cummins troubleshooting tree.
+2015,BCEXH0729XAC,2015_BCEXH0729XAC_175,175,2015_BCEXH0729XAC__175.parquet,41578,301761.0,"2646, Inactive,1,Amber,Engine Coolant Temperature - Condition Exists,110,,31,110
+2963, Inactive,6,None,Engine Coolant Temperature - Data Valid But Above Normal Operating Range - Least Severe Level, 110,,0,15,110",Fault codes were inactive no action was taken.
+2015,BCEXH0729XAC,2015_BCEXH0729XAC_181,181,2015_BCEXH0729XAC__181.parquet,22393,108477.0,,
+2015,BCEXH0729XAC,2015_BCEXH0729XAC_184,184,2015_BCEXH0729XAC__184.parquet,36494,282433.0,,
+2015,BCEXH0729XAC,2015_BCEXH0729XAC_185,185,2015_BCEXH0729XAC__185.parquet,17887,327172.0,"0428,Water in Fuel Indicator Sensor Circuit - Voltage Above Normal or Shorted to High Source;1673,Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range - Most Severe Level;1942,Crankcase Pressure - Data Erratic, Intermittent, or Incorrect;1852,Water in Fuel I",FC 0428 was active. Visual inspection of the fuel bowl did not indicate water in fuel. FC was reported by driver to be intermittent. Vehicle was accepted with fault active. No action was taken.
+2015,BPCRH129M01,2015_BPCRH129M01_PCR11V01T2,PCR11V01T2,2015_BPCRH129M01__PCR11V01T2.parquet,43083,268197.0,BPV Control Incorrect.,"No action, inactive code."
+2015,BPCRH129M01,2015_BPCRH129M01_PCR11V01T3,PCR11V01T3,2015_BPCRH129M01__PCR11V01T3.parquet,40878,268474.0,"Vehicle Speed - Data erratic, inermittent, or incorrect.","No action, inactive code."
+2015,BPCRH129M01,2015_BPCRH129M01_PCR11V02T3,PCR11V02T3,2015_BPCRH129M01__PCR11V02T3.parquet,32719,394653.0,Fuel Pressure - Data valid but too low (Inactive).,Set during test - Customer informed of fault.
+2015,BPCRH129M01,2015_BPCRH129M01_PCR11V06T1,PCR11V06T1,2015_BPCRH129M01__PCR11V06T1.parquet,35750,370400.0,Cylinder 5 - Torque contribution too low.,"No action, inactive code."
+2015,BPCRH129M01,2015_BPCRH129M01_PCR11V07T2,PCR11V07T2,2015_BPCRH129M01__PCR11V07T2.parquet,37480,368831.0,Engine protection system - Power derate active,"No action, inactive code."
+2015,BPCRH129M01,2015_BPCRH129M01_PCR11V08T2,PCR11V08T2,2015_BPCRH129M01__PCR11V08T2.parquet,25698,308336.0,Null,"No action, inactive code."
+2015,CFMXH067B23,2015_CFMXH067B23_20160726,20160726,2015_CFMXH067B23__20160726.parquet,19371,86975.0,"Reductant Temperature Sensor ""A"" Circuit Range/Performance",Replaced DEF Heater Assembly
+2015,CFMXH067B23,2015_CFMXH067B23_20160812,20160812,2015_CFMXH067B23__20160812.parquet,22392,82481.0,,
+2015,CFMXH067B23,2015_CFMXH067B23_20160817,20160817,2015_CFMXH067B23__20160817.parquet,26591,84929.0,Manifold Absolute Pressure / Mass Air Flow - Throttle Position Correlation at Idle,Replaced Manifold Absolute Pressure / Mass Airflow Sensor
+2015,CFMXH067B23,2015_CFMXH067B23_20160920,20160920,2015_CFMXH067B23__20160920.parquet,23663,88736.0,,
+2015,CFMXH067B23,2015_CFMXH067B23_20160922,20160922,2015_CFMXH067B23__20160922.parquet,30949,73651.0,,

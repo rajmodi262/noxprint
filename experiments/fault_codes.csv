@@ -1,0 +1,973 @@
+file,sheet,miles,code,text,action,passed,nox_pass_ratio,comment
+2011-acexh0408bah-test-data,126-XML-ACEXH0408BAH,51774.0,,,,P,0.93,"The PM analyzer sampled 14 events for this test. Four PM NTE events were excluded due to start/stop time inconsistencies between valid gaseous and PM NTE events. Three PM events were invalidated because they occurred during a regeneration event. Two PM events were invalidated due to quality check failures. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the autozero function."
+2011-acexh0408bah-test-data,127-XML-ACEXH0408BAH,49953.0,,,,9.0,0.75,"The PM analyzer sampled 4 events for this test. One PM NTE event was excluded due to start/stop time inconsistencies between valid gaseous and PM NTE events.  Three PM events were invalidated due to quality check failures. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2011-acexh0408bah-test-data,129-XML-ACEXH0408BAH,84641.0,,,,P,1.0,"34 events were sampled for PM during this test.  All events were excluded due to cold temperature exclusions. There is a break in the data from 102238.2 to 102342.2 to power cycle the PPMD. Data is missing during this time period. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2011-acexh0408bah-test-data,PP115-XML-ACEXH0408BAH,13932.0,Null,Null,Null,P,1.0,"Null | The NOx measurement for NTE event 2 starting at time 174217.9 was excluded from the NOx VPR for excessive drift per CFR 1065.500(b)(1).  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function. NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation. This issue is expected to be fixed in a future release of processing software from Sensors Inc."
+2011-acexh0408bah-test-data,PP115-XML-ACEXH0408BAH (2),13932.0,Null,Null,Null,P,Null,"Null | There are no reportable PM NTE events. All reported gaseous NTE events were part of longer NTE events that were invalidated due to cold temperature exclusions per CFR 86.1370-2007(f); therefore, no PM NTE events would have aligned with gaseous NTE events because the quartz crystal microbalance will not change crystals until dropping out of the NTE zone."
+2011-acexh0408bah-test-data,PP116-XML-ACEXH0408BAH,1198.0,3753.0,Diesel Particulate Filter Active Regeneration Inhibited Due to System Timeout - Condition Exists,No action was taken.,P,1.0,"Null | Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function. NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation. This issue is expected to be fixed in a future release of processing software from Sensors Inc."
+2011-acexh0408bah-test-data,PP116-XML-ACEXH0408BAH (2),1198.0,3753.0,Diesel Particulate Filter Active Regeneration Inhibited Due to System Timeout - Condition Exists,No action was taken.,P,Null,Null | All NTE events were excluded per 86.1370-2007(f).
+2011-acexh0408bah-test-data,PP117-XML-ACEXH0408BAH,30153.0,Null,Null,Null,P,1.0,"Null | From 140057.1 to 150401.1, FID flame extinguished to conserve gas for post test calibrations, thus NTE events 1 through 15 are missing NMHC measurement.  NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation.  This issue is expected to be fixed in a future release of processing software from Sensors Inc.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2011-acexh0408bah-test-data,PP117-XML-ACEXH0408BAH (2),30153.0,Null,Null,Null,P,Null,"Null | 13 events were sampled for PM during this test.  11 NTE events were excluded due to cold temperature exclusions, and 2 NTE events were invalidated due to quality checks for quartz crystal microbalance flow fail.   NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation.  This issue is expected to be fixed in a future release of processing software from Sensors Inc.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2011-acexh0408bal-test-data,124-XML-ACEXH0408BAL,26900.0,,,,P,1.0,"The PM analyzer sampled 19 events for this test. Two PM NTE events were excluded due to start/stop time inconsistencies between valid gaseous and PM NTE events. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the autozero function."
+2011-acexh0408bal-test-data,125-XML-ACEXH0408BAL,7903.0,,,,P,1.0,"The PM analyzer sampled 21 events for this test.  Three PM NTE events were excluded due to start/stop time inconsistencies between valid gaseous and PM NTE events, and one event was invalidated due to a quality check for insufficient data. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function; along with 8 additional breaks due to equipment shutdown from power loss."
+2011-acexh0408bal-test-data,PP112-XML-ACEXH0408BAL,12325.0,Null,Null,Null,P,1.0,"Null | The aftertreatment temperature exclusion (CFR 86.1370-2007(g)) was applied to feed the schema using Sensors’ post processing software to screen CO, NOx, and NMHC. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function. NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation. This issue is expected to be fixed in a future release of processing software from Sensors Inc."
+2011-acexh0408bal-test-data,PP112-XML-ACEXH0408BAL (2),12325.0,Null,Null,Null,P,Null,"Null | The PM analyzer did not sample the event starting at 111840.9 because all crystals were in pre-sample conditioning. There are PM events associated with 4 of the 19 valid gaseous NTE events, along with 1 PM event (gaseous excluded per 86.1370-2007(g)) that are not reportable due to multiple quality check failures including 1 Q-Total Proportionality Failure, 3 Mass Headroom Failures, 2 Mass Limit Failure, 2 Mass Change Warning, and 3 Mass Standard Deviation Failures. 13 of the 19 valid gaseous NTE events do not have an associated PM event due to loss of communication with quartz crystal microbalance starting from 132410.9 and continuing to the end of the test. The analyzer had to be sent to the manufacturer to repair the loss of communication issue. NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation. This issue is expected to be fixed in a future release of processing software from Sensors Inc."
+2011-acexh0408bal-test-data,PP113-XML-ACEXH0408BAL,4457.0,Null,Null,Null,P,1.0,"Null | Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2011-acexh0408bal-test-data,PP113-XML-ACEXH0408BAL (2),4457.0,Null,Null,Null,P,Null,Null | Null
+2011-acexh0408bal-test-data,PP122-XML-ACEXH0408BAL,13976.0,Null,Null,Null,P,1.0,"Null | Starting at 134202.9, the exhaust flow meter had a false auto zero due to low voltage from the power supply; therefore, gaseous events 27-50 and PM events 21-38 have been excluded from the final report due to low exhaust flow meter readings. The PM analyzer sampled 38 events for this test. Six NTE events were invalidated due to quality checks for micro-proportional sample Standard Error/Mean Fail and five others for Standard Error/Max Fail and Standard Error/Mean Fail. Two NTE events were invalidated due to quality checks for post-sample inlet temperature fail. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the autozero function."
+2011-acexh0540lar-test-data,123-XML-ACEXH0540LAR,89128.0,Null,Null,Null,P,1.0,"Null | Starting at 115512.6 the FID extinguished and reignited frequently for the duration of the test, thus NTE events 14-19 do not have NMHC measurement. The NOx measurement for NTE events 4 and 6-11 were excluded from the NOx VPR for excessive drift per CFR 1065.500(b)(1). During the NTE event starting at 080038.6; the PM analyzer sub divided the measurement into 2 (measured on 2 different crystals) due to the NTE flag momentarily turning off, resulting in PM Events 2 and 3 with duration of 52 and 30 seconds respectively. The PM events starting at times 80255.6, 80410.6, 80702.6, and 82738.6 could not be sampled due to crystals all being in pre/post NTE conditioning. The last 13 NTE events have no PM event associated with them due to loss of communication with quartz crystal microbalance starting at 85917.6 and continuing for the duration of the test. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the autozero function."
+2011-acexh0540lar-test-data,PP119-XML-ACEXH0540LAR,70789.0,Null,Null,Null,P,1.0,"Null | NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the autozero function."
+2011-acexh0540lar-test-data,PP119-XML-ACEXH0540LAR (2),70789.0,Null,Null,Null,P,Null,"Null | NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the autozero function."
+2011-acexh0540lar-test-data,PP120-XML-ACEXH0540LAR,60935.0,Null,Null,Null,P,1.0,"Null | From time 81834.3 to 92701.3.3, the exhaust flow communication from the proportional diluter in the PM analyzer to the gaseous analyzer (where data is recorded and stored) was lost and therefore no exhaust flow data exists during this time.  2 NTE events occurred during this time, but cannot be submitted due to the loss of exhaust flow measurement.  From 92702.3 to 92812.3, the test was stopped and restarted to fix the exhaust flow communication. The engine speed was out of the NTE zone limit for this time period.  From 142045.3 to 162639.3, the FID flame extinguished to conserve gas for post test calibrations, thus NTE event 5 is missing NMHC measurement.  NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the autozero function."
+2011-acexh0540lar-test-data,PP120-XML-ACEXH0540LAR (2),60935.0,Null,Null,Null,P,Null,"Null | 4 NTE events were sampled for PM during this test.  NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation.  This issue is expected to be fixed in a future release of processing software from Sensors Inc.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2011-acexh0540lar-test-data,PP121-XML-ACEXH0540LAR,64594.0,Null,Null,Null,P,1.0,"Null | From 135124.7 to 163019.7, FID flame extinguished to conserve gas for post test calibrations, thus NTE events 3 and 4 are missing NMHC measurement.  NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation.  This issue is expected to be fixed in a future release of processing software from Sensors Inc.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2011-acexh0540lar-test-data,PP121-XML-ACEXH0540LAR (2),64594.0,Null,Null,Null,P,Null,"Null | 4 NTE events were sampled for PM during this test. 1 NTE event was invalidated due to quality checks for a pre and post sample mass change warning.  NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation.  This issue is expected to be fixed in a future release of processing software from Sensors Inc.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2011-acexh0540lar-test-data,pp118-XML-ACEXH0540LAR,57392.0,Null,Null,Null,P,1.0,"Null | The NOx measurements for the 3 NTE events were excluded from the NOx VPR for excessive drift per CFR 1065.500(b)(1).  The Semtech had to be restarted during a scheduled vehicle stop because the NTE flag was not properly indicating the NTE zone.  The vehicle was ready to leave again before data recording could be started.  Time stamps were added from 8:40:30 AM through 9:46:31 AM to account for this un-recorded time.  The test had to be stopped again and firmware was reinstalled to correct the NTE flag issue.  Time stamps were added from 12:35:34 PM through 12:43:53 PM to account for this un-recorded time.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function. NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation. This issue is expected to be fixed in a future release of processing software from Sensors Inc."
+2011-acexh0540lar-test-data,pp118-XML-ACEXH0540LAR (2),57392.0,Null,Null,Null,P,Null,"Null | The NTE flag did not start functioning properly until time stamp 12:48:31, therefore no PM events were recorded before this time.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function. NTE event stop time is reported as the first second out of NTE event operation and not the last second in NTE operation. This issue is expected to be fixed in a future release of processing software from Sensors Inc."
+2011-addxh14-8eed-test-data,2011F101-XML-ADDXH14.8EED,68876.0,Null,Null,Null,P,0.99,Null | No regeneration PID data
+2011-addxh14-8eed-test-data,2011F101-XML-ADDXH14.8EED (2),68876.0,Null,Null,Null,P,Null,Null | No regeneration PID data
+2011-addxh14-8eed-test-data,2011F102-XML-ADDXH14.8EED,67038.0,Null,Null,Null,P,1.0,Null | Null
+2011-addxh14-8eed-test-data,2011F102-XML-ADDXH14.8EED (2),67038.0,Null,Null,Null,P,Null,Null | Null
+2011-addxh14-8eed-test-data,2011F103-XML-ADDXH14.8EED,104796.0,,,,P,1.0,no GPS readings
+2011-addxh14-8eed-test-data,2011F104-XML-ADDXH14.8EED,5000.0,,,,P,1.0,
+2011-addxh14-8eed-test-data,2011F105-XML-ADDXH14.8EED,115883.0,,,,P,1.0,
+2011-avpth12-8s01-test-data,VPT292920-XML-AVPTH12.8S01,256633.0,MID128,SID 231 SAE J1939 data link FMI 2 Data erratic,Code was inactive and did not require action.,P,0.97,"This program is Enforceable gaseous and Enforceable PM. | Actual Test Duration Time Number is 50088 seconds. NTE events voided by zero check: 11, 17, 47. NTE events with regen: none. NTE events with EATS-out exhaust temp below 250C: 1, 17, 18, 21, 30, 32-37, 40-43, 47, 48. NTE events with NOx drift error: 1."
+2011-avpth12-8s01-test-data,VPT296991-XML-AVPTH12.8S01,210684.0,MID128,No EMD/OBD related faults occured during the test,None,P,1.0,"This program is Enforceable gaseous and Enforceable PM. | NTE events voided by zero check: 16,33. NTE events with regen: none. NTE events with EATS-out exhaust temp below 250C: 1. NTE events with NOx drift error: none."
+2011-avpth12-8s01-test-data,VPT296993-XML-AVPTH12.8S01,217660.0,MID128,No EMD/OBD related faults occured during the test,None,P,1.0,"This program is Enforceable gaseous and Enforceable PM. | Actual Test Duration Time Number is 44775 seconds. NTE events voided by zero check: 7, 27, 28, 31, 42, 43. NTE events with regen: none. NTE events with EATS-out exhaust temp below 250C: 25, 26, 29, 32, 48-52. NTE events with NOx drift error: none."
+2011-avpth12-8s01-test-data,VPT532170-XML-AVPTH12.8S01,53485.0,MID128,SPN  411 - Engine Exhaust Gas Recirculation Differential Pressure FMI 5 Active  1,Dealer was called for diagnosis. The Differencial pressure sensor was diagnosed as bad and was replaced.,P,1.0,"This program is Enforceable gaseous and Enforceable PM. | NTE events voided by zero check: none. NTE events with regen: none. NTE events with EATS-out exhaust temp below 250C: 2, 9. NTE events with NOx drift error: none."
+2011-avpth12-8s01-test-data,VPT532171-XML-AVPTH12.8S01,21222.0,MID128,No EMD/OBD related faults occured during the test,None,P,1.0,"This program is Enforceable gaseous and Enforceable PM. | Second trailer VIN: Null. NTE events voided by zero check: 30,31. NTE events with regen: none. NTE events with EATS-out exhaust temp below 250C: 1, 2, 10, 11, 25-29, 33. NTE events with NOx drift error: 14-16."
+2011-bgmxh06-6590-test-data,GMX2261_5-XML-BGMXH06.6590,45046.0,,,,P,1.0,Testing performed in Ohio.
+2011-bgmxh06-6590-test-data,GMX5506_4-XML-BGMXH06.6590,49029.0,,,,P,1.0,Testing performed in California.
+2011-bgmxh06-6590-test-data,GMX8829_2-XML-BGMXH06.6590,27089.0,,,,P,1.0,Testing performed in Ohio.
+2011-bgmxh06-6590-test-data,GMX9199_1-XML-BGMXH06.6590,47076.0,,,,P,1.0,Testing performed in Ohio.
+2011-bgmxh06-6590-test-data,GMX9246_3-XML-BGMXH06.6590,36873.0,,,,P,1.0,Testing performed in Ohio.
+2012-acexh0540lar-test-data,131-XML-ACEXH0540LAR,114393.0,,,,P,1.0,"There were two gaseous NTE events for this test, one NTE event was excluded due to limited test region (86.1370-2007(b)(7)) activity during the event. Two PM NTE events were excluded due to start/stop time inconsistencies between gaseous and PM NTE events. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-acexh0540lar-test-data,132-XML-ACEXH0540LAR,99547.0,,,,P,1.0,"Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-acexh0540lar-test-data,133-XML-ACEXH0540LAR,107884.0,,,,P,1.0,"Two gaseous NTE events were excluded due to limited test region (86.1370-2007(b)(7)) activity during the event.  The PM analyzer sampled for 6 events during this test.  Three events were excluded due to quality check failures, and 2 events were excluded due to start/stop time inconsistencies between valid gaseous and PM NTE events.  A gap exists between timestamp 61810.6 to 62835.6 in order to zero the FID bench.   Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-acexh0540lar-test-data,134-XML-ACEXH0540LAR,119719.0,,,,P,1.0,"The PM analyzer sampled for 1 event during this test.  This event was excluded due to quality check failures.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-acexh0540lar-test-data,142-XML-ACEXH0540LAR,165145.0,,,,P,1.0,"The PM analyzer sampled for 1 event during this test which was excluded due to quality check failures.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function; along with 1 additional break due to equipment shutdown from power loss."
+2012-addxh14-8-eed-test-data,2012F101-XML-ADDXH14.8EED,173235.0,,,,P,1.0,
+2012-addxh14-8-eed-test-data,2012F102-XML-ADDXH14.8EED,173538.0,411.0,delta P out of calib,Replaced EGR Pressure sensor with used one from another vehicle.,P,1.0,
+2012-addxh14-8-eed-test-data,2012F103-XML-ADDXH14.8EED,217707.0,,,,P,1.0,
+2012-addxh14-8-eed-test-data,2012F104-XML-ADDXH14.8EED,236457.0,,,,P,1.0,
+2012-addxh14-8-eed-test-data,2012F105-XML-ADDXH14.8EED,180115.0,,,,P,1.0,
+2012-bcexh-0505cac-test-data,143-XML-BCEXH0505CAC,56725.0,See  DE2,"1673, Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data valid but below normal operational range - Most Severe Level, 0196, Coolant Level Sensor 1 Circuit - Voltage below normal, or shorted to low source",No action was taken.,P,1.0,"9 PM NTE events were sampled during this test.   1 event was excluded due to start/stop inconsistencies between gaseous and PM NTE events.    4 events were invalidated due to quality check failures.   4 events were excluded due to cold temperature exclusions.   From time 151939.8 to 155234.8, the exhaust flow communication from the proportional diluter in the PM analyzer to the gaseous analyzer (where data is recorded and stored) was lost and therefore no exhaust flow data exists during this time.   Of the 34 gaseous NTE events during this test, emissions calculations could not be performed on events 13 to 27 due to this issue.    Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh-0505cac-test-data,145-XML-BCEXH0505CAC,81971.0,,,,P,1.0,"9 PM NTE events were sampled during the test.  7 PM NTE events were excluded due to start/stop inconsistencies between gaseous and PM NTE events, and 2 PM NTE events were invalidated due to quality checks for total flow and proportionality.  There is a break in the data from 90305 to 90345 to get the non-idle timer working in the gaseous analyzer software.  From 102827.3 to 103421.3, exhaust flow data is missing due to loss of communication with the proportional dilutor.  There is a break in the data from 103422 to 103522 to power cycle the PPMD and reestablish communication the proportional dilutor.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh-0505cac-test-data,146-XML-BCEXH0505CAC,41997.0,See DE21,"0196 Coolant Level Sensor 1 Circuit - Voltage below normal, or shorted to low source, 0559 Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level, 0195 Coolant Level Sensor 1 Circuit - Voltage above normal, or shorted to high source","Codes were inactive, so no action was taken.",P,1.0,"This test had 0 reportable NTE Events.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh-0505cac-test-data,147-XML-BCEXH0505CAC,34240.0,see DE21,0559 Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level 0143 Engine Oil Rifle Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level 0415 Engine Oil Rifle Pressure - Data valid but below normal operational range - Most Severe Level,"Codes were inactive, so no action was taken.",P,1.0,"This test had 0 reportable NTE Events.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh-0505cac-test-data,148-XML-BCEXH0505CAC,46211.0,See DE21,"1117 Power Supply Lost With Ignition On - Data erratic, intermittent or incorrect, 0222 Barometric Pressure Sensor Circuit - Voltage below normal, or shorted to low source, 0691 Turbocharger 1 Compressor Intake Temperature Circuit - Voltage above normal, or shorted to high source, 0197 Coolant Level - Data Valid But Below Normal Operating Range","Codes were inactive, so no action was taken.",P,1.0,"2 PM NTE events were sampled during the test.  1 events were excluded due to start/stop inconsistencies between gaseous and PM NTE events.  GPS latitude and longitude data did not update during the test due to a faulty GPS receiver.   Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh-0505cac-test-data,149-XML-BCEXH0505CAC,131637.0,,,,P,1.0,"At timestamp 130445.5, the gaseous analyzer did not record data for 59 seconds.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh0540-laq-test-data,138-XML-BCEXH0540LAQ,75587.0,,,,P,1.0,"Three gaseous NTE events were excluded due to limited test region (86.1370-2007(b)(7)) activity during the event.  The PM analyzer sampled for 19 events during this test.  One event was excluded due to quality check failures, 3 events were excluded due to start/stop time inconsistencies between valid gaseous and PM NTE events, and 15 events were excluded due to cold temperature exclusions.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh0540-laq-test-data,139-XML-BCEXH0540LAQ,59401.0,,,,P,1.0,"The PM analyzer sampled for 34 events during this test.  One event was excluded due to quality check failures, 6 events were excluded due to start/stop time inconsistencies between valid gaseous and PM NTE events, and 26 events were excluded due to cold temperature exclusions.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh0540-laq-test-data,140-XML-BCEXH0540LAQ,60913.0,1117.0,"Power Supply Lost With Ignition On - Data erratic, intermittent or incorrect",Code was inactive so no action was taken.,P,1.0,"The PM analyzer sampled for 39 events during this test.  Eleven events were excluded due to quality check failures, 5 events were excluded due to start/stop time inconsistencies between valid gaseous and PM NTE events, and 23 events were excluded due to cold temperature exclusions.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh0540-laq-test-data,141-XML-BCEXH0540LAQ,67822.0,See DE21,"2448, Coolant Level - Data Valid But Below Normal Operating Range - Least Severe Level, 0281, Engine Fuel Pump Pressurizing Assembly 1 - Mechanical System Not Responding Or Out Of Adjustment",None Taken,P,1.0,"30 PM NTE events were sampled during this test. 5 events were excluded due to start/stop inconsistencies between gaseous and PM NTE events. 5 events were invalidated due to quality check failures. 20 events were excluded due to cold temperature exclusions. Starting at 134702.4, exhaust flow communication from the proportional diluter in the PM analyzer to the gaseous analyzer (where data is recorded and stored) was lost and therefore no exhaust flow data exists during this time. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh0540-laq-test-data,144-XML-BCEXH0540LAQ,72082.0,See DE21,"1117, Power Supply Lost With Ignition On, 1688, Aftertreatment Diesel Exhaust Fluid Controller, 0559, Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range","Codes were inactive, so no action was taken.",P,1.0,"3 PM NTE Events were sampled during the test.  3 PM NTE events were excluded due to start/stop inconsistencies between gaseous and PM NTE events.   Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh0912xaq-test-data,-XML-Null,,,,,,,
+2012-bcexh0912xaq-test-data,130-XML-BCEXH0912XAQ,111116.0,,,,P,1.0,"45 Events were sampled for PM during this test, all were excluded due to cold temperature exclusions.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh0912xaq-test-data,135-XML-BCEXH0912XAQ,75849.0,,,,P,1.0,"Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh0912xaq-test-data,136-XML-BCEXH0912XAQ,67046.0,,,,P,1.0,"The PM analyzer sampled for 33 events during this test, all of which were excluded due to quality check failures.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bcexh0912xaq-test-data,137-XML-BCEXH0912XAQ,64953.0,,,,P,1.0,"From timestamp 105920.8 thru the duration of the test the exhaust flow communication from the proportional diluter in the PM analyzer to the gaseous analyzer (where data is recorded and stored) was lost and therefore no exhaust flow data exists during this time.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2012-bhmxh07-7-jvc-test-data,53233-XML-BHMXH07.7JVC,62118.0,none,none,none,P,1.0,none | none
+2012-bhmxh07-7-jvc-test-data,53245-XML-BHMXH07.7JVC,109650.0,none,none,none,P,1.0,none | none
+2012-bhmxh07-7-jvc-test-data,53245-XML-BHMXH07.7JVC (2),109650.0,none,none,none,P,1.0,none | none
+2012-bhmxh07-7-jvc-test-data,53946-XML-BHMXH07.7JVC,33017.0,none,none,none,P,1.0,none | none
+2012-bhmxh07-7-jvc-test-data,53951-XML-BHMXH07.7JVC,31305.0,none,none,none,P,1.0,none | none
+2012-bhmxh07-7-jvc-test-data,53951-XML-BHMXH07.7JVC (2),31305.0,none,none,none,P,1.0,none | none
+2012-bhmxh07-7-jvc-test-data,53956-XML-BHMXH07.7JVC,32576.0,none,none,none,P,0.96,none | none
+2012-bszxh05-23fa-test-data,HOME1471-XML-BSZXH05.23FA,30200.0,0.0,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,"none | During this test we could see GPS data live. However, when the test was completed we had no gps data saved in the file. Since the test took place in Michigan altitude should not be an issue. With good engineering judgement we believe the data is valid and consider this a quality test."
+2012-bszxh05-23fa-test-data,STAP0824-XML-BSZXH05.23FA,40719.0,0.0,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,none | none
+2012-bszxh05-23fa-test-data,STAP1050-XML-BSZXH05.23FA,53760.0,0.0,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,none | none
+2012-bszxh05-23fa-test-data,STAP1062-XML-BSZXH05.23FA,37884.0,0.0,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,none | none
+2012-bszxh05-23fa-test-data,STAP1083-XML-BSZXH05.23FA,32978.0,0.0,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,none | none
+2013-acex0408bah-test-data,150-XML-ACEXH0408BAH,96342.0,See DE21,"0197 Coolant Level - Data Valid But Below Normal Operating Range - Moderately Severe Level, 3714 Engine Protection Torque Derate - Condition Exists, 3753 Diesel Particulate Filter Active Regeneration Inhibited Due to System Timeout - Condition Exists","Prior to testing, the coolant reservoir was filled to the manufacure specified level.  Upon restarting the truck, no faults were active.",P,1.0,"The PM analyzer sampled for 59 events during this test.  Fifteen events were excluded for quality check failures, 8 due to start/stop time inconsistencies between valid gaseous and PM NTE events and 15 were excluded due to the EGR cold temperature exclusion.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2013-acex0408bah-test-data,151-XML-ACEXH0408BAH,2714.0,See DE21,"3597 Aftertreatment Diesel Exhaust Fluid Controller - Abnormal update rate, 1117 Power Supply Lost With Ignition On - Data erratic, intermittent or incorrect, 0559 Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level","Codes were inactive, so no action was taken.",P,1.0,"The PM analyzer sampled for 91 events during this test, all of which were excluded for EGR cold temperature exclusions.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2013-acex0408bah-test-data,152-XML-ACEXH0408BAH,41538.0,See DE21,"0418 Water in Fuel Indicator - Data Valid But Above Normal Operating Range - Least Severe Level, 0559 Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level","Fuel filter water separator was drained, vehicle was deamed acceptable for testing.",P,1.0,"The PM analyzer sampled for 2 events during this test, both of which were excluded due to start/stop time inconsistencies between valid gaseous and PM NTE events.  Equipment firmware issues caused GPS data not to record.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2013-acex0408bah-test-data,153-XML-ACEXH0408BAH,79878.0,,,,P,1.0,"Fourteen gaseous NTE events were excluded due to limited test region (86.1370-2007(b)(7)) activity during the event.  The PM analyzer sampled for 16 events during this test.  Five events were excluded due to quality check failures, 6 for EGR cold temperature exclusions, and 3 due to start/stop time inconsistencies between valid gaseous and PM NTE events.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2013-acex0408bah-test-data,154-XML-ACEXH0408BAH,90254.0,,,,9.0,0.0,"The PM analyzer sampled for 28 events during this test.  Seven events were excluded due to quality check failures, 8 events were excluded due to start/stop time inconsistencies between valid gaseous and PM NTE events and 11 events were excluded for the EGR cold temperature exclusion.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2013-acex0408bah-test-data,155-XML-ACEXH0408BAH,166697.0,See DE21,0286 SAE J1939 Multiplexing Configuration Error - Out of Calibration,"Codes were inactive, so no action was taken.",P,1.0,"The PM analyzer sampled for 30 events during this test.  Twenty eight events were excluded for the EGR cold temperature exclusion, and 2 due to start/stop time inconsistencies between valid gaseous and PM NTE events.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2013-cvpth16-1s01-test-data,VPT136865-XML-CVPTH16.1S01,166211.0,MID128,PID 84 Vehicle speed FMI 10 Abnormally large variations Inactive 20x,"speed sensor replaced, fault cleared",P,1.0,"This program is Enforceable gaseous and Enforceable PM. | The true NOXComplianceMarginValue used is zero. NTE events voided by zero check: 25, 34, 35, 41. NTE events with EATS-out exhaust temp below 250C: 17, 18, 31, 32. NTE Events with CO and CO2 measurement error: 9, 14, 26, 30, 40. NTE Events with NOx measurement error: 39."
+2013-cvpth16-1s01-test-data,VPT139278-XML-CVPTH16.1S01,126711.0,MID128,"PSID 229 SAE J1939 Data Link, SubNet 1, MID 233 FMI 9 Abnormal update rate Inactive 4x 9/26/2013 - 11/21/2013",battery connections cleaned and fault cleared,P,1.0,"This program is Enforceable gaseous and Enforceable PM. | The true NOXComplianceMarginValue used is zero. NTE events voided by zero check: 31, 32. NTE events with EATS-out exhaust temp below 250C: 1, 2, 48. NTE Events with CO and CO2 measurement error: 13."
+2013-cvpth16-1s01-test-data,VPT146451-XML-CVPTH16.1S01,78364.0,MID128,PID 84 Vehicle speed FMI 10 Abnormally large variations Inactive 5x 9/12/2013 - 2/25/2014,"no action taken, fault cleared",P,1.0,"This program is Enforceable gaseous and Enforceable PM. | The true NOXComplianceMarginValue used is zero. NTE events voided by zero check: 18, 35, 36, 48, 60. NTE events with EATS-out exhaust temp below 250C: 5, 12, 13, 49. NTE Events with CO and CO2 measurement error: 6-9, 11, 24."
+2013-cvpth16-1s01-test-data,VPT147865-XML-CVPTH16.1S01,153331.0,MID128,"PSID 229 SAE J1939 Data Link, SubNet 1, MID 233 FMI 9 Abnormal update rate Inactive 12x 3/12/2014","no action taken, fault cleared",P,1.0,"This program is Enforceable gaseous and Enforceable PM. | The true NOXComplianceMarginValue used is zero. Additional trailer VIN: Null. NTE events voided by zero check: 1, 22, 37, 53, 62. NTE events with EATS-out exhaust temp below 250C: 2, 29, 30, 42, 43, 52, 59, 70."
+2013-cvpth16-1s01-test-data,VPT148721-XML-CVPTH16.1S01,106731.0,MID128,PID 84 Vehicle speed FMI 10 Abnormally large variations Inactive 10x 11/12/2013 - 3/15/2014,"no action taken, fault cleared",P,0.97,"This program is Enforceable gaseous and Enforceable PM. | The true NOXComplianceMarginValue used is zero. Additional trailer VIN: Null. NTE events voided by zero check: 8, 35. NTE events with EATS-out exhaust temp below 250C: 13, 25, 36. NTE Events with NOx measurement error 26-34."
+2014-bcexh0729xac-test-data,161-XML-BCEXH0729XAC,404329.0,SEE DE21,"3232, Aftertreatment 1 Intake Nox Sensor - Abnormal update rate, 2771, Aftertreatment 1 Outlet Nox Sensor - Abnormal update rate","Codes were inactive, so no action was taken.",P,1.0,"The PM analyzer sampled for 29 events during this test.  Six events were excluded due to quality check failures, 18 for EGR cold temperature exclusions, and 4 due to start/stop time inconsistencies between valid gaseous and PM NTE events. Five NTE events were excluded due to an active regeneration of the DPF that occurred between 182302 and 191335.  There are a couple instances during the test where exhaust flow dropped to near 0 at idle due to moisture in the pressure tubes.  Exhaust flow readings off of idle were not affected.   Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bcexh0729xac-test-data,162-XML-BCEXH0729XAC,279524.0,,,,P,1.0,"The PM analyzer sampled for 2 events during this test.  One event was excluded due to quality check failures, and one due to start/stop time inconsistencies between valid gaseous and PM NTE events. The FID bench solenoid malfunctioned at the end of the test therefore a post-test span for HC could not be performed.   There are a couple instances during the test where exhaust flow dropped to near 0 at idle due to moisture in the pressure tubes.  Exhaust flow readings off of idle were not affected.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bcexh0729xac-test-data,166-XML-BCEXH0729XAC,251662.0,SEE DE21,"2789,Engine Coolant Temperature - Data Valid But Below Normal Operating Range, 3582, Aftertreatment SCR Catalyst Conversion Efficiency - Data Valid But Below Normal Operating Range","Codes were inactive, so no action was taken.",P,1.0,"The PM analyzer sampled for 63 events during this test.  Fifty-six events were excluded due to quality check failures, and 7 due to start/stop time inconsistencies between valid gaseous and PM NTE events.  The NMHC measurement for NTE events 6, 7, and 18 were excluded from the NMHC VPR for excessive drift per CFR 1065.500(b)(1).  This engine performed an active regeneration of the DPF during the test.   Action was taken by the control system from time stamp 191820.8 to 195252.8.  Thirteen NTE events occurred during this time and were excluded from the vehicle pass ratio per CFR 86.1370-2007(d)(2).  From 11506.8 to 44355.8 there was an active fault for SCR catalyst conversion efficiency which then went inactive for the rest of the test.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bcexh0729xac-test-data,167-XML-BCEXH0729XAC,200680.0,SEE DE21,"3697, Engine Control Module Calibration Memory - Bad Intelligent Device or Component, 418, Water in Fuel Indicator - Data Valid But Above Normal Operating Range, 1852, Water in Fuel Indicator - Data Valid But Above Normal Operating Range - Moderately Severe Level, 2789, Engine Coolant Temperature - Data Valid But Below Normal Operating Range","Codes were inactive, so no action was taken.",P,1.0,"The PM analyzer sampled for 91 events during this test.  Twenty-four events were excluded due to quality check failures, 9 event was excluded due to EGR cold temperature exclusions, and 38 due to start/stop time inconsistencies between valid gaseous and PM NTE events.  From 182759 to 183352 there was an active fault for low coolant level which then went inactive for the rest of the test.  The FID bench dropped out at 183442 due to a mechanical failure.  The bench was able to reignite for the post-test zero, but then shut down again before a post-test span could be performed.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bcexh0729xac-test-data,169-XML-BCEXH0729XAC,238722.0,See DE21,"2448,11,Inactive,Maintenance ,Coolant Level - Data Valid But Below Normal Operating Range;2272,Inactive,1,Amber ,EGR Valve Position Circuit - Voltage Below Normal or Shorted to Low Source;1228,Inactive,1,Amber ,""EGR Valve Position - Data Erratic, Intermittent, or Incorrect",Fault codes were inactive no action was taken,P,0.91,"The PM analyzer sampled for 33 events during this test.  Twenty-seven events were excluded due to quality check failures, 4 event was excluded due to EGR cold temperature exclusions, and 2 due to start/stop time inconsistencies between valid gaseous and PM NTE events.  The FID bench dropped out at 71143 due to a mechanical failure.  The bench was able to complete the Pre Test zero and span, but due to failure the Post Test zero and span was not preformed. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bcexh0912xaq-test-data,163-XML-BCEXH0912XAQ,266079.0,SEE DE21,"1117-Power Supply Lost With Ignition On - Data erratic, intermittent or incorrect; 0556-Crankcase Pressure - Data valid but above normal operational range; 1942-Crankcase Pressure - Data erratic, intermittent or incorrect; 1911-Injector Metering Rail 1 Pressure - Data valid but above normal operational range; 3727-High Pressure Common Rail Fuel Pressure Relief Valve - Mechanical system not responding or out of adjustment; 0418-Water in Fuel Indicator - Data Valid But Above Normal Operating Range; 2448-Coolant Level - Data Valid But Below Normal Operating Range","Codes were inactive, so no action was taken.",P,1.0,"The PM analyzer sampled for 7 events during this test.  One event was excluded due to quality check failures, 5 for EGR cold temperature exclusions, and 1 due to start/stop time inconsistencies between valid gaseous and PM NTE events.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bcexh0912xaq-test-data,164-XML-BCEXH0912XAQ,134758.0,SEE DE21,"3383-Engine Exhaust Gas Recirculation (EGR) System - Data Valid But Above Normal Operating Range; 0151-Engine Coolant Temperature - Data valid but above normal operational range; 1932-Aftertreatment Doser; 2963-Engine Coolant Temperature - Data Valid But Above Normal Operating Range; 0731-Engine Speed / Position Camshaft and Crankshaft Misalignment - Mechanical system not responding or out of adjustment; 1942-Crankcase Pressure - Data erratic, intermittent or incorrect; 1117-Power Supply Lost With Ignition On - Data erratic, intermittent or incorrect; 2448-Coolant Level - Data Valid But Below Normal Operating Range; 1911-Injector Metering Rail 1 Pressure - Data valid but above normal operational range; 3727-High Pressure Common Rail Fuel Pressure Relief Valve - Mechanical system not responding or out of adjustment; 0418-Water in Fuel Indicator - Data Valid But Above Normal Operating Range","Codes were inactive, so no action was taken.",P,1.0,"The PM analyzer sampled for 2 events during this test.  One event was excluded due to EGR cold temperature exclusions. The FID bench malfunctioned at the end of the test, therefore a post-test span and zero for HC could not be performed.  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bcexh0912xaq-test-data,165-XML-BCEXH0912XAQ,280915.0,SEE DE21,2448 - Coolant Level - Data Valid But Below Normal Operating Range,"Codes were inactive, so no action was taken",P,0.95,"The PM analyzer sampled for 31 events during this test.  Twenty one events were excluded due to quality check failures, and 6 event was excluded due to EGR cold temperature exclusions.  This engine performed an active regeneration of the DPF during the test.   Action was taken by the control system from time stamp 122657 to 123506.  Four NTE events occurred during this time and were excluded from the vehicle pass ratio per CFR 86.1370-2007(d)(2).  Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bcexh0912xaq-test-data,168-XML-BCEXH0912XAQ,174850.0,SEE DE21,"3135, Aftertreatment 1 Diesel Particulate Filter Outlet Pressure - Data Erratic, Intermittent, or Incorrect, 1942, Crankcase Pressure - Data Erratic, Intermittent, or Incorrect, 2448, Coolant Level - Data Valid But Below Normal Operating Range","Codes were inactive, so no action was taken.",P,1.0,"The PM analyzer sampled for 13 events during this test.  Eleven events were excluded due to quality check failures, 1 event was excluded due to EGR cold temperature exclusions, and 1 due to start/stop time inconsistencies between valid gaseous and PM NTE events.  During the test the flowmeter measurement dropped out so we had to use Test Method III to calculate the exhaust flow. We encountered a difference in vehicle mileage between the ECM image and the dash. We chose to use the dash mileage since warranty claims history showed that the dash had not been replaced.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bcexh0912xaq-test-data,170-XML-BCEXH0912XAQ,418244.0,SEE DE21,3751-Aftertreatment SCR Catalyst System – Mechanical System Mot Responding or Out of Adjustment; 2639-Aftertreatment Diesel Particulate Filter Differential Pressure – Data Valid But Above Normal Operating Range – Least Severe Level; 2448-Coolant Level – Data Valid But Below Normal Operating Range – Least Severe Level; 1117-Power Supply Lost With Ignition On – Data Erratic. Intermittent. Or Incorrect,"Code 3751 was active, but it was decided to test the truck anyway.  The remaining fault codes were inactive.",9.0,0.73,"The PM analyzer sampled for 25 events during this test. Nineteen events were excluded due to quality check failures, 4 were excluded due to EGR cold temperature exclusions, and 2 were excluded due to the analyzer being in NTE Lockout mode. This engine performed 2 active regenerations during the test. Two NTE events occurred during this time and were excluded from the vehicle pass ratio per CFR 86.1370-2007(d)(2). Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bcexh0912xaq-test-data,171-XML-BCEXH0912XAQ,90364.0,SEE DE21,3582 - Aftertreatment SCR Catalyst Conversion Efficiency - Data Valid But Below Normal Operating Range - Moderately Severe Level; 1117 - Power Supply Lost With Ignition On - Data Erratic. Intermittent. Or Incorrect; 0418 - Water in Fuel Indicator - Data Valid But Above Normal Operating Range - Least Severe Level; 3497 - Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range - Least Severe Level; 3697 - Engine Control Module Calibration Memory - Bad Intelligent Device or Component; 2448 - Coolant Level - Data Valid But Below Normal Operating Range - Least Severe Level; 2646 - Engine Coolant Temperature - Condition Exists; 2963 - Engine Coolant Temperature - Data Valid But Above Normal Operating Range - Least Severe Level,"Codes were inactive, so no action was taken.",P,1.0,"Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2014-bvpth10-8s01-test-data,VPT024381-XML-BVPTH10.8S01,203488.0,MID128,PID 190 Engine Speed FMI 0 Data valid but above normal range Inactive 1x 3/19/2014,no action taken,P,1.0,This program is Enforceable gaseous and Enforceable PM. | The true NonIdleDurationTimeNumber is 32083. NTE events voided by zero check: none. NTE events with EATS-out exhaust temp below 250C: 2.
+2014-bvpth10-8s01-test-data,VPT024382-XML-BVPTH10.8S01,192844.0,MID128,PID 190 Engine Speed FMI 0 Data valid but above normal range Inactive 1x 12/28/2012,no action taken,P,1.0,"This program is Enforceable gaseous and Enforceable PM. | Additional trailer VIN: Null. NTE events voided by zero check: 9, 31. NTE events with EATS-out exhaust temp below 250C: 2, 26, 27, 36-41, 49."
+2014-bvpth10-8s01-test-data,VPT545318-XML-BVPTH10.8S01,344060.0,MID128,"PPID 270 SPN 3226: Aftertreatment Outlet NOx, FMI 3: Voltage above normal or shorted high, Inactive, 1X 7/23/2014","No action taken, fault was cleared, EMS and ACM software updated on 9/2/2014",P,0.92,"This program is Enforceable gaseous and Enforceable PM. | Additional trailer VINs: Null, Null, and Null. NTE events voided by zero check: 7-9, 23. NTE events with EATS-out exhaust temp below 250C: 1, 16, 17."
+2014-bvpth10-8s01-test-data,VPT553513-XML-BVPTH10.8S01,397935.0,MID128,"PSID 229 SPN 1231: SAE J1939 Data Link 2, FMI 9: Abnormal update rate, Inactive 3X 8/28/2014","No action taken, fault was cleared, EMS and ACM software updated on 8/28/2014",P,1.0,"This program is Enforceable gaseous and Enforceable PM. | Additional trailer VINs: Null, Null, Null, and Null. NTE events voided by zero check: none. NTE events with EATS-out exhaust temp below 250C: 1-3, 5, 23-25."
+2014-bvpth10-8s01-test-data,VPT558208-XML-BVPTH10.8S01,253493.0,MID128,"PSID 229 SPN 1231: SAE J1939 Data Link 2, FMI 9: Abnormal update rate, Inactive 3X 8/28/2014","No action taken, fault was cleared, EMS and ACM software updated on 8/28/2014",P,9.99,"This program is Enforceable gaseous and Enforceable PM. | Additional trailer VINs: Null, Null, and Null. There were no NTE events during this test."
+2014-cddxh12-8fed-test-data,2014F101-XML-CDDXH12.8FED,160472.0,,,,P,1.0,
+2014-cddxh12-8fed-test-data,2014F101-XML-CDDXH12.8FED (2),160472.0,,,,P,1.0,
+2014-cddxh12-8fed-test-data,2014F102-XML-CDDXH12.8FED,164307.0,,,,P,1.0,
+2014-cddxh12-8fed-test-data,2014F102-XML-CDDXH12.8FED (2),164307.0,,,,P,1.0,
+2014-cddxh12-8fed-test-data,2014F103-XML-CDDXH12.8FED,168205.0,,,,P,0.98,
+2014-cddxh12-8fed-test-data,2014F103-XML-CDDXH12.8FED (2),168367.0,,,,P,0.98,
+2014-cddxh12-8fed-test-data,2014F104-XML-CDDXH12.8FED,206168.0,,,,P,1.0,
+2014-cddxh12-8fed-test-data,2014F105-XML-CDDXH12.8FED,215650.0,,,,P,1.0,
+2015-bcexh0729xac-test-data,172-XML-BCEXH0729XAC,374008.0,,,,P,1.0,"The PM analyzer sampled for 201 events during this test.  109 events were excluded due to the EGR cold temperature exclusion, and ninety-two events were excluded due to quality check failures.  Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2015-bcexh0729xac-test-data,173-XML-BCEXH0729XAC,327833.0,SEE DE21,"2789,Engine Coolant Temperature - Data Valid But Below Normal Operating Range; 2288, Turbocharger 1 Speed - Data Valid But Above Normal Operating Range; 3497, Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range; 0125, Intake Manifold 1 Pressure - Data Valid But Below Normal Operating Range; 2973, Intake Manifold 1 Pressure - Data Erratic. Intermittent. Or Incorrect",Active Faults 0125 and 2973 were addressed by the customer's service personnel following the Cummins troubleshooting tree.,P,0.98,"The PM analyzer sampled for 16 events during this test. All 16 were excluded due to EGR cold temperature exclusions. Three Gaseous NTEs were excluded due to regeneration activity. Two NTE NOx events were excluded due to low SCR temperatures. This test had a fault come active during the test. Per a discussion with Justin and FJ, we accepted any NTEs that occur during the active fault time and therefore it counts for non-idle time yielding a valid test. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2015-bcexh0729xac-test-data,175-XML-BCEXH0729XAC,301761.0,See DE21,"2646, Inactive,1,Amber,Engine Coolant Temperature - Condition Exists,110,,31,110
+2963, Inactive,6,None,Engine Coolant Temperature - Data Valid But Above Normal Operating Range - Least Severe Level, 110,,0,15,110",Fault codes were inactive no action was taken.,P,0.73,During the first attempt to test this vehicle the auto-zero function on the PEMS equipment was not enabled which lead to the majority of the NOx NTE events to be thrown out for excessive drift. At that point we made the decision to retest the vehicle again with the correct settings enabled on the PEMS equipment. After testing the vehicle again we had the fuel sample analyzed. Upon the results of the chemical analysis of the fuel sample taken from the test vehicle we discovered the sulfur content was 20.3 ppm which is above the EPA set limit of 15 ppm. We believe that the SCR catalyst was poisoned due to long term exposure to the higher sulfer content in the fuel. We move to void this test result and the test vehicle and replace it with a new test vehicle.
+2015-bcexh0729xac-test-data,181-XML-BCEXH0729XAC,108477.0,,,,P,1.0,"The PM analyzer sampled for four events during this test.  One event was excluded due to the EGR cold temperature exclusion. The remaining three events were excluded due to a regeneration event. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2015-bcexh0729xac-test-data,184-XML-BCEXH0729XAC,282433.0,,,,P,1.0,"The VI connection to the gaseous analyzer malfunctioned during the test so we had to merge the missing VI data from the proprietary data we log separately.  The VI data columns, the EMD_Code_Set column, the Temp_Exh_AT column, the Aftertreament_Cold_Ops_Flag column, Regen_Signal column have 419 seconds of blank data.  This is due to the fact that the test truck was keyed off before the test session was stopped on the gaseous analyzer. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2015-bcexh0729xac-test-data,185-XML-BCEXH0729XAC,327172.0,See DE21,"0428,Water in Fuel Indicator Sensor Circuit - Voltage Above Normal or Shorted to High Source;1673,Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range - Most Severe Level;1942,Crankcase Pressure - Data Erratic, Intermittent, or Incorrect;1852,Water in Fuel Indicator - Data Valid But Above Normal Operating Range - Moderately Severe Level;0418,Water in Fuel Indicator - Data Valid But Above Normal Operating Range - Least Severe Level;0115,Engine Magnetic Speed/Position Lost Both of Two Signals - Data Erratic, Intermittent, or Incorrect;1117,Power Supply Lost With Ignition On - Data Erratic, Intermittent, or Incorrect;3598,Aftertreatment Diesel Exhaust Fluid Controller - Received Network Data in Error",FC 0428 was active. Visual inspection of the fuel bowl did not indicate water in fuel. FC was reported by driver to be intermittent. Vehicle was accepted with fault active. No action was taken.,P,1.0,"Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+2015-bpcrh12-9m01-test-data,PCR11V01T2-XML-BPCRH12.9M01,268197.0,P0027,BPV Control Incorrect.,"No action, inactive code.",P,1.0,"none | The truck was unloaded for the first half of the shift, unloaded weight estimated. We intended to record both the turbo out temp and catalyst outlet temperature, the latter for exclusion (sec 86.1370(g)) for NOx and NMHC aftertreatment warm-up.  We overlooked that cat out temp was missing so the hotter Turbo was used instead, so when turbo out is less than 250 degC the catalyst out is much lower and the net effect is to exclude fewer events.  However, no NTE windows occurred during the test so the source of catalyst out temp had zero impact on the analysis.  Also, we learned after the test that the linearity checks for the gas analyzers had expired a few days before the test (Table 1 of sec 1065.303).  In order to establish that linearity was OK during the test the linearity verifications were repeated about a week after the test and passed with no need to repair or adjust the gas PEMS.  Docs for the linearity verifications have been emailed to Dr. Hamady at EPA on 1/22/2016."
+2015-bpcrh12-9m01-test-data,PCR11V01T3-XML-BPCRH12.9M01,268474.0,P1506,"Vehicle Speed - Data erratic, inermittent, or incorrect.","No action, inactive code.",P,1.0,none | The truck was tested a second day because the source of the exhaust temp signal was incorrect in the first test which turned out to be irrelevant because there were no NTE windows however to avoid the effort to argue this point we attempted to re-run the test. Unfortunately this test is more flawed than the first so it may be best treated as ancillary data. Specifically the PEMS was inadvertently set to standby for about 4 hours in the middle of the shift (the test still includes over 3 hours of non-idle operation). Secondly the Gravimetric Filter Module (GFM) responded to an errant zero flag from the system controller that put the GFM in stand-by for the second half of each hour. Since the filter loading data time period does not match the Micro Soot Sensor data time period the PM data has been invalidated and omitted from these test results. So the first test is our official test result. The truck made various small to moderate weight pick-ups and deliveries. Weight estimated.
+2015-bpcrh12-9m01-test-data,PCR11V02T3-XML-BPCRH12.9M01,394653.0,P1087,Fuel Pressure - Data valid but too low (Inactive).,Set during test - Customer informed of fault.,P,1.0,"none | All data from the PEMS is recorded on Pacific Daylight Time.  The FID fuel was depleted 7 hours and 10 minutes into the test.  From that point forward no data from FID exists.  THC is assumed to be zero for calculations (i.e. dry to wet correction, etc.).  A new FID fuel bottle was installed for post test zero and span.   Regen pending state was not present in the regen signal; the correct signal was manually reconstructed with a regen pending state based on known behavior of the system."
+2015-bpcrh12-9m01-test-data,PCR11V06T1-XML-BPCRH12.9M01,370400.0,P0275,Cylinder 5 - Torque contribution too low.,"No action, inactive code.",P,1.0,"none | All data from the PEMS is recorded on Pacific Daylight Time.  The FID fuel was depleted 6 hours into the test.  From that point forward no data from FID exists.  THC is assumed to be zero for calculations (i.e. dry to wet correction, etc.).  A new FID fuel bottle was installed for post test zero and span.  Estimated engine hours at start by subtracting 10 hours from engine hours at end."
+2015-bpcrh12-9m01-test-data,PCR11V07T2-XML-BPCRH12.9M01,368831.0,P1106,Engine protection system - Power derate active,"No action, inactive code.",P,1.0,"none | All data from the PEMS is recorded on Pacific Daylight Time (local time was CDT).  The FID fuel was depleted 6 hours into the test.  From that point forward no data from FID exists.  THC is assumed to be zero for calculations (i.e. dry to wet correction, etc.).  A new FID fuel bottle was installed for post test zero and span.  The regen signal recorded did not include the pending state, this was inferred from the known behavior of the system.  The ambient temperature probe placement was affected by heat emitted by the vehicle, data from the vehicle CAN more closely matched NWS data and was used instead."
+2015-bpcrh12-9m01-test-data,PCR11V08T2-XML-BPCRH12.9M01,308336.0,Pasted i,Null,"No action, inactive code.",P,1.0,none | This truck was tested the day before but did not operate for the minimum of 3 hours without idle so it is tested for a second day (current test).
+2015-cfmxh06-7b23-test-data,20160726-XML-CFMXH06.7B23,86975.0,P2043,"Reductant Temperature Sensor ""A"" Circuit Range/Performance",Replaced DEF Heater Assembly,P,0.97,Null | None
+2015-cfmxh06-7b23-test-data,20160812-XML-CFMXH06.7B23,82481.0,,,,P,1.0,Null | None
+2015-cfmxh06-7b23-test-data,20160817-XML-CFMXH06.7B23,84929.0,P2073,Manifold Absolute Pressure / Mass Air Flow - Throttle Position Correlation at Idle,Replaced Manifold Absolute Pressure / Mass Airflow Sensor,P,1.0,Null | None
+2015-cfmxh06-7b23-test-data,20160920-XML-CFMXH06.7B23,88736.0,,,,P,1.0,Null | None
+2015-cfmxh06-7b23-test-data,20160922-XML-CFMXH06.7B23,73651.0,,,,P,1.0,Null | None
+2016-eddxh14.8ead,2016F0101-XML-EDDXH14.8EAD,186709.0,,,,P,0.9,"na | Rebooting of analyzer stacks accounted for the loss of data:
+Time Gaps							
+sec	Start	     Stop	    Missing	                      Path	   Vehicle	    Explanation 	          NTE
+253	13:05:20	13:09:33	No GPS, VI, WP,EFM, CO2	      Sample   Key Off	    RT_1 and RT_2 Gap         No
+253	14:27:42	14:31:55	No Gas path status,EFM, GPS   Sample   Idling  	         *	                  No
+415	15:13:52	15:20:47	No raw data	                  Sample   Idling  	    RT_2 and RT_3 Gap         No
+Particulate matter NTE events are manually calculated based on averaged data from PM Detailed report."
+2016-eddxh14.8ead,2016F0102-XML-EDDXH14.8EAD,228238.0,,,,P,1.0,"na | Loss of recorded data while on the highway accounted for lost miles when compared to odometer readings:
+Time Gaps							
+sec   Start	     Stop	     Missing	   Path	    Vehicle	            Explanation 	                 NTE
+101   18:46:04	18:47:45	No VI Data     Sample	Key off	                 *	                         No
+73    18:48:47	18:50:00	No VI Data     Sample	Idling  	             *	                         No
+2480  18:59:40	19:41:00	No raw data    Sample	Idling, Moving  	RT_1 and RT_2 Gap (29.5 miles)	 not sure"
+2016-eddxh14.8ead,2016F0103-XML-EDDXH14.8EAD,196523.0,,,,P,0.95,"na | Missing data amounted to 72 seconds of VI data, as follows:
+Time Gaps							
+sec	Start	     Stop	     Missing	     Path	   Vehicle          Explanation 	        NTE
+09	21:24:49	21:24:58	No VI Data      Sample     key off	             *	                No
+63	15:23:46	15:24:49	No VI Data      Sample     Idling        RT_1 and RT_2 Data Gap	    No"
+2016-eddxh14.8ead,2016F0104-XML-EDDXH14.8EAD,228349.0,,,,P,1.0,"na | Data gaps consist of the following:
+					
+Sec	  Start	      Stop		Missing			Path    Vehicle   Explanation                    NTE
+204	  12:53:57  12:57:21	No VI Data 	    Sample	key off	       *	                      No
+134	  13:48:14  13:50:28	VI data missing	Sample	Moving	  0.8 miles	                      No
+5458  15:12:18	16:43:16	No raw data	     na	    Moving	 RT_1 and RT_2 Gap (80.1 miles)   Yes
+ 9	  16:43:16	16:43:25	No raw data	    Sample	  *	R    T_2 Time Align. starts late	  n/a
+ 
+Particulate matter NTE events are manually calculated based on averaged data from PM Detailed report."
+2016-eddxh14.8ead,2016F0105-XML-EDDXH14.8EAD,256589.0,,,,P,1.0,"na | During the road test, the FEM module dropped out and recovered, but vehicle interface did not come back until the next stop point, leading to a data loss of 34.4 miles. There was an additional data gap of 6.2 miles during rebooting of equipment.
+Time Gaps							
+sec	  Start	      Stop      Missing	                    Path	Vehicle	           Explanation         NTE
+1653  14:41:59	15:09:32	No VI Data                  Sample	Moving	 Data Corruption (34.4 miles)  Yes
+123	  14:41:59	14:44:02	Wet CO2, Exhaust Flow, GPS	Sample	Moving	 VI Data not available	       n/a
+64	  14:42:19	14:43:23	Dry Co2 and all Parameters	Sample	Moving	 VI Data not available	       n/a
+609	  15:09:32	15:19:41	No data	                    Sample	Moving	 RT_1,RT_2 Gap; (6.2 miles)    Yes
+Particulate matter NTE events are manually calculated based on averaged data from the PM Detailed report."
+dcexh0408bap,203-XML-DCEXH0408BAP,82320.0,See DE21,"1117, Power Supply Lost With Ignition On","Device code was unrelated to emissions, therefore no action was taken.",P,0.98,"A datalogger issue caused the aftertreatment temperature and regen signal to not be recorded correctly.  Therefore columns related to those channels have been left blank in the 1 Hz File. Analysis of Exhaust Flow Meter temperatures indicates that no Regeneration operation occurred during any NTE events. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+dcexh0408bap,204-XML-DCEXH0408BAP,93697.0,See DE21,"151, Engine Coolant Temp High. 4151, DPF Temp Sensor - Abnormal Update Rate. 4152, SCR Temp Sensor - Abnormal Update Rate. 197, Coolant Level Low. 3366, Coolant Level Low. 3418, Trans Out Shaft Speed Network Error. 3525, Wheel Speed Network Error. 2646, Coolant Temp. 2963, Coolant Temp High.","All device codes were inactive, therefore no action was taken.",P,1.0,"Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+dcexh0408bap,205-1-XML-DCEXH0408BAP,108173.0,See DE21,"0649, Engine Oil Change Interval - Condition Exists. 4452, Aftertreatment 1 Outlet NOx - Mechanical System Not Responding or Out of Adjustment.","Code 0649 was active, but maintenance records show an recent oil change which suggests that the interval light was not reset.  The other code was inactive therefore no adjustments were made.",P,1.0,"Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+dcexh0408bap,205-2-XML-DCEXH0408BAP,108194.0,See DE21,"0649, Engine Oil Change Interval - Condition Exists. 4452, Aftertreatment 1 Outlet NOx - Mechanical System Not Responding or Out of Adjustment.","Code 0649 was active, but maintenance records show an recent oil change which suggests that the interval light was not reset.  The other code was inactive therefore no adjustments were made.",P,1.0,"Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+dcexh0408bap,207-XML-DCEXH0408BAP,101633.0,See DE21,"1894, VGT Actuator Driver Circuit - Abnormal Update Rate","Device code was inactive, therefore no action was taken.",P,1.0,"Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+dcexh0408bap,208-1-XML-DCEXH0408BAP,121346.0,See DE21,"3497, Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range - Least Severe Level. 3498, Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range - Moderately Severe Level. 3714, Engine Protection Torque Derate - Condition Exists","Fault codes were inactive, therefore no action was taken.",P,1.0,"Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+dcexh0408bap,208-2-XML-DCEXH0408BAP,121482.0,See DE21,"3497, Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range - Least Severe Level. 3498, Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range - Moderately Severe Level. 3714, Engine Protection Torque Derate - Condition Exists","Fault codes were inactive, therefore no action was taken.",P,1.0,"Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+eceh0729xba,196-XML-ECEXH0729XBA,146286.0,none,none,none,P,0.93,"Null | During the test there were a few times where analyzers dropped out causing gaps in the data.  These occurred at the customer site between a driver changeover. The data element for Test Fuel ID does not support CNG as a valid fuel type for submission.  Therefore the value of 2 was used to populate that data element. The NMHC method indicator of T per the schema indicates NMHC=0.98*THC, which is not accurate for CNG. Per EPA approval on 26 October 2015, NMHC was calculated using 0.048*THC for CNG engines. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+eceh0729xba,197-XML-ECEXH0729XBA,175624.0,See DE21,"3844, Cruise Control Pause Command - Condition Exists. 2725, Gas Supply Pressure - Data Valid But Below Normal Operating Range. 3843, Cruise Control Disable Command - Abnormal Update Rate. 286, SAE J1939 Multiplexing Configuration Error - Out of Calibration. 3488, ABS Controller - Abnormal Update Rate. 784, Adaptive Cruise Control Mode - Data Erratic. 3845, Cruise Control Disable Command - Condition Exists.","All device codes were unrelated to emissions, therefore no action was taken. Vehicle was accepted with active fault codes.",9.0,0.87,"Null | Vehicle was accepted with active fault codes. However, all device codes were unrelated to emissions, therefore no action was taken. The data element for Test Fuel ID does not support CNG as a valid fuel type for submission. Therefore the value of 2 was used to populate that data element. The NMHC method indicator of T per the schema indicates NMHC=0.98*THC, which is not accurate for CNG. Per EPA approval on 26 October 2015, NMHC was calculated using 0.048*THC for CNG engines. Please note, breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+eceh0729xba,198-XML-ECEXH0729XBA,178572.0,none,none,none,P,0.96,"Null | Per EPA's suggestion, the CO span check before and after values have been changed to 9999 from 10196.0 and 10275.6 respectively. This is to work around the issue that our span concentration for CO for CNG testing is requested at 10,000ppm and verify won't accept higher than 9999 values for DE350 (CO span check). The data element for Test Fuel ID does not support CNG as a valid fuel type for submission.  Therefore the value of 2 was used to populate that data element. The NMHC method indicator of T per the schema indicates NMHC=0.98*THC, which is not accurate for CNG. Per EPA approval on 26 October 2015, NMHC was calculated using 0.048*THC for CNG engines. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+eceh0729xba,199-XML-ECEXH0729XBA,111841.0,See DE21,"3374,Roll Over Protection Brake Control Active. 0234,Engine Crankshaft Speed/Position - Data Valid But Above Normal Operating Range. 1117,Power Supply Lost With Ignition On.","All device codes were inactive, therefore no action was taken.",P,0.97,"Null | Per EPA's suggestion, the CO span check before and after values have been changed to 9999 from 10178.0 and 10230.6 respectively. This is to work around the issue that our span concentration for CO for CNG testing is requested at 10,000ppm and verify won't accept higher than 9999 values for DE350 (CO span check). The data element for Test Fuel ID does not support CNG as a valid fuel type for submission.  Therefore the value “2” was used to populate that data element. The NMHC method indicator of “T” per the schema indicates NMHC=0.98*THC, which is not accurate for CNG. Per EPA approval on 26 October 2015, NMHC was calculated using 0.048*THC for CNG engines. Please note, some breaks or blank cells occur in the 1 Hz data file for some columns while the engine is switched off, and other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+eceh0729xba,200-XML-ECEXH0729XBA,142655.0,See DE21,"2377,Fan Control Circuit - Voltage Above Normal.","All device codes were inactive, therefore no action was taken.",P,0.9,"Null | Per EPA's suggestion, the CO span check before and after values have been changed to 9999 from 10176.7 and 10233.8 respectively to work around the issue that our span concentration for CO for CNG testing is requested at 10,000ppm and Verify won't accept values higher than 9999 for CO span check. The post test filter weight from this test was lighter than the pretest weight, hence the lab declared the filter void. EPA and CARB have been notified and are aware of this situation. The data element for Test Fuel ID does not support CNG as a valid fuel type for submission. Therefore the value of 2 was used to populate that data element. The NMHC method indicator of T per the schema indicates NMHC=0.98*THC, which is not accurate for CNG. Per EPA approval on 26 October 2015, NMHC was calculated using 0.048*THC for CNG engines. Please note, some breaks or blank cells occur in the 1 Hz data file while the analyzer is switched off or is performing the auto-zero function."
+eceh0729xba,201-XML-ECEXH0729XBA,396599.0,See DE21,"0426, J1939 Network #1 - Data Erratic, Intermittent, or Incorrect. 2723, Engine Fuel Valve 1 Intake Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level. 2725, Gas Supply Pressure (Regulated) - Data Valid But Below Normal Operating Range - Moderately Severe Level. 2991, Engine Fuel Valve 1 Intake Pressure - Data Valid But Below Normal Operating Range - Most Severe Level. 0286, SAE J1939 Multiplexing Configuration Error - Out of Calibration","All device codes were inactive, therefore no action was taken.",P,1.0,"Null | Towards the end of the shift, the truck ran out of fuel causing some fault codes to go active. Per EPA's suggestion, the CO span check before and after values have been changed to 9999 from 10173.3 and 10253.8 respectively to work around the issue that our span concentration for CO for CNG testing is requested at 10,000ppm and Verify won't accept values higher than 9999 for CO span check. The data element for Test Fuel ID does not support CNG as a valid fuel type for submission.  Therefore the value 2 was used to populate that data element. The NMHC method indicator of T per the schema indicates NMHC=0.98*THC, which is not accurate for CNG. Per EPA approval on 26 October 2015, NMHC was calculated using 0.048*THC for CNG engines. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+ecexh0912xat,191-XML-ECEXH0912XAT,361511.0,,,,P,1.0,"2 NTE event results were excluded for both NOx and NMHC due to the cold aftertreatment exclusion. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+ecexh0912xat,192-XML-ECEXH0912XAT,345373.0,See DE21,"2764, Exhaust Gas Pressure 1 - Data Valid But Above Normal Operating Range - Moderately Severe Level; 2639, Aftertreatment Diesel Particulate Filter Differential Pressure - Data Valid But Above Normal Operating Range - Least Severe Level; 2754, Engine Diesel Particulate Filter Intake Pressure - Data Valid But Above Normal Operating Range - Moderately Severe Level","Fault codes were inactive, therefore no action was taken.",P,1.0,"2 NTE event results were excluded for both NOx and NMHC due to the cold aftertreatment exclusion. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+ecexh0912xat,193-XML-ECEXH0912XAT,354670.0,,,,P,0.94,"2 NTE event results were excluded for both NOx and NMHC due to the cold aftertreatment exclusion. There are significant portions of this test where our data logger failed to collect the aftertreatment temperature signal and regeneration signal. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+ecexh0912xat,194-XML-ECEXH0912XAT,350031.0,,,,P,1.0,"3 NTE event results were excluded for both NOx and NMHC due to the cold aftertreatment exclusion. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+ecexh0912xat,195-XML-ECEXH0912XAT,364441.0,See DE21,"3497, Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range - Least Severe Level","Fault code was inactive, therefore no action was taken.",P,1.0,"8 NTE event results were excluded for both NOx and NMHC due to the cold aftertreatment exclusion. The analyzer failed to automatically reinitialize the VI when the test started. This was caught about 30 minutes into the test. In order to fix the issue, the test was stopped, VI was initialized, and the test was started again. Communication with PM Analyzer was lost part way through the test, resulting in some blanks in the 1Hz file. Please note, other breaks or blank cells occur in the 1 Hz data file for some columns while the analyzer is performing the auto-zero function."
+ehmxh07.7jvb,F4S53794-XML-EHMXH07.7JVB,17684.0,none,none,none,P,1.0,none | none
+ehmxh07.7jvb,F4S53795-XML-EHMXH07.7JVB,40019.0,none,none,none,P,1.0,none | none
+ehmxh07.7jvb,F4S53835-XML-EHMXH07.7JVB,34689.0,none,none,none,P,1.0,none | none
+ehmxh07.7jvb,F4S54275-XML-EHMXH07.7JVB,60629.0,none,none,none,P,1.0,none | none
+ehmxh07.7jvb,F4S55102-XML-EHMXH07.7JVB,47611.0,none,none,none,P,1.0,none | none
+eszxh05.23fa,20171030-XML-ESZXH05.23FA,73036.0,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,none | none
+eszxh05.23fa,20171103-XML-ESZXH05.23FA,70435.0,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,none | none
+eszxh05.23fa,20180911-XML-ESZXH05.23FA,54398.0,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,none | none
+eszxh05.23fa,20180912-XML-ESZXH05.23FA,44674.0,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,none | none
+eszxh05.23fa,20180913-XML-ESZXH05.23FA,53124.0,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,none | none
+eszxh05.23fa,20180914-XML-ESZXH05.23FA,53255.0,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.0,none | none
+evpth12.8g01,VPT182450-XML-EVPTH12.8G01,292385.0,MID128,"U010E-00 Lost Communication With Reductant Control Module, last active 3/9/2016",Repair power wiring to ACM,9.0,0.84,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. This vehicle has an open crankcase; therefore 0.00042 g/hp-hr was added to every brake specific PM value: EventAveragePMValue. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. | Additional trailer VINs: Null, Null. NTE events voided by zero check: 2, 25, 27. NTE events with EATS-out exhaust temp below 250C: none. NTE events with NOx fail: 1, 17, 26."
+evpth12.8g01,VPT182458-XML-EVPTH12.8G01,225317.0,MID128,P008A-00 Low Pressure Fuel System Pressure - Too Low,none,P,9.99,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. This vehicle has an open crankcase; therefore 0.00042 g/hp-hr was added to every brake specific PM value: EventAveragePMValue. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. | Additional trailer VIN: Null. NTE events voided by zero check: 3. NTE events with EATS-out exhaust temp below 250C: 1, 2, 4. There were no NOx NTE events included in the pass ratio."
+evpth12.8g01,VPT182483-XML-EVPTH12.8G01,229362.0,MID128,"P25AE-00 Piston Cooling Oil Pressure Too Low, 16 occurrences, last active 5/16/2017",None,P,0.99,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. This vehicle has an open crankcase; therefore 0.00042 g/hp-hr was added to every brake specific PM value: EventAveragePMValue. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. | NTE events voided by zero check: 9, 72, 88. NTE events with EATS-out exhaust temp below 250C that excluded NOx: 1, 38, 60, 81. NTE events with EATS-out exhaust temp below 250C that included NOx: 2, 10, 20, 21, 39, 61, 74, 75, 82, 89, 90. NTE events with NOx fail: 3. NTE events with NOx excluded for drift error: 60. NTE events excluding HC and PM after FID cessation: 73-91."
+evpth12.8g01,VPT918425-XML-EVPTH12.8G01,302670.0,MID128,P242B-64 Exhaust Gas Temperature Sensor Circuit Range/Performance (Bank 1 Sensor 3) first occurrence 10/2/2014 last occurrence 10/28/2014,dealer updated software 10/29/2014,P,9.99,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. This vehicle has an open crankcase; therefore 0.00042 g/hp-hr was added to every brake specific PM value: EventAveragePMValue. | There were no NTE events during this test."
+evpth12.8g01,VPT918462-XML-EVPTH12.8G01,212457.0,MID128,P242B-64 Exhaust Gas Temperature Sensor Circuit Range/Performance (Bank 1 Sensor 3) first occurrence 12/2/2014 last occurrence 1/16/2015,dealer updated software 11/16/2016,P,1.0,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. This vehicle has an open crankcase; therefore 0.00042 g/hp-hr was added to every brake specific PM value: EventAveragePMValue. | Additional trailer VIN: Null. NTE events voided by zero check: none. NTE events with EATS-out exhaust temp below 250C: none."
+evpth12.8g01,VPT918463-XML-EVPTH12.8G01,218119.0,MID128,P25AE-00 Piston Cooling Oil Pressure Too Low 136x first occurrence 11/5/2014 last occurrence 12/5/2014,"dealer repaired per service procedures, replaced the piston cooling pressure control valve. Cleared faults and road tested with no further occurrence on 12/21/2014",P,1.0,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. This vehicle has an open crankcase; therefore 0.00042 g/hp-hr was added to every brake specific PM value: EventAveragePMValue. | Additional trailer VIN: Null. NTE events voided by zero check: 3, 11, 23. NTE events with EATS-out exhaust temp below 250C: none."
+fcexh0408bapt,FCEXH0408BAP Test 216 XML,99674,none,none,"No device codes were observed, therefore no action was taken.",P,1.00,none | none
+fcexh0408bapt,FCEXH0408BAP Test 217-1 XML,38967,See DE21,"649:Engine Oil Change Interval - Condition Exists,3328:Transmission Output Shaft Speed - Abnormal Update Rate,3526:Wheel-Based Vehicle Speed - Abnormal Update Rate,286:SAE J1939 Multiplexing Configuration Error - Out of Calibration,285:SAE J1939 Multiplexing PGN Timeout Error - Abnormal Update Rate,6339:Fuel Level 1 - Abnormal Update Rate","Customer records indicate proper maintenance intervals were followed. All other codes were inactive, therefore no action was taken.",P,1.00,"None | No speed/load NTE events were observed during the test. Day 1 did not meet the 3 hour non-idle minimum necessitating a second day of testing. Please note: Breaks or Blanks occur in the data for vehicle parameters during key-off.Other breaks or blanks occur when the analyzer is performing its auto-zero function and when the system controller is creating a new file. The PEMS system experienced a malfucntion at the beginning of Day1 requiring a restart of the system. Therefore, Data acquisition began shortly after the beginning of the duty day with the vehicle already under way."
+fcexh0408bapt,FCEXH0408BAP Test 217-2 XML,39230,See DE21,"649:Engine Oil Change Interval - Condition Exists,3328:Transmission Output Shaft Speed - Abnormal Update Rate,3526:Wheel-Based Vehicle Speed - Abnormal Update Rate,286:SAE J1939 Multiplexing Configuration Error - Out of Calibration,285:SAE J1939 Multiplexing PGN Timeout Error - Abnormal Update Rate,6339:Fuel Level 1 - Abnormal Update Rate",Customer records indicate proper maintenance intervals were followed.,P,1.00,None | No speed/load NTE events were observed during the test. Day 1 did not meet the 3 hour non-idle minimum necessitating a second day of testing. A partial Regen of the DPF was observed at the end of Test day 2. Please note: Breaks or Blanks occur in the data for vehicle interface parameters during Key-off. Other Breaks or Blanks occur when analyzer is performing auto-zero function and when the System Controller is creating a new file.
+fcexh0408bapt,FCEXH0408BAP Test 218 XML,136632,3494,Engine Wait to Start Lamp - Mechanical System Not Responding or Out of Adjustment,"Fault code was inactive, therefore no action was taken.",P,1.00,"None | NTEs #1, 15, and 42 were excluded due to Aftertreatment_Cold_Ops_Flag. Please note:other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+fcexh0408bapt,FCEXH0408BAP Test 219 XML,104296,556,Crankcase Pressure-Data Valid But Above Normal Operating Range-Most Severe,"Code inactive, no action taken",P,1.00,"none | NTE #1 was excluded due to Aftertreatment_Cold_Ops_Flag. During the first hourly zero check, the analyzer state change was not captured in the log file. There were no NTE events during this period and the invalid data has been removed from the 1 Hz file and the auto zero flag was adjusted accordingly. Please note other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+fcexh0408bapt,FCEXH0408BAP Test 223-1 XML,115811,none,none,none,P,1.00,none | This first test resulted in no NTE events due to the ambient temperature at altitude exclusion. A second test was run to generate NTE events. Please note other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation.
+fcexh0408bapt,FCEXH0408BAP Test 223-2 XML,116058,none,none,none,P,1.00,"none | The first test resulted in no NTE events due to the ambient temperature at altitude exclusion. A second test was run to generate NTE events. The following events had exclusions for aftertreatment cold temperature, 1, 2, 13, 21, 29, 39, 40, 45, 46, 53. Please note other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+fcexh0729xae,FCEXH0729XAE Test 221 XML,393969,2764,Exhaust Gas Pressure 1 Above Normal Operating Range,"Code was inactive, no actions were taken",P,1.00,"none | The equipment shut down during the test due to the emergency switch button becoming unplugged during operation. This occurred after reaching enough non-idle operation, therefore the test was ended with the equipment shutdown. The following events had exclusions for aftertreatment cold temperature, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 23, 29, 30, 32. Please note other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+fcexh0729xae,FCEXH0729XAE Test 222-1 XML,326206,2346,Turbocharger Turbine Intake Temperature Above Normal Operating Range,"Code was inactive, no actions were taken",P,1.00,"none | The system controller shut down during the test due to the high ambient temperature. The controller was restarted and the test was completed. PEMS data is missing between time stamps 132244.2 and 150520.2. ECM data was collected during that period. A composite VPR was calculated for the two days of testing.  The following day 1 events had exclusions for aftertreatment cold temperature, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 22, 26, 27, 30, 31, 34, 35. Please note other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+fcexh0729xae,FCEXH0729XAE Test 222-2 XML,326460,2346,Turbocharger Turbine Intake Temperature - Above Normal Operating Range,"Code was inactive, no actions were taken",P,1.00,"none | A composite VPR was calculated for the two days of testing. The following day 2 events had exclusions for aftertreatment cold temperature, 1, 9, 13, 17, 18, 19, 23, 24. Please note other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+fcexh0729xae,FCEXH0729XAE Test 224 XML,61722,2639,Aftertreatment Diesel Particulate Filter Differential Pressure - Data Valid But Above Normal Operating Range - Least Severe Level,"Code was inactive, no actions were taken",P,1.00,"none | This test had events 1,2, and 3 excluded for low Aftertreatment Temperature. Please note other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+fcexh0729xae,FCEXH0729XAE Test 225 XML,165340,none,none,none,P,1.00,"none | The EGR cold temp exclusion was applied as per EPA guidance CD-19-11 dated 28 Oct 2019. Also, events 5,16,17,21 and 22 had exclusions for low Aftertreatment Temperature.Please note due to vehicle datalink issues, some blanks occur in vehicle parameter channels.Other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+fcexh0729xae,FCEXH0729XAE Test 226 XML,216430,3714,Engine Protection Torque Derate - Condition Exists,"Code was inactive, no actions were taken",P,1.00,"none | The EGR cold temp exclusion was applied as per EPA guidance CD-19-11 dated 28 Oct 2019. This test had events 8, 9, 10, 12, 13, 14, 16, and 17 excluded for low Aftertreatment Temperature. Please note other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+fcexh0912xau,FCEXH0912XAU Test 234_2 XML,211239,1894,VGT Actuator Driver Circuit - Abnormal Update Rate,"Code was inactive, no actions were taken",P,1.00,none | Event 1 was excluded for low aftertreatment temperature. The vehicle interface connection was lost between time stamps 160233.0 and 164801.0. FID fuel was depleted at time stamp 163945.0. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.
+fcexh0912xau,FCEXH0912XAU Test 235 XML,228057,,,,P,1.00,none | Events 1 and 3 were excluded for Low Aftertreatment Temperature. The acquisition system for the vehicle parameters turned off at 130815. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.
+fcexh0912xau,FCEXH0912XAU Test 236_1 XML,170643,none,none,none,P,1.00,none | Event 1 was excluded for low aftertreatment temperature. Vehicle parameter logging was disrupted at the test start. It was restarted at time stamp 133715.0. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.
+fcexh0912xau,FCEXH0912XAU Test 236_2 XML,170793,none,none,none,P,1.00,none | Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.
+fcexh0912xau,FCEXH0912XAU Test 237 XML,148942,none,none,none,P,1.00,none | Event 5 was excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.
+fcexh0912xau,FCEXH0912XAU Test 238_1 XML,363242,none,none,none,P,1.00,"none | Vehicle parameters were lost at time stamp 171611.000. Events 11, 12, and 15 were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation."
+fcexh0912xau,FCEXH0912XAU Test 238_2 XML,363489,2646,Engine Coolant Temperature - Condition Exists,"Engine belt failed causing codes at time stamp 214119.00. Belt was replaced, fault went inactive",P,1.00,"none | At time stamp 214119.00 a belt failed on the truck causing fault codes for over heating. 3 hours of non-idle time were accumulated at this point, so the test was evaluated to this point. Events 1, 2, and 3 were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation."
+fddxh14.8ead,FDDXH14.8EAD Test 2018F101 XML,402899,,,,P,1.00,"Field Test Notes-		
+					1)	One non-methane hydrocarbon event was invalid due to drift tolerance.
+
+					EPA Submittal Notes-
+					1)	The PM2 Particulate matter module uses a Pegasor diffusion-charge system with gravimetric filter and provides a concentration of uG/M^3.
+
+					2)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+
+					3)  In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations. 
+						(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, 
+						(S) Boost Pressure, (V-Y) Exhaust Flow Meter; and Gaseous and Particulate Matter values for 
+						(Z-AG) Concentrations, (AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and
+						(BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+					In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+					leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+					the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+fddxh14.8ead,FDDXH14.8EAD Test 2018F102 XML,372069,,,,P,0.98,"Field Test Notes - See other tests from same family for notes.
+					Particulate Matter Analysis -
+
+					PM Gravimetric Filter
+					Gravimetric Filter SN 2019-4-28
+					166.0421 mG   Post-test mass
+					166.2573      Pre-test mass
+					- 0.215  mG   Difference
+					
+					Explanation -
+					
+NTE Event-110557.3 occurred during an undeclared hydrocarbon catalyst burn from 110014.3 thru 110712.3
+		this according to Craig Kazmierczak of Detroit Diesel Corporation.
+		Because this status is not declared by public J1939 vehicle interface,
+		we will exclude it manually in the xml report by entering the event NTE duration time 
+		into the RegenerationMinimumTimeNumber field.
+		The 1hz report, however, will not be modified.
+		
+After this testing was completed, it was discovered that the 47mm PM filter weights used in the Sensors Inc. PM2 were in error.
+Specifically it appears that the pre-test weight was likely incorrect.
+Sensor’s PM2 system relies on the 47 mm filter weight, which is collected over the entire test duration,
+to provide fine tuning of the real-time particulate mass measurement from a Pegasor PPS-M instrument.
+An adjustment factor (K) is applied to the real-time particulate mass reading based on the 47 mm filter results.
+This conversion factor being equivalent to 1.0 exactly means that the ug/m3 signal from the real-time particulate mass Pegasor mass sensor
+can be converted directly to the officially required mass measurement.  
+Without this corresponding filter weight, the Pegasor sensor cannot be corrected for truck test 2.
+However, even without having the correct 47mm PM filter weights this truck test still demonstrates
+an Rpass well above 0.9 for the following reasons.
+
+For truck test 2, valid sec-sec PM data was obtained via Pegasor sensor.
+The incorrect 47mm PM filter weights prevented precise calibration of the correction factor (K) around 1.0.
+Assuming 2.5 times PM weight from truck test 3 which ran similar work and distance (0.63mg) results in a K = 2.893.
+Applying this assumed  reasonable but worst-case K factor to truck test 2 provides the following results:
+Rpass of 0.96 (without accounting for HC burnoff regeneration)
+Rpass of 1.0 (with exclusions for HC burnoff applied)
+Assuming a significantly worst case K factor of 10.0 (e.g. Pegasor measurement of PM is multiplied by 10), Rpass is unchanged.
+K factors of this level are not expected in this testing, and were not seen on other trucks.
+The same Sensors PM2 module was used to obtain similar"
+fddxh14.8ead,FDDXH14.8EAD Test 2018F103 XML,353426,,,,9,0.88,"Field Test  Notes - 			
+					1)	1)	NTE_132444.4 was excluded based on a Hydrocarbon Cleaning after-treatment regeneration which is not transmitted on the J1939 public CAN.  
+					Customer will provide this recorded data separately.  
+					The NTE event was eliminated in the xml report by adding thirty seconds to the regenerationminimumtimenumber.
+					The 1hz report was not adjusted, however.
+
+					2)	Trailers were empty from Tucson to Nogales, AZ, Trailers were somewhat full upon return which is also uphill.
+
+					3)	Heavy rains were seen in the second afternoon run from Nogales, AZ.  Note changes in weather probe data for relative humidity and ambient temperature.  
+
+					EPA Submittal Notes - 
+					1)	The PM2 Particulate matter module uses a Pegasor diffusion-charge system with gravimetric filter and provides a concentration of uG/M^3.
+
+					2)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+
+					3)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations - 
+					(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, 
+					(S) Boost Pressure, (V-Y) Exhaust Flow Meter; and Gaseous and Particulate Matter values for 
+					(Z-AG) Concentrations, (AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and
+					(BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+					In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+					leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+					the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+fddxh14.8ead,FDDXH14.8EAD Test 2018F104 XML,314372,,,,P,1.00,"Field Test  Notes - 		
+					1)	 Steady rain encountered at start of night test (2130 hours on 08-22-19)
+
+					2)	 Driver operating with two trailers to and from transfer point.
+
+					EPA Submittal Notes -
+					1)	The PM2 Particulate matter module uses a Pegasor diffusion-charge system 
+						with gravimetric filter and provides a concentration of uG/M^3.
+
+					2)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+
+					3)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes 
+						 in order to inhibit mass and brake-specific calculations -  
+						(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, 
+						(S) Boost Pressure, (V-Y) Exhaust Flow Meter; and Gaseous and Particulate Matter values for 
+						(Z-AG) Concentrations, (AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and
+						(BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+					In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+					leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+					the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+fddxh14.8ead,FDDXH14.8EAD Test 2018F105 XML,340644,,,,P,0.96,"Field Test Notes-
+1.	The regeneration PID was either active or pending throughout the entire in-use test.
+	Per 40CFR86.1370(d)(2)(iii), when no non-regeneration events occur during the in-use test,
+	only NTE events containing active dpf regeneration are to be excluded from the vehicle pass ratio calculation.
+
+2.	NTE Event_114228.6 was ruled invalid due to invalid gaseous data from 090230h thru 115708h (slow leak in the sample path);
+	This gaseous NTE event was also excluded by active diesel particulate filter regeneration.
+	The invalid data segment remains in the EPA Submittal to support instantaneous mass calculations for particulate matter.
+
+	
+EPA xml Report Notes-
+1.	The PM2 Particulate matter module uses a Pegasor diffusion-charge system with gravimetric filter and provides a concentration of ug/m3.
+
+2.	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+
+3.	In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, 
+	(S) Boost Pressure, (V-Y) Exhaust Flow Meter; and
+	Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+					In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+					leaving charged particles to carry an electrical current.  The K-factor is the correction of  
+					the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+fddxh14.8ead,FDDXH14.8EAD Test 2018F106 XML,303721,,,,P,0.90,"1.	The PM2 Particulate matter module uses a Pegasor diffusion-charge system with gravimetric filter and provides a concentration of uG/M^3.
+
+			2.	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+
+			3.   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations: 
+				(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, 
+				(S) Boost Pressure, (V-Y) Exhaust Flow Meter; and
+				Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+				(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+					In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+					leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+					the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+ffmxh06.7b23,FFMXH06.7B23 Test 20190725 XML,55292,na,No Code listed on repair order,Replaced Diesel Exhaust particulate Sensor,P,1.00,"Field Test  Notes-			
+	1)	The OBDII vehicle interface parameter for Intake Manifold Temperature (IMT) was not available as a public PID.
+    We instead used a custom parameter (dynamic memory read) which offered good agreement under two pre-test parked vehicle conditions.
+	Unfortunately, post-test analysis indicates that our proposed IMT value read far higher than expected 
+	when the engine was under continuous load.  
+	Therefore, the IMT parameter is not available as an input for cold EGR exclusion for this in-use test. 
+	However, engine coolant temperature remains available and was used to demonstrate the exclusion for cold Exhaust Gas Recirculation.
+	Often times, there is a significant overlap between IMT and cold outlet temperature
+	(which was a significant source of NTE exclusion during this in-use test).     
+
+	EPA Submittal Notes-
+	1)	The PM2 Particulate matter module uses a Pegasor diffusion-charge system with gravimetric filter and provides a concentration of uG/M^3.
+
+	2)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+
+	3)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+		(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, 
+		(S) Boost Pressure, (V-Y) Exhaust Flow Meter; and Gaseous and Particulate Matter values for 
+		(Z-AG) Concentrations, (AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and(BG, BI-BN)status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+					In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+					leaving charged particles to carry an electrical current.  
+					The Pegasor mass concentration is corrected to the gravimetric filter mass concentraton as seen at the tailpipe."
+ffmxh06.7b23,FFMXH06.7B23 Test 20190905 XML,59601,P2080,Exhaust Gas Temperature Sensor Circuit Range-Performance Bank 1 Sensor 1,Replaced EGT_11 Sensor.,P,1.00,"Field Test  Notes-
+1)	During the in-use test, two analysis modules each saw data interruptions of twenty-eight seconds-		
+	10-36-41   Vehicle Interface Module reset, and at 11-15-53   Exhaust Flowmeter module reset.
+	These data segments were lost during different portions of parked vehicle, engine idle operation.
+
+2)	After ten hours of operation, the FID analyzer fuel was consumed, and the detector assembly flame went out.  
+	We chose not to interrupt the driver’s routine, given the portion of the following regulation that states 
+	that we may monitor and adjust the PEMS during testing-  40CFR1065.935 (d) (6) Emission test sequence for field testing-
+	You may have personnel monitoring and adjusting the PEMS during a test, or you may operate the PEMS unattended.
+
+	We interpret Adjusting to mean any required maintenance including changing of FID fuel bottles in the case of in-use tests
+	that extend beyond a normal eight-hour work day.  Our FID fuel cylinders easily last ten hours, 
+	but we would need to interrupt the driver delivery routine if the test proceeded much longer than that.
+	We chose not to interrupt the driver’s routine.  
+
+	We re-lit the FID flame upon return to base and performed routine post-test calibration of the PEMS gaseous analyzers.  
+	Given that the FID detector assembly is off-line when the flame is out, this report finds
+	seven invalid hydrocarbon NTE Events before exclusions, and three events after exclusions.
+
+EPA xml Report Notes-
+1)	The PM2 Particulate matter module uses a Pegasor diffusion-charge system with gravimetric filter and provides a concentration of uG/M^3.
+
+2)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+
+3)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations-
+(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, 
+(S) Boost Pressure, (V-Y) Exhaust Flow Meter; and
+Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+					In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+					leaving charged particles to carry an electrical current.  
+					The Pegasor mass concentrati"
+ffmxh06.7b23,FFMXH06.7B23 Test 20190912 XML,72817,P0299,"Turbocharger-Supercharer ""A"" Underboost Condition.",Replaced charge air cooler outlet tube.,P,1.00,"Field Test Notes-			
+1)	11-52-55 to 11-53-10  (sixteen seconds) Drop-out of vehicle interface system happened
+	when the vehicle was not in the NTE zone, and moving at 18 mph to zero, then back to 25 mph.
+
+2)	12-11-57 to 12-19-35 (458 seconds) hourly periodic zero became extended to 458 seconds
+ 	when the PEMS could not return to Sample mode (until we could manually reset it).                                                 The vehicle was moving at 54 mph during this maintenance interval.
+
+						EPA xml Report Notes-
+1)	The PM2 Particulate matter module uses a Pegasor diffusion-charge system
+	with gravimetric filter and provides a concentration of uG/M^3.
+
+2)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+
+3)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes
+ in order to inhibit mass and brake-specific calculations- 
+(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, 
+(S) Boost Pressure, (V-Y) Exhaust Flow Meter; and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+					In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+					leaving charged particles to carry an electrical current.  
+					The Pegasor mass concentration is corrected to the gravimetric filter mass concentraton as seen at the tailpipe."
+ffmxh06.7b23,FFMXH06.7B23 Test 20190918 XML,62494,P242A,Exhaust Gas Temperature Sensor Circuit Bank 1 Sensor 3,Replaced EGT 13,P,1.00,"Field Test  Notes-			
+1)	Two DPF Regenerations occurred during this in-use test with a resulting Regeneration Fraction of 0.0179 .
+2)	Sometimes the hourly periodic zero for the hydrocarbon analyzer did not settle correctly due to timing differences
+	between this gas analyzer and the PEMS sample path.  When this happened we would repeat the periodic zero request.
+
+EPA xml Report Notes-
+1)	The PM2 Particulate matter module uses a Pegasor diffusion-charge system with gravimetric filter and provides a concentration of uG/M^3.
+2)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+3)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, 
+(S) Boost Pressure, (V-Y) Exhaust Flow Meter; and
+Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+					In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+					leaving charged particles to carry an electrical current.  
+					The Pegasor mass concentration is corrected to the gravimetric filter mass concentration as seen at the tailpipe."
+ffmxh06.7b23,FFMXH06.7B23 Test 20191009 XML,71724,P247B,"P242A - Exhaust Gas Temperature Sensor Circuit Bank 1 Sensor 3
+				P246F - Exhaust Gas Temperature Sensor Circuit Range - Performance (Bank 1 Sensor 4
+				P2471 - Exhaust Gas Temperature Sensor Circuit high (Bank 1 Sensor 4)
+				P247B - Exhaust Gas Temperature Out of Range (Bank 1 Sensor 4)",Replaced EGT 14,P,1.00,"Field Test Notes-			
+1)	Test vehicle interface reported two diesel particulate filter regenerations during this in-use test, 
+	with the first dpf regen accounting for most of the gravimetric filter weight based on the instantaneous Pegasor instrument.
+
+2)	There were two instances where the hourly periodic zero for the hydrocarbon analyzer did not settle correctly
+	(due to timing differences between this gas analyzer and the PEMS sample path). 
+	We initiated a second periodic zero to correct this situation.
+	These instances occurred at 052538 hrs and 052904 hrs, and 073226 and 074340 hrs. 
+	Subsequent to this test, sensors, inc. added a user-adjustable feature to add additional time before reading settled analyzer values,
+	and also to add time before the PEMS returns to sample mode.
+
+3)	At 9-59 AM, a span adjustment was performed on the LDV PEMS, and then the driver found he had another delivery.
+ 
+EPA xml Report Notes-
+1)	The PM2 Particulate matter module uses a Pegasor diffusion-charge system with gravimetric filter and provides a concentration of uG/M^3.
+
+2)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+
+3)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, 
+(S) Boost Pressure, (V-Y) Exhaust Flow Meter; and
+Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+					In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+					leaving charged particles to carry an electrical current.  
+					The Pegasor mass concentration is corrected to the gravimetric filter mass concentraton as seen at the tailpipe."
+fgmxh06.6590,2015GMX001-XML-FGMXH06.6590,15289.0,,,,P,1.0,NA | PEMS data is not representative of official FTP testing.
+fgmxh06.6590,2015GMX002-XML-FGMXH06.6590,22175.0,,,,P,1.0,PEMS data is not representative of offical FTP testing.
+fgmxh06.6590,2015GMX003-XML-FGMXH06.6590,7237.0,,,,P,1.0,NA | PEMS data is not representative of official FTP testing.
+fgmxh06.6590,2015GMX004-XML-FGMXH06.6590,67306.0,,,,P,1.0,PEMS data is not representative of official FTP testing.
+fgmxh06.6590,2015GMX005-XML-FGMXH06.6590,35753.0,,,,P,1.0,Null | PEMS data is not representative of official FTP testing.
+fhmxh07.7jvc,FAILED,,,"position 11: attribute value must be enclosed in `""` or `'`",,,,
+fnvxh05700sa,NVX0616161-XML-FNVXH05700SA,32459.0,,,,P,1.0,na
+fnvxh05700sa,NVX0616162-XML-FNVXH05700SA,58213.0,,,,P,1.0,na
+fnvxh05700sa,NVX0616163-XML-FNVXH05700SA,21544.0,,,,P,0.98,na
+fnvxh05700sa,NVX0616164-XML-FNVXH05700SA,48141.0,,,,P,1.0,na
+fnvxh05700sa,NVX0616165-XML-FNVXH05700SA,50970.0,,,,P,1.0,na
+fszxh05.23fa,FSZXH05.23FA Test 20181017 XML,44070,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.00,none | none
+fszxh05.23fa,FSZXH05.23FA Test 20181018 XML,58691,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.00,none | none
+fszxh05.23fa,FSZXH05.23FA Test 20181128 XML,39734,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.00,none | none
+fszxh05.23fa,FSZXH05.23FA Test 20190129 XML,44151,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,1.00,none | none
+fszxh05.23fa,FSZXH05.23FA Test 20190920 XML,98242,EMD Code,EMD Code 1 Desc Text,EMD Code 1 Act Text,P,0.99,This was a second truck after not recieving 3 hours non-dile time on our 5th test. the truck that did not recieve 3 hours non-idle time had a transmission issue so we could not retest it in a timely manner. | none
+fvpth12.8g01,FVPTH12.8G01TestVPT933817 XML,166021,N/A,N/A,N/A,P,1.00,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. Data during the hourly zero appears in the 1Hz file as blank or empty. Any value that was not relevant to the test is marked N/A. Data was submitted under 86.1370 allowing manufacturers to submit data that may be excluded. If an event contained no exclusions it was included in the VPR. If an event was compliant for criteria emissions and contained IMT/ECT exclusions the event was included in the VPR. If an event was compliant and contained EATS-out temperature below 250C it was included in the VPR. If an event was non-compliant and contained EATS-out temperature below 250C it was included in the report but excluded from the VPR. If an event could not be validated for drift it was included in the report but excluded from the VPR. All events that were excluded are listed in the TestCommentsText. | Additional Trailer VINS: 1JJV532D6GL902550, 1JJV532D9GL899871. NTE events voided by NOx Drift: none. NTE events excluded by EATS-out exhaust temp below 250C: 1, 2, 3, 70. NTE events counted as NOx fail: none."
+fvpth12.8g01,FVPTH12.8G01TestVPT933831 XML,329858,N/A,N/A,N/A,P,0.94,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. Data during the hourly zero appears in the 1Hz file as blank or empty. Any value that was not relevant to the test is marked N/A. Data was submitted under 86.1370 allowing manufacturers to submit data that may be excluded. If an event contained no exclusions it was included in the VPR. If an event was compliant for criteria emissions and contained IMT/ECT exclusions the event was included in the VPR. If an event was compliant and contained EATS-out temperature below 250C it was included in the VPR. If an event was non-compliant and contained EATS-out temperature below 250C it was included in the report but excluded from the VPR. If an event could not be validated for drift it was included in the report but excluded from the VPR. All events that were excluded are listed in the TestCommentsText. | Additional Trailer VINs: 1JJV532D4FL864945, 1JJV532D4DL715710. NTE events voided by NOx Drift: 24, 30, 77, 121, 122. NTE events excluded by EATS-out exhaust temp below 250C: 1, 2, 3, 4. NTE events counted as NOx fail: 5, 6, 7, 9, 10, 19, 23."
+fvpth12.8g01,FVPTH12.8G01TestVPT955666 XML,259425,N/A,N/A,N/A,P,0.96,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. Data during the hourly zero appears in the 1Hz file as blank or empty. Any value that was not relevant to the test is marked N/A. Data was submitted under 86.1370 allowing manufacturers to submit data that may be excluded. If an event contained no exclusions it was included in the VPR. If an event was compliant for criteria emissions and contained IMT/ECT exclusions the event was included in the VPR. If an event was compliant and contained EATS-out temperature below 250C it was included in the VPR. If an event was non-compliant and contained EATS-out temperature below 250C it was included in the report but excluded from the VPR. If an event could not be validated for drift it was included in the report but excluded from the VPR. All events that were excluded are listed in the TestCommentsText. | Additional Trailer VINS: 1JJV532D6GL901205, 1JJV532D3GL901369, 1JJV532D9GL899871. NTE events voided by NOx Drift: none. NTE events excluded by EATS-out exhaust temp below 250C: 1, 2, 72, 89, 90, 121. NTE events counted as NOx fail: 3, 5, 8, 9, 26, 28."
+fvpth12.8g01,FVPTH12.8G01TestVPT955676 XML,314044,N/A,N/A,N/A,P,0.92,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. Data during the hourly zero appears in the 1Hz file as blank or empty. Any value that was not relevant to the test is marked N/A. Data was submitted under 86.1370 allowing manufacturers to submit data that may be excluded. If an event contained no exclusions it was included in the VPR. If an event was compliant for criteria emissions and contained IMT/ECT exclusions the event was included in the VPR. If an event was compliant and contained EATS-out temperature below 250C it was included in the VPR. If an event was non-compliant and contained EATS-out temperature below 250C it was included in the report but excluded from the VPR. If an event could not be validated for drift it was included in the report but excluded from the VPR. All events that were excluded are listed in the TestCommentsText. | Additional Trailer VINs: 1JJV532D9GL902249, 1JJV532D4FL864945, 1JJV532D5EL791566. NTE events voided by NOx Drift: none. NTE events excluded by EATS-out exhaust temp below 250C: 1, 2, 44. NTE events counted as NOx fail: 3-8, 19, 20, 23, 24, 26."
+fvpth12.8g01,FVPTH12.8G01TestVPT961453 XML,329166,N/A,N/A,N/A,P,1.00,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. Data during the hourly zero appears in the 1Hz file as blank or empty. Any value that was not relevant to the test is marked N/A. Data was submitted under 86.1370 allowing manufacturers to submit data that may be excluded. If an event contained no exclusions it was included in the VPR. If an event was compliant for criteria emissions and contained IMT/ECT exclusions the event was included in the VPR. If an event was compliant and contained EATS-out temperature below 250C it was included in the VPR. If an event was non-compliant and contained EATS-out temperature below 250C it was included in the report but excluded from the VPR. If an event could not be validated for drift it was included in the report but excluded from the VPR. All events that were excluded are listed in the TestCommentsText. | Additional Trailer VINs: 1GRAAD62X5B702936, 1GRAAO62038004249. NTE events voided by NOx Drift: 10. NTE events excluded by EATS-out exhaust temp below 250C: 9,11. NTE events counted as NOx fail: none"
+gcexh0408bap,GCEXH0408BAP Test 228 XML,104205,3563,Aftertreatment Diesel Exhaust Fluid Line Heater Relay - Voltage Below Normal or Shorted to Low Source,"Code was inactive, no actions were taken",P,1.00,none | This test had events 55 and 80 excluded for low Aftertreatment Temperature.Please note other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation
+gcexh0408bap,GCEXH0408BAP Test 229 XML,164829,3559,Aftertreatment 1 Diesel Exhaust Fluid Dosing Unit - Voltage Below Normal or Shorted to Low Source,Code was inactive - No action was taken,P,1.00,"none | Events 1 and 34 had exclusions for aftertreatment cold temp. Please note, some breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+gcexh0408bap,GCEXH0408BAP Test 241 XML,50391,3497,Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range - Least Severe Level,"Code was inactive, no actions were taken.",P,1.00,"none | Events 1, 4, 5,24 and 25  were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation."
+gcexh0408bap,GCEXH0408BAP Test 245 XML,122872,2639,Aftertreatment Diesel Particulate Filter Differential Pressure - Data Valid But Above Normal Operating Range - Least Severe Level,"Code was inactive, no actions were taken",P,1.00,"none | On 4th May 2021 Shift 1 ,PEMS equipment encountered an issue and the test shift was aborted  . The PEMS equipment was repaired and Shift 2 was run to complete the test.Event 5  was excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation."
+gcexh0408bap,GCEXH0408BAP Test 246 XML,124418,6613,SCR Monitoring System Malfunction - Special Instructions,"Code was inactive, no actions were taken",P,1.00,"none | During the test,an MIL(Active Fault -559 Injector Metering Rail 1 Pressure - Data Valid But Below Normal Operating Range - Moderately Severe Level  )came up at 15113s into the test . The test was stopped and processed at the point MIL came up as per regs 86.1910.b.3.iii.  Events 3, 14, 17,18,43 and 46  were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation."
+gcexh0504lav,GCEXH0540LAV Test 227 XML,13509,none,none,none,P,1.00,"none | This test had events 12,13 and 15 excluded for low Aftertreatment Temperature.From 114840 to 121829, the System Controller did not record any PEMS data due to excessive temperatures. Other breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+gcexh0504lav,GCEXH0540LAV Test 243 XML,64848,1897,VGT Actuator Controller - Bad Intelligent Device or Component,"Code was inactive, no actions were taken",P,1.00,"none | The vehicle was first tested on 24th March 2021 but due to an equipment failure ,the test day  was voided . The vehicle was run again on 30 March,2021  which returned a succesful test .Events 1, 3, and 4 were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation."
+gcexh0504lav,GCEXH0540LAV Test 244 XML,135741,2639,Aftertreatment Diesel Particulate Filter Differential Pressure - Data Valid But Above Normal Operating Range - Least Severe Level,"Code was inactive, no actions were taken",P,1.00,none | The test ran successfully with 18.63 min of SCR Aftertreatment Temperature Channel dropped out in the end of the test.No NTEs were excluded in this period due to SCR Temperature Exclusion . Events 3 and 21 were excluded for low aftertreatment temperature . Please note that breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.
+gcexh0504lav,GCEXH0540LAV Test 247 XML,137206,3682,"Aftertreatment 1 Intake NOx Sensor Power Supply - Data Erratic, Intermittent, or Incorrect","Code was inactive, no actions were taken",9,1.00,"none | The VPR for PM is 0.08  which is below the pass threshold of 0.9 . Hence the concerned test is considered to be a FAILED TEST. Events 1, 11  and 13  were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation."
+gcexh0504lav,GCEXH0540LAV Test 248 XML,138419,3497,Aftertreatment 1 Diesel Exhaust Fluid Tank Level - Data Valid But Below Normal Operating Range - Least Severe Level,"Code was inactive, no actions were taken",P,1.00,none | Events 12 and 13 were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.
+gcexh0504lav,GCEXH0540LAV Test 249 XML,119596,none,none,none,P,1.00,"none | Events 1,2,52,55,57,60,85,92 and 124 were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation."
+gddxh12.8fed,GDDXH12.8FED Test F0101 XML,121983,,,,P,1.00,"1)	Field technician reports that the in-use test was good.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+gddxh12.8fed,GDDXH12.8FED Test F0102 XML,408765,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2) Double trailers were used during the test. First trailer License Plate P648151-Indiana. Second trailer License Plate: 521-902 - Virginia
+   Field ""TrailerTypeIdentifier"" produces a submission error when 'Double trailer' is entered.
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+gddxh12.8fed,GDDXH12.8FED Test F0103 XML,251583,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)  Single trailer was used during the test. License Plate P640276-Indiana. 
+    Field ""TrailerTypeIdentifier"" produces a submission error when 'Plain enclosed box' is entered.
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+gddxh12.8fed,GDDXH12.8FED Test F0104 XML,330175,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)  Single trailer was used during the test. License Plate P640666-Indiana. 
+    Field ""TrailerTypeIdentifier"" produces a submission error when 'Plain enclosed box' is entered.
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+gddxh12.8fed,GDDXH12.8FED Test F0105 XML,94133,,,,P,1.00,"1)	Field technician reports that the in-use test was good.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags.
+3)  Prior to test, vehicle had CEL for CAC efficiency low (ambient air was repaired with new ambient air temperature sensor).  During test a MIL occurred for SCR Outlet NOx Sensor Lambda Circuit Failed Open/High.  No effect is expected on results, DDC considers test a success."
+gfmxh06.7b23,GFMXH06.7B23 Test 20200722 XML,67556,none,Exhaust Gas Temperature Sensor Circuit Bank 1 Sensor 4,Replaced EGT 14,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)	Test report engineer - Ford and Sensors, Inc. agreed to omit the Intake Manifold Temperature 
+exclusion within the EGR Cold Exclusion calculations because the recorded Intake Manifold Temperature (IMT)
+is only an estimate based on other parameters, and cannot be guaranteed for accuracy.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+gfmxh06.7b23,GFMXH06.7B23 Test 20200730 XML,96327,P0299,"TURBOCHARGER / SUPERCHARGER ""A"" UNDERBOOST CONDITION",REPLACE COOLER DUCT,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)	Test report engineer - Ford and Sensors, Inc. agreed to omit the Intake Manifold Temperature 
+exclusion within the EGR Cold Exclusion calculations because the recorded Intake Manifold Temperature (IMT)
+is only an estimate based on other parameters, and cannot be guaranteed for accuracy.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+gfmxh06.7b23,GFMXH06.7B23 Test 20200819 XML,71569,P0471,"EXHAUST PRESSURE SENSOR ""A"" CIRCUIT RANGE / PERFORMANCE",REPLACED EXHAUST BACK PRESSURE SENSOR,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)	Test report engineer - Ford and Sensors, Inc. agreed to omit the Intake Manifold Temperature 
+exclusion within the EGR Cold Exclusion calculations because the recorded Intake Manifold Temperature (IMT)
+is only an estimate based on other parameters, and cannot be guaranteed for accuracy.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+gfmxh06.7b23,GFMXH06.7B23 Test 20200915 XML,52827,P04DB,CRANKCASE VENTILATION SYSTEM DISCONNECTED,REMOVE AND REPLACE CCV OIL SEPERATOR ASSEMBLY & UPDATED PCM SOFTWARE,P,0.98,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)	Test report engineer - Ford and Sensors, Inc. agreed to omit the Intake Manifold Temperature 
+exclusion within the EGR Cold Exclusion calculations because the recorded Intake Manifold Temperature (IMT)
+is only an estimate based on other parameters, and cannot be guaranteed for accuracy.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+gfmxh06.7b23,GFMXH06.7B23 Test 20200923 XML,90085,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)	Test report engineer - Ford and Sensors, Inc. agreed to omit the Intake Manifold Temperature 
+exclusion within the EGR Cold Exclusion calculations because the recorded Intake Manifold Temperature (IMT)
+is only an estimate based on other parameters, and cannot be guaranteed for accuracy.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+gnvxh07570sb,GNVXH07570SB Test1-20210803 XML,68489,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)      Single trailer was used during the test. License Plate P640276-Indiana.
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+gnvxh07570sb,GNVXH07570SB Test2-20210805 XML,66384,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)      Single trailer config was used during the test. License Plate P719703-Indiana. 
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+gnvxh07570sb,GNVXH07570SB Test3-20210806 XML,66399,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)      Single trailer config was used during the test. License Plate P719700-Indiana.
+3)      Field ""TrailerTypeIdentifier"" produces a submission error when any text is entered. For this test = Plain enclosed box
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+gnvxh07570sb,GNVXH07570SB Test4-20210809 XML,70192,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)      Single trailer config was used during the test. License Plate P545094-Indiana.
+3)      Field ""TrailerTypeIdentifier"" produces a submission error when any text is entered. For this test = Plain enclosed box
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+gnvxh07570sb,GNVXH07570SB Test5NVX447871 XML,307672,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)      Single trailer config was used during the test. License Plate U729777/TENNESSEE.
+3)      Field ""TrailerTypeIdentifier"" produces a submission error when any text is entered. For this test = Plain enclosed box
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+hcexh0408bas,HCEXH0408BAS Test 230 XML,85076,2448,Coolant Level - Data Valid - Below Normal Operating Range,"Code was inactive, therefore no action was taken",P,1.00,"none | Event 27 had exclusions for aftertreatment cold temp. Please note, some breaks or blanks may occur in the data when the analyzer is performing it's auto zero function."
+hcexh0408bas,HCEXH0408BAS Test 232 XML,137981,0555,Crankcase Pressure - Data Valid But Above Normal Operating Range - Moderately Severe Level,"Fault came active during first test attempt, crankcase breather filter was replaced prior to starting test.",P,1.00,"none | Events #13 (131438.0, 131509.0) and #20 (145017.0, 145056.0) were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing it's auto zero function and file creation."
+hcexh0408bas,HCEXH0408BAS Test 233 XML,101644,0249,Ambient Air Temperature Sensor 1 Circuit - Voltage Above Normal or Shorted to High Source,"Code was inactive, no actions were taken",P,1.00,"none | Events 41 (131651.0, 131730.0) and 65 (141526.0, 141604.0) were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation."
+hcexh0408bas,HCEXH0408BAS Test 240 XML,153301,none,none,none,P,1.00,none | Events 6 and 23 were excluded for Low Aftertreatment Temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.
+hcexh0408bas,HCEXH0408BAS Test 242 XML,162646,none,none,none,P,1.00,"none | The vehicle was first tested on 10th Feb 2021 . Active Fault 1885(Aftertreatment 1 Intake NOx Sensor Circuit - Voltage Below Normal or Shorted to Low Source) and 3649(Aftertreatment 1 Intake NOx Sensor Heater - Abnormal Rate of Change)  appeared at  341s into the test  and hence the test was aborted .The vehicle was sent for repair where an Intake  NOx sensor was replaced on 20 Feb,2021. According to eCFR 40 86. 1910 ,  part (b)  (3) , since MIL was illuminated on 10th Feb ,2021, we followed step (ii) which recommended stoping the engine, repairing the Fault and retesting the vehicle which was done on March 1st,2021. Event 1 was excluded for Low Aftertreatment Temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation."
+hcexh0408bat_1,HCEXH0408BAT Test 255 XML,158720,none,none,none,P,1.00,"none | Event 1 was excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation. CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is  1.1 . ( 1.1 times  9220.8 is 10491.1 (line 206) and 10363.3(line 224)  , which is the actual reading from the span gas bottle) ."
+hcexh0408bat_1,HCEXH0408BAT Test 256 XML,181054,none,none,none,P,0.99,"none | Event 32,33,34,37,38,39and 40 were excluded for low aftertreatment temperature  .During  9630-10584s (referencing the one hertz file row number) of one hertz file  into the test , Regen Signal was active due to which seven events ( 9641-9745s ,9828-10032s , 10055-10100s , 10116-10215s, 10264-10421s, 10430-10474s, 10481-10563s) were excluded  . Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is 1.1 . ( 1.1 times  9220.8 is 10142.9 (line 206)   , which is the actual reading from the span gas bottle) ."
+hcexh0408bat_1,HCEXH0408BAT Test 257 XML,155461,5867,FMI-4 SPN-520953 Aftertreatment Diesel Exhaust Fluid Dosing Unit Relay Feedback - Voltage Below Normal or Shorted to Low Source,"Code Inactive , No action was taken.",P,0.92,"none | Events 3,11,28,29,41,44,48,and 58 were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is   1.1 . ( 1.1 times  9220.8 is 10140.7 (line 206) and 10353(line 224)  , which is the actual reading from the span gas bottle) ."
+hcexh0408bat_1,HCEXH0408BAT Test 263 XML,151127,6255,"FMI-15,SPN-1569  Engine Protection Torque Derate - Data Valid But Above Normal Operating Range - Least Severe Level",Code inactive no action was taken,P,1.00,"none | Events 1,13,22,25 and 52  were excluded for low aftertreatment temperature   . Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is 1.1 . ( 1.1 times  9220.8 is 10471.3 (line 206)  and 10362.4(line 224)  , which is the actual reading from the span gas bottle) ."
+hcexh0408bat_1,HCEXH0408BAT Test 264 XML,119755,none,none,none,P,0.99,"none | During ( Local Time 200617 -202141) or  9555-10479(referencing the one hertz file row number) of one hertz file  into the test , Regen Signal was active due to which ten events ( 200658-200731 , 200803-200900, 200932-201002, 201103-201140, 201221-201321, 201529-201618, 201622-201702, 201717-201748, 201909-201949, 202018-202111) were excluded  . Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is 1.1 . ( 1.1 times  9220.8 is 10578.3 (line 206) and 10472.4( line 224)   , which is the actual reading from the span gas bottle) ."
+hcexh0540lax,HCEXH0540LAX Test 250 XML,34289,none,none,none,P,1.00,none | Events 62 and 67 were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.
+hcexh0540lax,HCEXH0540LAX Test 251 XML,53603,none,none,none,P,1.00,none | Events 19 and 50  were excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.
+hcexh0540lax,HCEXH0540LAX Test 253 XML,36855,none,none,none,P,0.99,"none | Event 28 was excluded for low aftertreatment temperature and during 20725-21708 s into the test , Regen Signal was active due to which three events ( 21054-21083s,21159-21197s, 21212-21260s) were excluded  . Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is  1.1 . ( 1.1 times  9220.8 is 10120.2 (line 227))   , which is the actual reading from the span gas bottle)"
+hcexh0540lax,HCEXH0540LAX Test 261 XML,101166,6459,"FMI-21,SPN-3216,Aftertreatment 1 Intake NOx Sensor - Data Not Rational - Drifted Low","Fault was inactive, no action was taken",P,1.00,"none | Event 1 was excluded for low aftertreatment temperature  . Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is 1.1 . ( 1.1 times  9220.8 is 10478.4 (line 205) and 10464.1(line 223)   , which is the actual reading from the span gas bottle) ."
+hcexh0540lax,HCEXH0540LAX Test 262 XML,106894,none,none,none,P,1.00,"none | Events 1,2,5 and 8 were excluded for low aftertreatment temperature. SCR Temp excluded events were not included for the calculation of the MinimumMeasuredTimeNumber and MaximumEventDurationNumber. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation. CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is  1.1 . ( 1.1 times  9220.8 is 10500.9 (line 205) and 10414.0(line 223)  , which is the actual reading from the span gas bottle) ."
+hfmxh06.7p4a,HFMXH06.7P4A Test 20220803 XML,87506,,,,P,0.95,"Test  Notes-
+1)	Field technician reports that the in-use test was valid
+2) 	This is an utility truck, equipped with hardware necessary to drive on railroads.
+3)  No trailer was used
+4)  Vehicle was used to inspect hte health of previous projects, and asses new ones.
+
+EPA Submittal XML Report
+1) Number of companies solicited were 3991 (sent invitation letters)
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags.
+3)  In the EPA 1hz Report, Particle matter FILTER path was selected a few seconds after START test marker was selected in order to show its start. Particle concentrations and mass calculations are blank up to this point.
+4)  In the EPA 1hz Report, Particle matter BYPASS path was selected a few seconds before STOP test marker was selected in order to show its stoppage. Particle concentrations and mass calculations are blank after this point. | 1) Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe.
+2) Non-Idle time is calculated based on RPM >700 and PEMS in SAMPLE path. Criteria is selected to make SURE test complies with minimum non-idle time"
+hfmxh06.7p4a,HFMXH06.7P4A Test 20220831 XML,48754,,,,P,1.00,"Test  Notes-
+		
+1)	Field technician reports that the in-use test was valid.
+2) 	This is an flatbed truck, used for farming, equipped with hardware necessary to attach a gooseneck trailer.
+3)  Trailer was used for transporting bales of hay from field, or hay storage units to farm(s)
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags.
+3)  In the EPA 1hz Report, Particle matter FILTER path was selected a few seconds after START test marker was selected in order to show its start. Particle concentrations and mass calculations are blank up to this point.
+4)  In the EPA 1hz Report, Particle matter BYPASS path was selected a few seconds before STOP test marker was selected in order to show its stoppage. Particle concentrations and mass calculations are blank after this point. | 1) Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe.
+2) Non-Idle time is calculated based on RPM >700 and PEMS in SAMPLE path. Criteria is selected to make SURE test complies with minimum non-idle time"
+hfmxh06.7p4a,HFMXH06.7P4A Test 20220908 XML,73953,P2A01,O2 Sensor Circuit Range/Performance (Bank 1 Sensor 2),Install new NOx Sensor,P,1.00,"Test  Notes-			
+1)	Field technician reports that the in-use test was good.
+2)	This test has no valid NTEs 30 seconds or longer. Minimum and maximum NTEs are'0'.
+3)	Engine key was in OFF position after crew arrived at work site. ECM data will be missing during this period
+4)  No Trailer was used
+5)  Owner was installing fiber optic cables
+
+EPA Submittal XML Report
+1) Number of companies solicited were 3991 (sent invitation letters)
+2) Following fields created ERRORS when uploaded to EPA site with blank data, or '0' values (no NTEs to report). THIS Report has the minimum values (30) for these fields in order to sucesfully upload report
+			TotalWeightedTimeNMHCNumber
+            TotalWeightedTimeCONumber
+            TotalWeightedTimeNOXNumber
+            TotalWeightedTimePMCNumber
+			TotalWeightedTimeNOXAndNMHCNumber
+            MinimumMeasuredTimeNumber
+            MaximumEventDurationNumber
+            PMNotToExceedEventMinimumMeasuredTimeNumber
+            PMNotToExceedEventMaximumMeasuredTimeNumber
+		  
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe."
+hfmxh06.7p4a,HFMXH06.7P4A Test 20221019 XML,52358,,,,P,1.00,"Test  Notes-
+		
+1)	Field technician reports that the in-use test was valid.
+2) 	This is an flatbed truck, used to transport construction equipment.
+3)  No trailer was used
+4)  GPS Connection was intermittent at the beggining and end of the route (mountains). ECM speed was used for vehicle speed (GPS speed was on average 1% higher compared with ECM speed, when GPS was available), while the altitude blank values were replaced with '0' (route altitude nowhere near the exclusion value).
+
+EPA Submittal XML Report
+1) Number of companies solicited were 3991 (sent invitation letters)
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags.
+3)  In the EPA 1hz Report, Particle matter FILTER path was selected a few seconds after START test marker was selected in order to show its start. Particle concentrations and mass calculations are blank up to this point.
+4)  In the EPA 1hz Report, Particle matter BYPASS path was selected a few seconds before STOP test marker was selected in order to show its stoppage. Particle concentrations and mass calculations are blank after this point. | 1) Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe.
+2) Non-Idle time is calculated based on RPM >700 and PEMS in SAMPLE path. Criteria is selected to make SURE test complies with minimum non-idle time"
+hfmxh06.7p4a,HFMXH06.7P4A Test 20221103 XML,44108,,,,P,1.00,"Test  Notes-
+		
+1)	Field technician reports that the in-use test was valid.
+2) 	This is an dump truck used for electrical service an inspections
+3)  No trailer was used
+
+EPA Submittal XML Report
+1) Number of companies solicited were 3991 (sent invitation letters)
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags.
+3)  In the EPA 1hz Report, Particle matter FILTER path was selected a few seconds after START test marker was selected in order to show its start. Particle concentrations and mass calculations are blank up to this point.
+4)  In the EPA 1hz Report, Particle matter BYPASS path was selected a few seconds before STOP test marker was selected in order to show its stoppage. Particle concentrations and mass calculations are blank after this point. | Instantaneous mass concentration of particulate matter uses a Pegasor analyzer coupled to a gravimetric filter.  
+In the Pegasor, ionized dilution air charges sample PM. An ion trap removes ions not attached to the particles, 
+leaving charged particles to carry an electrical current.  the K-factor is the correction of  
+the Pegasor mass concentration to the gravimetric filter mass concentration as seen at the tailpipe.
+2) Non-Idle time is calculated based on RPM >700 and PEMS in SAMPLE path. Criteria is selected to make SURE test complies with minimum non-idle time"
+hpcrh12.9m02,HPCRH12.9M02 TestPCR17V01T1 XML,96993,P1086,Common rail fuel pressure - Increase too slow,None - Inactive Code,P,1.00,none | Large number of inactive fault codes.  Codes had not been cleared in over two years.
+hpcrh12.9m02,HPCRH12.9M02 TestPCR17V02T1 XML,199551,P1086,Common rail fuel pressure - Increase too slow,None - Inactive Code,P,1.00,none | none
+hpcrh12.9m02,HPCRH12.9M02 TestPCR17V03T1 XML,199544,P0219,Engine speed - Data valid but too high,"Inactive code, no action needed.",P,1.00,none | none
+hpcrh12.9m02,HPCRH12.9M02 TestPCR17V04T1 XML,266644,P1496,Engine protection system - Protection mode - Active,"Inactive code, no action needed.",P,0.94,none | none
+hpcrh12.9m02,HPCRH12.9M02 TestPCR17V05T1 XML,324299,P1560,Coolant level - Data valid but too low - Moderately severe,"Inactive code, no action needed.",P,1.00,None | The PM analyzer had an error condition for about 2 hours during the test that resolved on its own and it was confirmed to not affect the rest of the data.
+hszxh05.23fb,HSZXH05.23FB Test HSZXFB1 XML,62263,,,,P,1.00,"None | Schema issue with NOX compliance margin. 0.00 not accepted. Had to input 0.10 for submission to work. This vehicle had 2 previous test days with equipment issues invalidating the tests. This test had some ECU dropouts due to an issue with the system controller, Overall the total test day still had 3 hrs of non-idle time so we counted it as a valid test. This test also had some GPS issues, so the GPS data is invalid."
+hszxh05.23fb,HSZXH05.23FB Test HSZXFB2 XML,109540,,,,P,1.00,None | blank space is entered for NOx Species Together or Seperate because system wont accept X
+hszxh05.23fb,HSZXH05.23FB Test HSZXFB3 XML,46380,,,,P,1.00,None | Schema issue with NOX compliance margin. 0.00 not accepted. Had to input 0.10 for submission to work.
+jcexh0912xaw,JCEXH0912XAW Test 254 XML,363888,none,none,none,P,1.00,"none | Event 1 was excluded for low aftertreatment temperature. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is 1.1 . ( 1.1 times  9220.8 is 10164.7 (line 204))   , which is the actual reading from the span gas bottle) ."
+jcexh0912xaw,JCEXH0912XAW Test 258 XML,142697,3868,"FMI - 9 SPN - 3364,Aftertreatment 1 Diesel Exhaust Fluid Quality - Abnormal Update Rate","EMD code inactive , no action was taken",P,1.00,"none | Event 1,2,4,5,6,and 7  was excluded for low aftertreatment temperature.SCR Temp excluded events were not included for the calculation of the MinimumMeasuredTimeNumber and MaximumEventDurationNumber. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation. CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is  1.1 . ( 1.1 times  9220.8 is 10575.9 (line 206) and 10628.0(line 224)  , which is the actual reading from the span gas bottle) ."
+jcexh0912xaw,JCEXH0912XAW Test 265 XML,238981,5867,"FMI- 4 ,SPN-520953 Aftertreatment Diesel Exhaust Fluid Dosing Unit Relay Feedback - Voltage Below Normal or Shorted to Low Source","Code inactive , so no action was taken",P,1.00,"none | Events 1 to 46 ,49,50,54,55,56,57,59,60 to 68 , 72,73,74,76,79,81,82,83,84,85 to 96 and 99 to 106  were  excluded for low aftertreatment temperature .SCR Temp excluded events were not included for the calculation of the MinimumMeasuredTimeNumber and MaximumEventDurationNumber. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is  1.1 . ( 1.1 times  9220.8 is 10510.8 (line 227) and 10624.8(line 245))   , which is the actual reading from the span gas bottle)"
+jcexh0912xaw,JCEXH0912XAW Test 266 XML,228987,3418,"FMI-19 ,SPN - 191,Transmission Output Shaft Speed - Received Network Data in Error",Code was inactive and no action was taken,P,1.00,"none | Events   1,2,3,4,8,9,10,12 to 24,29 to 36,37,38 to 42,46 to 51 and 54  to 70 were excluded for low aftertreatment temperature. SCR Temp excluded events were not included for the calculation of the MinimumMeasuredTimeNumber and MaximumEventDurationNumber. Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is 1.1 . ( 1.1 times  9220.8 is 10554.7 (line 205)  and 10709.7(line 223)   , which is the actual reading from the span gas bottle) ."
+jcexh0912xaw,JCEXH0912XAW Test 267 XML,258916,none,none,none,P,0.98,"none | Events 1,6,7,8,9,10,11,15,16,17,18,19,20 to 30,31 to 36,38,39,40,41 to 46,48 to 55,57,64,68 to 74,81,84,87 to 92,94 to 98  were excluded for low aftertreatment temperature   . SCR Temp excluded events were not included for the calculation of the MinimumMeasuredTimeNumber and MaximumEventDurationNumber.Please note breaks or blanks may occur in the data when the analyzer is performing its auto zero function and file creation.CO span value(SpanResponseCOMeasure) reported is a "" multiplier"" of the actual value . CDX will not accept the digits of the true value . The multiplicand is 1.1 . ( 1.1 times  9220.8 is 10526.4 (line 205)  and 10703.4 (line 223)  , which is the actual reading from the span gas bottle) ."
+jddxh14.8ead,JDDXH14.8EAD Test F0101 XML,258913,,,,P,1.00,"1)	Field technician reports that the in-use test was good.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags.
+3)  In the EPA 1hz Report, Particle matter FILTER path was selected a few seconds after START test marker was selected in order to show its start. Particle concentrations and mass calculations are blank up to this point.
+4)  In the EPA 1hz Report, Particle matter BYPASS path was selected a few seconds before STOP test marker was selected in order to show its stoppage. Particle concentrations and mass calculations are blank after this point."
+jddxh14.8ead,JDDXH14.8EAD Test F0102 XML,428328,,,,P,1.00,"1)	Field technician reports that the in-use test was good.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags.
+3)  In the EPA 1hz Report, Particle matter FILTER path was selected a few seconds after START test marker was selected in order to show its start. Particle concentrations and mass calculations are blank up to this point.
+4)  In the EPA 1hz Report, Particle matter BYPASS path was selected a few seconds before STOP test marker was selected in order to show its stoppage. Particle concentrations and mass calculations are blank after this point."
+jddxh14.8ead,JDDXH14.8EAD Test F0103 XML,170613,,,,P,1.00,"1)	Field technician reports that the in-use test was good.
+2)	This test has ZERO NTEs after exclusions.
+	a) TotalWeightedTimeDetails VALUES typed in are '999' since EPA CDX site rejects blanks and '0' values.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags.
+3)  In the EPA 1hz Report, Particle matter FILTER path was selected a few seconds after START test marker was selected in order to show its start. Particle concentrations and mass calculations are blank up to this point.
+4)  In the EPA 1hz Report, Particle matter BYPASS path was selected a few seconds before STOP test marker was selected in order to show its stoppage. Particle concentrations and mass calculations are blank after this point."
+jddxh14.8ead,JDDXH14.8EAD Test F0104 XML,169709,,,,P,1.00,"1)	Field technician reports that the in-use test was good.
+2)	This test has ZERO NTEs after exclusions.
+	a) TotalWeightedTimeDetails VALUES typed in are '999' since EPA CDX site rejects blanks and '0' values.
+3)  Idle ratio is set to '0'. Missing information from ECM.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags.
+3)  In the EPA 1hz Report, Particle matter FILTER path was selected a few seconds after START test marker was selected in order to show its start. Particle concentrations and mass calculations are blank up to this point.
+4)  In the EPA 1hz Report, Particle matter BYPASS path was selected a few seconds before STOP test marker was selected in order to show its stoppage. Particle concentrations and mass calculations are blank after this point."
+jddxh14.8ead,JDDXH14.8EAD Test F0105 XML,281058,,,,P,1.00,"1)	Field technician reports that the in-use test was good.
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)   In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags.
+3)  In the EPA 1hz Report, Particle matter FILTER path was selected a few seconds after START test marker was selected in order to show its start. Particle concentrations and mass calculations are blank up to this point.
+4)  In the EPA 1hz Report, Particle matter BYPASS path was selected a few seconds before STOP test marker was selected in order to show its stoppage. Particle concentrations and mass calculations are blank after this point."
+jnvxh07570sa,JNVXH07570SATest1NVX46304 XML,374332,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports no issues encoutered during the test. 
+2)  PEMS Time Zone was set to Eastern Time. Adjusted to correct time zone for tests 2, 3 and 4.
+
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+jnvxh07570sa,JNVXH07570SATest2NVX09803 XML,361167,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports no issues encoutered during the test. 
+
+
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+jnvxh07570sa,JNVXH07570SATest3NVX46035 XML,343072,,,,9,0.70,"Test  Notes-			
+1)	Field technician reports no issues encoutered during the test. 
+
+
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+jnvxh07570sa,JNVXH07570SATest4NVX09807 XML,411973,,,,9,0.64,"Test  Notes-			
+1)	Field technician reports no issues encoutered during the test.
+2)  Engine on this vehicle was replaced.
+
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+jnvxh07570sa,JNVXH07570SATest5NVX55016 XML,351056,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports no issues encoutered during the test.
+2)  Driver's route started in Kalamazoo, MI and ended in Pacific, MO where de-instrumentation took place
+
+
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+jnvxh07570sa,JNVXH07570SATest6NVX39194 XML,428059,,,,P,1.00,"Test  Notes-			
+1)	Field technician reports no issues encoutered during the test.
+
+
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+jnvxh07570sa,JNVXH07570SATest7NVX01773 XML,469020,,,,P,1.00,"1)	Field technician reports no issues encoutered during the test.
+
+
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+jnvxh07570sa,JNVXH07570SATest8NVX79999 XML,218668,,,,P,1.00,"1)	Field technician reports no issues encoutered during the test.
+2)  PEMS had the periodic zero enabled and timed to operate every 60 minutes. This feature is delayed if the engine is in the middle of an active NTE. Some NTEs during this test lasted for almost 1.5 hours, thus the periodic zeroes may have been delayed until the engine came out of the NTE zone.
+
+EPA Submittal - XML Report Notes																				   
+1)  Test resulted in a net of Zero NTEs (gaseous and particle mass) after exclusions were applied. Total Weighted Time for all measured pollutants should be '0'. 
+	This value creates a rejection error when submitted, so it was replaced with '9999' on all required total time fields.
+2)	Also the minimum and maximum event times should be '0'. These field values were replaced with '30' and '9999'.																																																							
+
+EPA Submittal - 1hz Report Notes
+1)	Particulate matter NTE Events are reported without the cold after-treatment temperature exclusion.
+2)      In the EPA 1hz Report, values for the following columns are not available during auto-zeroes in order to inhibit mass and brake-specific calculations- 
+	(E) Distance, (G) Throttle, (H) Torque, (L) Temp_Amb, (N-P) other Ambient values, (S) Boost Pressure, (V-Y) Exhaust Flow Meter; 
+	and Gaseous and Particulate Matter values for (Z-AG) Concentrations, 
+	(AH-AS) Instantaneous Mass, (AT-BD) Brake-Specific values, and (BG, BI-BN) status flags."
+jpcrh12.9m01,JPCRH12.9M01 TestPCR18V01T2 XML,339064,103-16,Turbocharger speed - Data valid but too low,Turbocharger speed sensor replaced - repair verified,P,1.00,NA | EFM power connector damaged.  Method 3 used for mass flow.
+jpcrh12.9m01,JPCRH12.9M01 TestPCR18V02T3 XML,231006,3227-10,NOx sensor after catalyst - O2 concentration - Reacting too slow,Replaced downstream NOx sensor,P,1.00,none | PEMS system control malfunction resulting in data loss.  Among three tests more than 3 hours of non-idle data collected.
+jpcrh12.9m01,JPCRH12.9M01 TestPCR18V03T1 XML,199533,5396-1,Crankcase air pressure - Data valid but too low,None - Inactive Code,P,1.00,none | Idle ratio extrapolated from past report.
+jpcrh12.9m01,JPCRH12.9M01 TestPCR18V04T1 XML,422221,609-9,"Engine run time - Data erratic, intermittent, or incorrect",None - Inactive Code,P,1.00,none | none
+jpcrh12.9m01,JPCRH12.9M01 TestPCR18V05T1 XML,393578,5396-1,Crankcase air pressure - Data valid but too low,None - Inactive Code,P,1.00,none | none
+jvpth12.8g01,JVPTH12.8G01TestVPT003775 XML,413053,,,,9,0.81,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. This vehicle has an open crankcase; therefore 0.00042 g/hp-hr was added to every brake specific PM value: EventAveragePMValue. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. | NTE events voided by NOx Drift: 15, 56. NTE events excluded by EATS-out exhaust temp below 250C:1, 15, 16, 21-23, 27-32, 35, 39-42, 47, 52-54, 56, 59, 63-65. NTE events counted as NOx fail: 2, 4, 14, 36, 37, 48, 61."
+jvpth12.8g01,JVPTH12.8G01TestVPT0072902 XML,317077,,,,9,0.76,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. This vehicle has an open crankcase; therefore 0.00042 g/hp-hr was added to every brake specific PM value: EventAveragePMValue. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. | NTE events voided by NOx Drift: 20, 21, 32. NTE events excluded by EATS-out exhaust temp below 250C: 1, 17, 23. NTE events counted as NOx fail: 16, 29, 33."
+jvpth12.8g01,JVPTH12.8G01TestVPT209222 XML,281181,,,,P,1.00,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. This vehicle has an open crankcase; therefore 0.00042 g/hp-hr was added to every brake specific PM value: EventAveragePMValue. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. | CAN data was corrupted/dropped during inital two Ifiles(MAIN001-002). Test's analysis is performed through Ifiles 3-6(MAIN003-006). Data recording was completly dropped out and there was no emissions data recorded after Ifile6 (MAIN006)."
+jvpth12.8g01,JVPTH12.8G01TestVPT209225 XML,349010,MID128,"P016E Closed Loop Fuel Pressure Control At Limit - Pressure Too High, last active 12/07/2022/16/2017",N/A,P,1.00,"SCHEMA does not permit correct PM accuracy margin value of 0.006; the PM threshold value is correctly computed. SCHEMA does not permit correct values of 0.0 and 0.00 respectively for NOx and PM compliance margins; the correct threshold values are reported. In cases where the SCHEMA does not permit a correct entry for ""Non-Applicable"", the following convention is used: ""9.99"" for NOXAndNMHCStandardsDetails, ""9.99"" for VehiclePassRatio, and ""1"" for TotalWeightedTimeNumber. This vehicle has an open crankcase; therefore 0.00042 g/hp-hr was added to every brake specific PM value: EventAveragePMValue. PortDiagnosticDetails data is derived from SAE J1939.71. It is obtained from the OBD port as percent of reference indicated torque which is inclusive of friction. | Vehicle came back with check engine light on. Check engine light became active during the test. Details of the error code is described under Emissions Monitoring Device Details (P016E)"
