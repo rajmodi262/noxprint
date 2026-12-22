@@ -6,7 +6,8 @@ import sys
 
 import pandas as pd
 
-sys.path[:0] = ["src", "experiments"]
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
 from noxprint import features
 
 

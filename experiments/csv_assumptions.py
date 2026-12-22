@@ -1,9 +1,11 @@
 """A user's CSV may lack the cold-catalyst flag and NOx in g/s. Do simple replacements give the same answer? 2018 + 2016 trucks."""
 
-import glob, sys, time, warnings
+import glob
+import sys
+import time
 
-warnings.filterwarnings("ignore")
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, "src")

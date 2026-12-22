@@ -110,9 +110,9 @@ class Timeline(QWidget):
             p.setPen(QColor(colour))
             p.drawText(QRectF(clamp(x - wide / 2, 0, w - wide), 62, wide + 2, 20), Qt.AlignVCenter, text)
 
-        free = lambda x, room: (
-            (fault is None or abs(x - self.x(fault)) > 50 + room) and abs(x - self.x(split)) > 52 + room
-        )
+        def free(x, room):
+            return (fault is None or abs(x - self.x(fault)) > 50 + room) and abs(x - self.x(split)) > 52 + room
+
         step = next(k for k in (0.5, 1, 2, 5, 10, 1e9) if self.x(k) - self.x(0) > 60)
         for k in UI.np.arange(0, v.end, step):
             if free(self.x(k), 20):
@@ -415,7 +415,7 @@ class Window3D(UI.Window):
         if at == "engine":
             head, detail = (
                 self.trip.currentText(),
-                f"{clock(self.scene.end)} of {'your own' if own else 'real road'} data. {UI.amount_words(r)} {UI.real_words(self.trip.currentText())} {UI.peer_words(r)}".replace(
+                f"{clock(self.scene.end)} of {'your own' if own else 'real road'} data. {UI.amount_words(r)} {self.sample_note()} {UI.peer_words(r)}".replace(
                     "  ", " "
                 ),
             )
@@ -441,7 +441,10 @@ class Window3D(UI.Window):
         if self.zoom is None or abs(self.zoom - s) > 0.01:
             self.zoom = s
             self.setStyleSheet(self.style_for(s))
-        put = lambda w, x, y, wd, h: w.setGeometry(round(x * s), round(y * s), round(wd * s), round(h * s))
+
+        def put(w, x, y, wd, h):
+            return w.setGeometry(round(x * s), round(y * s), round(wd * s), round(h * s))
+
         right = wide - 24
         self.strip.zoom = s
         card = self.scene.at == "card"
@@ -483,7 +486,9 @@ class Window3D(UI.Window):
 
     @staticmethod
     def style_for(s):
-        px = lambda n: f"{max(11, round(n * s))}px"
+        def px(n):
+            return f"{max(11, round(n * s))}px"
+
         return (
             UI.Window.style_for(s)
             + f"""

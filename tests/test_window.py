@@ -40,7 +40,9 @@ def test_title_names_the_trip_and_the_result_can_be_copied(window):
 
 
 def test_a_kept_line_stays_for_the_next_engine(window):
-    names = lambda: [s.name() for s in window.line.chart().series()]
+    def names():
+        return [s.name() for s in window.line.chart().series()]
+
     window.pin()
     first = window.trip.currentText()
     window.trip.setCurrentIndex(1)
@@ -77,6 +79,8 @@ def test_the_window_can_close_while_a_folder_is_checked(window, tmp_path):
 
 
 def test_the_tone_rises_with_nox():
-    count = lambda x: int((np.diff(np.sign(x.astype(float))) != 0).sum())
+    def count(x):
+        return int((np.diff(np.sign(x.astype(float))) != 0).sum())
+
     low, high = listen.tone([1, 1], [False, False]), listen.tone([2, 2], [False, False])
     assert abs(count(high) / count(low) - 2) < 0.1 and abs(low).max() < 32767

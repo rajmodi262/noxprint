@@ -1,6 +1,6 @@
 # Limits, failures and the next trial
 
-Last changed: 20 December 2026, for version 1.3.
+The historical results below describe version 1.3. [Version 1.4 coverage and limits](VERSION_1_4.md).
 
 ## The most important limits
 
@@ -9,7 +9,7 @@ Last changed: 20 December 2026, for version 1.3.
 - **Finding works better than naming.** On real marine damage, the right fault was named in 6 of 13 and in 11 of 40 runs. Later methods look better, but on runs that had been seen ([engine tests](ENGINE_TESTS.md)).
 - **The recall test is not proof of wear.** NOx did not clearly rise with mileage. All recalled engines come from one maker. Later engines of that maker are low, which speaks against a pure maker effect.
 - **A high level is not proof of a failure.** 15% of the recordings above the limit failed the official NOx test, against 2% of those below. 4 of the 11 failed recordings were below the limit.
-- **Older engines raise more alarms.** 10 of 43 recordings from 2011 to 2015 raised one, with no known fault.
+- **Older engines raise more alarms.** The [saved comparison table](../experiments/recall_result.csv) has alerts in 7 of 38 scored comparison recordings from 2011 to 2015. Another 17 were unscored.
 - **One dead recording is inside the recall result.** Engine 147 of 2012 reads 0 ppm all day, and its maker called the test invalid. Without it, 31 of 53 engines are above the limit instead of 31 of 54. The app now refuses dead NOx, exhaust and CO2 sensors.
 - **Six training engines are probably not diesel.** They behave like gas engines and hold 17% of the training rows. The model stays frozen. They were left out when the limit was set.
 - **The trucks are not a random sample.** Their makers tested them, so badly kept ones may be missing.
@@ -64,7 +64,7 @@ Not covered, because there is no open data: a leak before the sensor, dirt on it
 | Alarm with nothing added | 4 engines, 1 to 17% of their checks | Look at load and route, then repeat the trip |
 | Drift called "less NOx removed", or the other way | 7% and 10% of flagged checks | Check the sensor before changing parts |
 | Very clean engine called "sensor stuck" | 1 of 135 trips | Compare with an earlier trip |
-| Trip not judged | 16 of 77 engines, too short or too cold | Record at least 1.5 hours of warm driving |
+| Trip not judged | 16 of 77 engines, too short or too cold | Record at least 93 continuous warm minutes |
 | Fault was there from the first minute | Not seen by the check during a trip | Look at the comparison with other engines |
 
 Two samples show failures on purpose: Engine B raises an alarm with nothing added, and drift on Engine D gets the wrong name.

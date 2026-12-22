@@ -1,6 +1,6 @@
 # Words, symbols and features
 
-Last changed: 20 December 2026, for version 1.3.
+Version 1.4. [Timing and eligibility](VERSION_1_4.md).
 
 ## From file to alarm
 
@@ -12,12 +12,14 @@ flowchart TD
     C -- no --> Y[Name the dead sensor]
     C -- yes --> D[Leave out cold driving, filter cleaning and sensor checks]
     D --> E[Five-minute windows: g of NOx per kg of CO2]
-    E --> F{At least 85 windows?}
+    E --> F{At least 89 windows?}
     F -- no --> Z[Not enough data, with the reason]
     F -- yes --> G[First half: this engine's normal]
-    F -- yes --> H[Second half: 20 features for each half hour]
+    F -- yes --> H[Second half: 20 features per eligible 30-window group]
     G --> H
-    H --> I{Score above 0.936?}
+    H --> J{Valid 34 to 45 minute group?}
+    J -- no --> Z
+    J -- yes --> I{Score above frozen threshold?}
     I -- no --> N[No unusual pattern found]
     I -- yes --> P[Alarm: name the pattern and what to check]
     E --> Q[At 250 to 300 °C: compare with 146 other engines]

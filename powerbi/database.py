@@ -1,13 +1,31 @@
-"""Fills the PostgreSQL database that the Power BI report reads. Run: python powerbi/database.py   It asks for the password of the PostgreSQL user.
+"""Fills the PostgreSQL database that the Power BI report reads. Run: python powerbi/database.py --rebuild   It asks for the password of the PostgreSQL user.
 Needs a running PostgreSQL server. PGHOST, PGPORT and PGUSER change the server and the user (localhost, 5432, postgres)."""
 
-import csv, getpass, os, re, textwrap
+import csv
+import getpass
+import os
+import re
+import textwrap
 from pathlib import Path
 import psycopg2
 from psycopg2 import sql
 
 HERE = Path(__file__).resolve().parent
 NAME = "noxprint"
+
+
+def require_rebuild():
+    """Only a deliberate rebuild may replace schemas or regenerate the reports."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Rebuild the dedicated NOxPrint database.")
+    parser.add_argument(
+        "--rebuild",
+        action="store_true",
+        required=True,
+        help="Replace the raw, clean and report schemas in noxprint, including dependent objects.",
+    )
+    parser.parse_args()
 
 
 def connect():
@@ -67,14 +85,17 @@ def safe(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace("%", "%25").replace("#", "%23").replace(" ", "\u00a0")
 
 
-ASKS = {"Ship engine": 11, "Injector": 20, "Exhaust": 8, "Faults": 15, "Truck fleet": 22, "mtu engines": 18}
+ASKS = {"Ship engine": 11, "Injector": 20, "Exhaust": 8, "Faults": 15, "Truck fleet": 22, "mtu engines": 18, "Engine queue": 23, "Group rates": 24}
 
 
 def coloured(query, wide):
     """The lines of a query, wrapped, with SQL words in blue and texts in amber."""
     blue, amber = "%23F3BF4C", "%23E8A87C"
     words = r"('[^']*')|\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|PARTITION BY|HAVING|LEFT JOIN|JOIN|USING|ON|WITH|AS|CASE|WHEN|THEN|ELSE|END|AND|OR|NOT|NULL|IS|IN|LIKE|BETWEEN|OVER|FILTER|DESC|LIMIT|UNION ALL|DISTINCT|ARRAY)\b"
-    hue = lambda m: f"\1{amber if m[1] else blue}\2{m[0]}\3"
+
+    def hue(m):
+        return f"\1{amber if m[1] else blue}\2{m[0]}\3"
+
     code = [
         safe(re.sub(words, hue, part)).replace(safe(f"\1{amber}"), f"\1{amber}").replace(safe(f"\1{blue}"), f"\1{blue}")
         for line in query.splitlines()
@@ -95,9 +116,10 @@ def large(query, answer):
         )
         best = max(best, (size, code, len(code)), key=lambda b: b[0])
     size, code, n = best
-    line = lambda i, t, c, gap=0: (
-        f"<text x='18' y='{26 + gap + 1.3 * size * i:.1f}' font-size='{size:.1f}' fill='{c}'>{t}</text>"
-    )
+
+    def line(i, t, c, gap=0):
+        return f"<text x='18' y='{26 + gap + 1.3 * size * i:.1f}' font-size='{size:.1f}' fill='{c}'>{t}</text>"
+
     down, step = 26 + 1.3 * size * (n - 0.5), 0.56 * size
 
     def cell(i, row, ink):  # one row of the answer: every column ends at the same place
@@ -122,7 +144,10 @@ def picture(query, answer):
     if len(rows) > 14:
         rows = rows[:13] + [f"and {len(rows) - 13} more rows"]
     size = min(12, 688 / (0.55 * max(map(len, rows))))
-    text = lambda y, t, c, z: f"<text x='16' y='{y}' font-size='{z:.1f}' fill='{c}'>{t}</text>"
+
+    def text(y, t, c, z):
+        return f"<text x='16' y='{y}' font-size='{z:.1f}' fill='{c}'>{t}</text>"
+
     down = 24 + 17 * len(code)
     return (
         f"<rect width='720' height='{down}' rx='6' fill='%23050b10'/>"
@@ -161,6 +186,7 @@ def report(c):
 
 
 if __name__ == "__main__":
+    require_rebuild()
     con = connect()
     with con, con.cursor() as c:  # all or nothing: a mistake leaves the old database as it was
         clean(c)
@@ -170,6 +196,7 @@ if __name__ == "__main__":
     server = f"{con.info.host}:{con.info.port}"
     con.close()
     model = HERE / "NOxPrint.SemanticModel/definition/expressions.tmdl"
-    text = re.sub(r'(expression Source = )"\w+"', r'\1"Database"', model.read_text(encoding="utf8"))
+    config = model if model.exists() else HERE / "expressions.template"
+    text = re.sub(r'(expression Source = )"\w+"', r'\1"Database"', config.read_text(encoding="utf8"))
     model.write_text(re.sub(r'(expression Server = )"[^"]+"', rf'\1"{server}"', text), encoding="utf8")
     print("The Power BI report now reads this database. Open NOxPrint.pbip and press Refresh.")

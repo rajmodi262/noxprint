@@ -21,9 +21,14 @@ def read(path):
         if head is None:
             continue
         at = {str(c).strip().lower(): i for i, c in enumerate(head)}
-        get = lambda c: (
-            pd.to_numeric(pd.Series([r[at[c]] for r in sheet[6:]]), errors="coerce") if c in at else pd.Series([np.nan])
-        )
+
+        def get(c):
+            return (
+                pd.to_numeric(pd.Series([r[at[c]] for r in sheet[6:]]), errors="coerce")
+                if c in at
+                else pd.Series([np.nan])
+            )
+
         t, p, h = get("temp_amb"), get("press_amb"), get("humidity_amb")
         p = p[(p > 15) & (p < 32)] * 33.8639  # inches of mercury to millibar
         height = 44330 * (1 - (p / 1013.25) ** 0.1903)  # standard atmosphere, so the weather adds some error

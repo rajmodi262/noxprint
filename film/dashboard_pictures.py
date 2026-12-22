@@ -1,20 +1,17 @@
 """Backgrounds for the Power BI pages, from the same 3D engine as the film. Run from the project folder: blender -b --factory-startup -P film/dashboard_pictures.py -- <folder> <percent> [names]
 Writes smoke.png, xray.png and comb.png, and spots.json with the place of each engine part in the X-ray picture (0 to 1 from the left, 0 to 1 from the bottom)."""
 
-import json, os, sys
+import json
+import sys
 from pathlib import Path
 
-src = Path("film/engine_film.py").resolve()
-exec(
-    compile(
-        src.read_text(encoding="utf8")
-        .split('if __name__ == "__main__":')[0]
-        .replace("Path(__file__)", f"Path(r'{src}')"),
-        "film",
-        "exec",
-    )
-)
+import bpy
+import numpy as np
+from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as seen
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from engine_film import CAM, LIT, ROUTE, S, aim, cam, state, swap  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1 :]
 out = Path(args[0]).resolve()

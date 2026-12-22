@@ -156,6 +156,11 @@ def convert(table, choice):
                 f"{label}: {100 * outside:.0f}% of “{col}” is outside {low} to {high} {next(iter(units))}. Check the column and its unit."
             )
         out[key] = v.where(v.between(low, high))
+    from .intelligence import CHANNELS
+
+    for key in CHANNELS:
+        if key not in FIELDS and key in table and key not in columns:
+            out[key] = pd.to_numeric(table[key],errors="coerce").replace([np.inf,-np.inf],np.nan)
     d = pd.DataFrame(out).dropna(subset=["time_s"])
     if len(d) < 2:
         raise BadCsv("No readings with a usable time were found.")

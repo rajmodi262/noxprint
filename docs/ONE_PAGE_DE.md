@@ -10,7 +10,7 @@
 
 | Test | Ergebnis |
 |---|---|
-| 61 nie zuvor gesehene Lkw-Motoren, simulierter Verlust von 5 Prozentpunkten | 57 % der Prüfungen schlagen an, mit festem Grenzwert 6 %. Ohne Fehler: 1 % |
+| 61 nie zuvor gesehene Lkw-Motoren, simulierter Verlust von 5 Prozentpunkten | 57 % der Prüfungen in Version 1.3 schlagen an, mit festem Grenzwert 6 %. Ohne Fehler: 1 % |
 | 54 Motoren aus Baureihen mit Rückruf wegen verschlissener Katalysatoren | 57 % über der Grenze, gegenüber 2 % von 41 anderen. Das beweist keinen Schaden an einem einzelnen Motor |
 | Schiffsdiesel im Prüfstand, 13 echte Fehler | 10 gefunden. Nur 6 richtig benannt: **nicht bestanden** |
 | Derselbe Motor, zwei verstopfte Einspritzdüsen | Richtiger Zylinder bei allen 9 Laststufen, kein Alarm bei 26 anderen Teilen |

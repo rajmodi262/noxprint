@@ -22,7 +22,10 @@ def tour(w, log, wait, settle, rest, picture):
 
     def speed(name):
         seen = []
-        note = lambda: seen.append(time.perf_counter())
+
+        def note():
+            return seen.append(time.perf_counter())
+
         v.frameSwapped.connect(note)
         rest(0.8)
         v.frameSwapped.disconnect(note)
@@ -116,7 +119,14 @@ def tour(w, log, wait, settle, rest, picture):
 
 
 def run(app, w, out, files):
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.iterdir()):
+        raise FileExistsError("Choose a new or empty folder for lab screenshots.")
     log = []
+
+    def save(widget, name):
+        if not widget.grab().save(str(out / name)):
+            raise OSError(f"Could not write {name}")
     solid = hasattr(w, "strip")  # the 3D window
     w.autoplay = False
     UI.REPLAY_S = 2  # shorter than for a person, so the check stays quick
@@ -132,13 +142,13 @@ def run(app, w, out, files):
         app.processEvents()
 
     def settle():
-        wait(lambda: not (w.result is None or w.busy or w.jobs or w.timer.isActive()))
+        wait(lambda: not (w.result is None or w.busy or w.jobs or w.timer.isActive()), 60)
         if solid:
             wait(lambda: w.scene.gl and not (w.scene.events or w.scene.was_busy or w.frames.isActive()))
 
     def picture(name):
         app.processEvents()
-        w.grab().save(str(out / f"{name}.png"))
+        save(w, f"{name}.png")
         log.append(f"{name}: {w.head.text()} | {w.detail.text()}")
 
     def shot(name):
@@ -220,7 +230,7 @@ def run(app, w, out, files):
     help_ = w.help_window()
     help_.show()
     app.processEvents()
-    help_.grab().save(str(out / "help.png"))
+    save(help_, "help.png")
     help_.close()
     w.details_button.click()
     for v in (200, 700, 850):
@@ -270,7 +280,7 @@ def run(app, w, out, files):
         def answer():
             d = QApplication.activeModalWidget()
             if isinstance(d, UI.CsvDialog):
-                d.grab().save(str(out / f"dialog{i}.png"))
+                save(d, f"dialog{i}.png")
                 d.use()
                 log.append(f"dialog{i}: {d.error.text() or 'accepted'}")
                 if d.error.text():

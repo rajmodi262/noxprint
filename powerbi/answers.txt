@@ -196,3 +196,19 @@ tenth  trucks  repairs  found_so_far_pct
     8     504        7              98.6
     9     505        2             100.0
    10     504        0             100.0
+
+23. Which engines have both elevated NOx and a relevant stored code?
+priority                 engine  g_per_kg
+       1  2015_BCEXH0729XAC_173    3.4591
+       2  2015_BCEXH0729XAC_185    2.9102
+       3       DCEXH0408BAP_205    1.8001
+       4  2014_BCEXH0912XAQ_170    1.5589
+       5  2014_BCEXH0912XAQ_171    1.1432
+       6  2013_ACEXH0408BAH_151    0.6295
+
+24. What share of measured engines exceeds the peer reference?
+                            test_group  measured  high   pct
+Recalled families, tested 2011 to 2015        54    31  57.4
+          Training data, 2016 and 2018        78     9  11.5
+       Sealed test data, 2019 and 2021        77     6   7.8
+   Other families, tested 2011 to 2015        41     1   2.4

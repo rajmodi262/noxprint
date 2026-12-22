@@ -3,10 +3,10 @@
   "name": "exhaust_9",
   "position": {
     "x": 226,
-    "y": 8,
+    "y": 9,
     "z": 9000,
-    "width": 1030,
-    "height": 52,
+    "width": 802,
+    "height": 49,
     "tabOrder": 9000
   },
   "visual": {
@@ -32,7 +32,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Exhaust cleaning: who notices a weak catalyst?'"
+                  "Value": "'Can we detect a loss in catalyst efficiency?'"
                 }
               }
             },
@@ -81,9 +81,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Exhaust cleaning: who notices a weak catalyst?",
+                    "value": "Can we detect a loss in catalyst efficiency?",
                     "textStyle": {
-                      "fontSize": "24pt",
+                      "fontSize": "23pt",
                       "color": "#FFFFFF",
                       "fontFamily": "Bahnschrift",
                       "fontWeight": "bold"

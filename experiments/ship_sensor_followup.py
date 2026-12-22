@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from ship_sensor_test import CYL, HOUR, ROOT, cylinders, hours
+from ship_sensor_test import CYL, ROOT, cylinders, hours
 
 TOP = 599.5  # the gauge stops at 600 C
 

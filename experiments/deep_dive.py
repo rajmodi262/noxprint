@@ -1,11 +1,15 @@
 """Facts about the recordings that the main analysis did not need but a strict analyst would ask for. Writes deep_dive.txt"""
 
-import glob, os, sys, time, warnings
+import glob
+import os
+import sys
+import time
 
-warnings.filterwarnings("ignore")
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
+from scipy import stats
 
-sys.path[:0] = ["src"]
+sys.path.insert(0, "src")
 from noxprint import method as M, coldkey as K
 
 out = []
@@ -107,7 +111,7 @@ say("trips with over 5000 ppm", {name[i]: int(n) for i, n in hi.trip.value_count
 
 
 def lagcorr(a, b, lags):
-    return pd.Series({l: np.nanmedian([d[a].corr(d[b].shift(l)) for d in D[::3]]) for l in lags})
+    return pd.Series({lag: np.nanmedian([d[a].corr(d[b].shift(lag)) for d in D[::3]]) for lag in lags})
 
 
 say("NOx with its own past, lag s", lagcorr("nox_ppm", "nox_ppm", (1, 5, 10, 30, 60, 300, 600)).round(2))
@@ -141,7 +145,7 @@ for d in D:
     e = np.flatnonzero(np.diff(np.r_[0, s.astype(int), 0]) == 1)
     n = runs(s)
     T = d.exhaust_c.to_numpy()
-    cool += [T[a] - T[a + 600] for a, l in zip(e, n) if l > 600]
+    cool += [T[a] - T[a + 600] for a, length in zip(e, n) if length > 600]
 say("exhaust fall in 10 min standing, median C", np.nanmedian(cool))
 say("number of those stops", len(cool))
 # amounts per trip
@@ -215,10 +219,10 @@ say(
 say(
     "window log ratio with its own past, lag windows",
     pd.Series(
-        {l: np.nanmedian([g.lv.autocorr(l) for _, g in J.groupby("trip")]) for l in (1, 3, 5, 10, 20, 30, 60)}
+        {lag: np.nanmedian([g.lv.autocorr(lag) for _, g in J.groupby("trip")]) for lag in (1, 3, 5, 10, 20, 30, 60)}
     ).round(2),
 )
-rho = [np.clip([g.lv.autocorr(l) for l in range(1, 40)], 0, 1) for _, g in J.groupby("trip")]
+rho = [np.clip([g.lv.autocorr(lag) for lag in range(1, 40)], 0, 1) for _, g in J.groupby("trip")]
 say(
     "independent windows per 100, median",
     np.median([100 / (1 + 2 * np.nansum(np.where(np.cumprod(r > 0.05), r, 0))) for r in rho]),
@@ -261,7 +265,7 @@ say(
     f"{d_.corr(H.eb - H.ea, method='spearman'):.2f}, {d_.corr(H.lb - H.la, method='spearman'):.2f}",
 )
 say("spread of halves, first and second", f"{H.sa.median():.2f}, {H.sb.median():.2f}")
-from scipy import stats
+
 
 say("Wilcoxon p for second half against first", stats.wilcoxon(d_).pvalue)
 g1 = m["mean"]

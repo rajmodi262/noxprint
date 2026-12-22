@@ -1,16 +1,16 @@
 # Using the app and the report
 
-Last changed: 20 December 2026, for version 1.3.
+Version 3.0 opens the [engineering studio](STUDIO_3.md). Choose **Simulation lab** from the main screen to open the earlier engine views. The classic 2.0 review queue is available with --classic. Select **Engine lab** for the views described below. [Timing, input formats and results](VERSION_1_4.md).
 
 ## The app
 
 | Place | What you can do |
 |---|---|
-| **Engine** | Choose one of five samples. Engine E has a real fault: an active catalyst code and a failed official NOx test |
+| **Engine** | Choose one of five samples. Engine E has a recorded catalyst code and a failed official NOx test. It has no within-trip alert under the stricter 1.4 checks |
 | **Exhaust** | Watch the gas pass the catalyst and the sensor draw the engine's print. A wider ridge means more NOx than usual for this engine. Red is an alarm, and red stripes mean that the sensor itself may be wrong |
 | **Mountains, Heat, Report card** | The same trip as a road, by exhaust temperature, and as a result card. "Save report" writes a web page |
 | **Ship engine** | Real temperatures of a navy ship, the engine in parts, and the tests with real damage |
-| **Details** | The exact values, the proof behind an alarm and a forecast for the next half hour |
+| **Details** | The exact values, the evidence behind an alarm and a 30-minute forecast when recent history qualifies |
 
 - **Break a part:** click the catalyst or the sensor, again for more damage. Set the size with the slider and drag the yellow flag to move the start.
 - **Hide a fault** and let someone guess. The answer also says when NOxPrint is wrong.
@@ -21,7 +21,7 @@ The print, the mountains, the towers and the alarms come from the result. The ga
 
 ## Your own files
 
-"Open" takes one CSV file or a whole folder, and you can also drop them on the window. A file needs one reading per second, about 1.5 hours of warm driving and five columns: time, NOx after the catalyst (ppm), CO2 concentration, CO2 mass flow and exhaust temperature. `example.csv`, next to the program, shows the format. Semicolons with decimal commas work, too.
+"Open" takes one CSV file or a whole folder, and you can also drop them on the window. A file needs one reading per second, at least 93 minutes of continuous warm driving and five columns: time, NOx after the catalyst (ppm), CO2 concentration, CO2 mass flow and exhaust temperature. `example.csv`, next to the program, shows the format. Semicolons with decimal commas work, too.
 
 A folder gives one table with a row for every trip. A damaged file gets a row that says why. "Highest score" shows how close a quiet trip came to the limit of 0.94. You can stop the check, and the finished rows are saved.
 
@@ -31,7 +31,7 @@ Windows can run the folder check by itself, for example every night with Task Sc
 & "C:\path\to\NOxPrint.exe" --check "C:\path\to\trips" --out "C:\path\to\table.csv"
 ```
 
-`--out` is optional. Each run adds one line for every trip to `NOxPrint log.txt` next to the table. The exit code is 0 when the table is saved and 1 when the folder or file does not exist.
+`--out` is optional. Choose an existing folder, a new CSV file, or an earlier NOxPrint table. The app refuses to replace an input or an unrelated file. Repeat folder checks skip previous results, even under a custom name. Workbook tables stay in memory. Saved reports and the scheduled log remain on disk. Crash diagnostics can be written to the system temporary folder. Each run adds one line for every trip to `NOxPrint log.txt` next to the table. The exit code is 0 when the table is saved and 1 when the folder or file does not exist.
 
 **Good to know**
 
@@ -41,6 +41,8 @@ Windows can run the folder check by itself, for example every night with Task Sc
 - When the alarms do not point clearly to one pattern, the text names a second one ([how well this works](../experiments/second_pattern.txt)).
 
 ## The Power BI report
+
+Close Power BI. From the project root, run `python powerbi/configure_files.py` after checkout or after moving the folder. This sets both reports to the included CSV files and generates a local, ignored parameter file. Open either project and refresh.
 
 There are two reports on the same data.
 
@@ -106,12 +108,14 @@ files  ->  raw tables  ->  clean tables  ->  33 views  ->  Power BI
 | `2_report.sql` | One view for each table of the report |
 | `3_questions.sql` | 22 questions with joins, window functions and common table expressions ([answers](../powerbi/answers.txt)) |
 
+**Rebuild warning.** Use a dedicated NOxPrint database. Both rebuild commands replace the raw, clean and report schemas, including dependent objects. Back up any changes first.
+
 The report opens without a database: it then reads the same views, saved as files. To let it read PostgreSQL, close Power BI and run this. It asks for your PostgreSQL password and does not store it.
 
 ```powershell
-python -X utf8 powerbi/database.py
+python -X utf8 powerbi/database.py --rebuild
 ```
 
 Then open the report and press Refresh. The first time, Power BI asks for the user (`postgres`) and the password on the tab Database. It also says that the connection is not encrypted; this is fine here, because the database is on the same computer. To go back to the files, choose Transform data, Edit parameters, and set `Source` to `Files`.
 
-The pictures, such as the NOx prints, are drawn in Python from the clean tables. After moving the project or changing data, run `python -X utf8 powerbi/build_kit.py`, which makes everything again. It also needs the database, and sets the report back to the files.
+The pictures, such as the NOx prints, are drawn in Python from the clean tables. For development only, `python -X utf8 powerbi/build_kit.py --rebuild` regenerates both reports and their definitions from local raw data. Save any manual report edits separately first. It also needs the database, and sets the report back to the files.

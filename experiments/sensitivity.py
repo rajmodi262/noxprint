@@ -1,13 +1,17 @@
 """Do the training choices matter? Seeds, tree size, early stopping, number of trucks, and random forest against the chosen model truck by truck.
 Development trucks only, engine families held out. Then two facts about the sealed trucks with the frozen model. Writes sensitivity.txt"""
 
-import json, sys, warnings
+import json
+import sys
 
-warnings.filterwarnings("ignore")
-import joblib, numpy as np, pandas as pd
+import joblib
+import numpy as np
+import pandas as pd
 
-sys.path[:0] = ["src", "experiments"]
-import ml, sealed
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
+import ml
+import sealed
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import GroupKFold
 
@@ -28,7 +32,9 @@ if __name__ == "__main__":
             P[te] = 1 - make().fit(Xs[tr], y[tr], sample_weight=W[tr]).predict_proba(Xs[te])[:, 0]
         return pd.Series(P[keep])
 
-    gb = lambda **k: lambda: ml.model().set_params(**k)
+    def gb(**k):
+        return lambda: ml.model().set_params(**k)
+
     S = (
         {"chosen, seed 0": cv(gb())}
         | {f"seed {i}": cv(gb(random_state=i)) for i in (1, 2, 3, 4)}

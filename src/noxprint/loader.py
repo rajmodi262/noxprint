@@ -8,8 +8,15 @@ import numpy as np
 import pandas as pd
 from python_calamine import CalamineWorkbook
 
-F_TO_C = lambda v: (v - 32) / 1.8
-SAME = lambda v: v
+
+def F_TO_C(v):
+    return (v - 32) / 1.8
+
+
+def SAME(v):
+    return v
+
+
 # source column (lower case) -> (our name, unit written in the file, conversion to SI)
 NUMERIC = {
     "veh_speed": ("speed_kmh", "mph", lambda v: v * 1.609344),
@@ -119,7 +126,10 @@ def read_workbook(path):
     for n in data:
         try:
             table = parse_data_sheet(wb.get_sheet_by_name(n).to_python(), n)
-            key = lambda x: re.sub(r"1\s*hz|xml|\s", "", x, flags=re.I).lower()
+
+            def key(x):
+                return re.sub(r"1\s*hz|xml|\s", "", x, flags=re.I).lower()
+
             info = next((x for x in names if "xml" in x.lower() and key(x) == key(n)), None)
             events = listed_events(wb.get_sheet_by_name(info).to_python()) if info else []
         except BadFile:

@@ -3,7 +3,8 @@ import pandas as pd
 import pytest
 
 from noxprint import analyse
-import sys, pathlib
+import sys
+import pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from test_features import trip  # noqa: E402

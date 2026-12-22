@@ -1,0 +1,33 @@
+[Warning: Not enough data: 0 usable windows, so no score is given.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('nox_score', '/MATLAB Drive/NOxPrint_Verify301/nox_score.m', 58)" style="font-weight:bold">nox_score</a> (<a href="matlab: opentoline('/MATLAB Drive/NOxPrint_Verify301/nox_score.m',58,0)">line 58</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('test_nox_score', '/MATLAB Drive/NOxPrint_Verify301/test_nox_score.m', 21)" style="font-weight:bold">test_nox_score</a> (<a href="matlab: opentoline('/MATLAB Drive/NOxPrint_Verify301/test_nox_score.m',21,0)">line 21</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('verify_studio>run_score_tests', '/MATLAB Drive/NOxPrint_Verify301/verify_studio.m', 54)" style="font-weight:bold">verify_studio>run_score_tests</a> (<a href="matlab: opentoline('/MATLAB Drive/NOxPrint_Verify301/verify_studio.m',54,0)">line 54</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('verify_studio', '/MATLAB Drive/NOxPrint_Verify301/verify_studio.m', 8)" style="font-weight:bold">verify_studio</a> (<a href="matlab: opentoline('/MATLAB Drive/NOxPrint_Verify301/verify_studio.m',8,0)">line 8</a>)] 
+[Warning: Not enough data: 0 usable windows, so no score is given.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('nox_score', '/MATLAB Drive/NOxPrint_Verify301/nox_score.m', 58)" style="font-weight:bold">nox_score</a> (<a href="matlab: opentoline('/MATLAB Drive/NOxPrint_Verify301/nox_score.m',58,0)">line 58</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('test_nox_score', '/MATLAB Drive/NOxPrint_Verify301/test_nox_score.m', 23)" style="font-weight:bold">test_nox_score</a> (<a href="matlab: opentoline('/MATLAB Drive/NOxPrint_Verify301/test_nox_score.m',23,0)">line 23</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('verify_studio>run_score_tests', '/MATLAB Drive/NOxPrint_Verify301/verify_studio.m', 54)" style="font-weight:bold">verify_studio>run_score_tests</a> (<a href="matlab: opentoline('/MATLAB Drive/NOxPrint_Verify301/verify_studio.m',54,0)">line 54</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('verify_studio', '/MATLAB Drive/NOxPrint_Verify301/verify_studio.m', 8)" style="font-weight:bold">verify_studio</a> (<a href="matlab: opentoline('/MATLAB Drive/NOxPrint_Verify301/verify_studio.m',8,0)">line 8</a>)] 
+All nox_score tests passed
+All nox_outlook tests passed
+Scenario 0, 0 / 57 flagged, No change alert
+Scenario 1, 57 / 57 flagged, less NOx removed
+Scenario 2, 57 / 57 flagged, sensor drift
+Scenario 3, 57 / 57 flagged, sensor stuck
+228 checks passed. Maximum absolute difference 2.22e-16
+Trip 1    116 checks      0 alerts    No change alert
+Trip 2    141 checks     28 alerts    less NOx removed
+Trip 3     57 checks      0 alerts    No change alert
+Trip 4     45 checks      0 alerts    No change alert
+Trip 5     82 checks      0 alerts    No change alert
+Trip 6     59 checks      0 alerts    No change alert
+PASS    26.2.0.3468271 (R2026b) Update 2    228 scenario checks + 500 sample checks    max sample error 2.22e-16
+Implementation agreement only. Field accuracy requires independent outcomes.
+                runtime: '26.2.0.3468271 (R2026b) Update 2'
+              scenarios: 4
+         fixture_checks: 228
+           sample_trips: 6
+          sample_checks: 500
+    largest_score_error: 2.2204e-16
+                 alerts: 28
+

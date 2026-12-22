@@ -1,0 +1,11 @@
+NOxPrint 1.4 retrospective reanalysis. Mean absolute log errors, equal truck weight.
+60 recent windows, target fully within the next 1800 seconds, at least 20 of 26 windows.
+Weights [0.093979, -0.242097, 0.24152, -0.023627]  Development family holdout 80% band 0.705154
+dev: 20 trucks, 944 eligible of 1108 candidate forecasts across four conditions
+test: 8 trucks, 136 eligible of 288 candidate forecasts across four conditions
+                     forecast  persistence  covered
+kind
+healthy 0             0.21020      0.20066  0.96875
+less NOx removed 10   0.07097      0.05559  1.00000
+sensor drift 10       0.17423      0.20231  1.00000
+sensor drift 30       0.22776      0.27415  1.00000

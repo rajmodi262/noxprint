@@ -85,7 +85,7 @@ I am not a lawyer, so ask one before storing customers' data.
 | A drifting NOx sensor | The sensor against a reference or a new one | Its wiring |
 | A stuck NOx sensor | Plug and wiring | The sensor |
 | The reading never changes | The sensor and its plug | Record again |
-| Not enough data | Was the drive long and warm enough? | Record 1.5 hours of warm driving |
+| Not enough data | Was the drive long and warm enough? | Record at least 93 continuous warm minutes |
 
 **Exercise, 20 minutes:** open Engine C and press "Hide a fault". Guess five times and note your score. Then open Engine B. It raises an alarm with nothing added. Say why you would not change a part.
 

@@ -1,7 +1,12 @@
 """python evaluate.py freeze | final. 'freeze' learns limits on 2018. 'final' applies them once to 2016."""
 
-import glob, json, os, sys, datetime
-import numpy as np, pandas as pd
+import glob
+import json
+import os
+import sys
+import datetime
+import numpy as np
+import pandas as pd
 
 sys.path.insert(0, "src")
 from noxprint import method as M

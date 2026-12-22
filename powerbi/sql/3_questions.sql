@@ -1,4 +1,4 @@
--- 22 questions, asked of the same clean tables and views that the Power BI report uses. database.py runs them all and writes answers.txt.
+-- 24 questions, asked of the same clean tables and views that the Power BI report uses. database.py runs them all and writes answers.txt.
 -- level = grams of NOx per kg of CO2 at 250 to 300 C. above_limit = 1 when level is over 0.5942, which 95% of the 146 engines in the 2016 to 2021 files stay under.
 
 -- 1. Do engines from recalled families let out more NOx than others tested in the same years?
@@ -85,3 +85,19 @@ SELECT fault, named, COUNT(*) AS runs FROM (SELECT DISTINCT fault, load, named F
 
 -- 22. Truck fleet: repairs found in each tenth of the list, with a running share
 SELECT tenth, COUNT(*) AS trucks, SUM(repair) AS repairs, ROUND(100.0 * SUM(SUM(repair)) OVER (ORDER BY tenth) / SUM(SUM(repair)) OVER (), 1) AS found_so_far_pct FROM trucks GROUP BY tenth ORDER BY tenth;
+
+
+-- 23. Which engines have both elevated NOx and a relevant stored code?
+WITH candidates AS (
+  SELECT DISTINCT e.engine, e.level FROM clean.engines e
+  JOIN clean.codes c ON c.engine = e.engine
+  WHERE e.above_limit = 1 AND c.part IN ('Catalyst', 'NOx sensor', 'Urea system')
+)
+SELECT ROW_NUMBER() OVER (ORDER BY level DESC, engine) AS priority,
+       engine, ROUND(level::numeric, 4) AS g_per_kg
+FROM candidates ORDER BY priority;
+
+-- 24. What share of measured engines exceeds the peer reference?
+SELECT test_group, COUNT(level) AS measured, SUM(above_limit) AS high,
+       ROUND(100.0 * SUM(above_limit) / NULLIF(COUNT(level), 0), 1) AS pct
+FROM clean.engines GROUP BY test_group ORDER BY pct DESC;

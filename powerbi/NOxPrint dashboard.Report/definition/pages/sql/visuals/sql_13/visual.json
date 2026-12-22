@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "sql_13",
   "position": {
-    "x": 418,
+    "x": 502,
     "y": 410,
     "z": 13000,
-    "width": 842,
+    "width": 758,
     "height": 290,
     "tabOrder": 13000
   },
@@ -111,7 +111,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'The SQL of the chosen page and its answer'"
+                  "Value": "'Stored query and result. Use the SQL practice window to edit and execute queries.'"
                 }
               }
             },
@@ -140,7 +140,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2C2830'"
+                      "Value": "'#1B3345'"
                     }
                   }
                 }
@@ -171,7 +171,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2C2830'"
+                      "Value": "'#1B3345'"
                     }
                   }
                 }

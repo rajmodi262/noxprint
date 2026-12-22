@@ -1,7 +1,7 @@
 """Written AFTER the marine result: does the direct filter sensor see the blocked air filter? No pass rule."""
 
 import pandas as pd
-from marine_test import BLOCK, DATA, ROOT
+from marine_test import DATA, ROOT
 
 out = []
 for path in sorted(DATA.glob("A[FC]_*/*.csv")) + sorted(DATA.glob("Turbine*/*.csv")):

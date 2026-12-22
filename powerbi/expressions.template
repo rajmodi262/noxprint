@@ -1,0 +1,15 @@
+expression Source = "Files" meta [IsParameterQuery=true, List={"Database", "Files"}, DefaultValue="Files", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 04b218a3-bceb-41ed-926c-da1eb0d36811
+
+	annotation PBI_ResultType = Text
+
+expression Server = "localhost:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4fee4261-6995-4090-9a2d-79988ce9ccea
+
+	annotation PBI_ResultType = Text
+
+expression Folder = "" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: c2ca64f3-7c10-4c34-bd02-45654c4826c8
+
+	annotation PBI_ResultType = Text
+

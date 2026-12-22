@@ -118,7 +118,11 @@ def test_the_report_shows_the_measured_numbers():
     bench = pd.read_csv(ROOT / "powerbi/data/bench.csv").groupby("fault").alarm.agg(["sum", "count"])
     assert bench.loc["Air filter blocked"].tolist() == [1, 4] and bench["sum"].sum() == 10
     trucks = pd.read_csv(ROOT / "powerbi/data/trucks.csv")
-    for share, found in ((5, 24), (20, 63), (50, 110)):  # the slider takes the first trucks, the 3D trucks the same ones
+    for share, found in (
+        (5, 24),
+        (20, 63),
+        (50, 110),
+    ):  # the slider takes the first trucks, the 3D trucks the same ones
         first = trucks.nsmallest(round(len(trucks) * share / 100), "place")
         assert first.repair.sum() == found and first.hundredth.max() == share
     log, gap = (pd.read_csv(ROOT / f"powerbi/data/{n}.csv") for n in ("ship_log", "ship_gap"))

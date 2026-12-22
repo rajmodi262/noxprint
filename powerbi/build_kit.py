@@ -1,9 +1,18 @@
-"""Builds the SQL database, the query answers, the tables and the Power BI project. Run: python powerbi/build_kit.py   Then open powerbi/NOxPrint dashboard.pbip or powerbi/NOxPrint.pbip and press Refresh."""
+"""Builds the SQL database, the query answers, the tables and the Power BI project. Run: python powerbi/build_kit.py --rebuild   Then open powerbi/NOxPrint dashboard.pbip or powerbi/NOxPrint.pbip and press Refresh."""
 
-import json, math, re, shutil, sys
+import json
+import math
+import re
+import shutil
+import sys
 from pathlib import Path
-import numpy as np, pandas as pd
-import charts, database, live, marine, dashboard
+import numpy as np
+import pandas as pd
+import charts
+import database
+import live
+import marine
+import dashboard
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent / "experiments"
@@ -33,7 +42,10 @@ def nox_print(paths, level, n=150):
     d = max((pd.read_parquet(p, columns=["nox_gs", "co2_gs", "cold"]) for p in paths), key=len)
     k = np.arange(len(d)) * n // len(d)
     d = d.groupby(k).agg(nox=("nox_gs", "sum"), co2=("co2_gs", "sum"), cold=("cold", "mean"))
-    reach = lambda v: 62 + 128 * np.clip((np.log10(np.maximum(v, 1e-9)) + 1.7) / 3.2, 0, 1)  # 0.02 to 30 g/kg
+
+    def reach(v):
+        return 62 + 128 * np.clip((np.log10(np.maximum(v, 1e-9)) + 1.7) / 3.2, 0, 1)  # 0.02 to 30 g/kg
+
     v = (1000 * d.nox / d.co2.where(d.co2 > 0)).to_numpy()
     w = {"%234a6472": "", "%2343d6e6": "", "%23ff5a3c": ""}
     for i, (x, cold) in enumerate(zip(v, d.cold)):
@@ -86,7 +98,10 @@ def extract():
     out = HERE / "raw"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir()
-    read = lambda name: pd.read_csv(EXP / f"{name}.csv", dtype=str, keep_default_na=False)
+
+    def read(name):
+        return pd.read_csv(EXP / f"{name}.csv", dtype=str, keep_default_na=False)
+
     rows, kind = [], ""
     for line in (
         (EXP / "sealed_result.txt").read_text(encoding="utf8").split("A. frozen")[1].split("B. every")[0].split("\n")
@@ -138,7 +153,10 @@ def extract():
         inventory=live_tables["inventory"].drop(columns="drawing"),
         rules=dashboard.rules(),
     )
-    save = lambda n, t: t.to_csv(out / f"{n}.csv", index=False, lineterminator="\n")
+
+    def save(n, t):
+        return t.to_csv(out / f"{n}.csv", index=False, lineterminator="\n")
+
     for n, t in raw.items():
         save(n, t)
     return save, live_tables
@@ -146,7 +164,10 @@ def extract():
 
 def draw(c, live_tables):
     """Pictures of the cleaned data, drawn in Python and joined to the views by their key."""
-    ask = lambda q: pd.DataFrame((c.execute(q), c.fetchall())[1], columns=[d.name for d in c.description])
+
+    def ask(q):
+        return pd.DataFrame((c.execute(q), c.fetchall())[1], columns=[d.name for d in c.description])
+
     e = ask('SELECT engine, test_group, level::float FROM clean.engines ORDER BY engine COLLATE "C"')
     files = ask("SELECT engine, file FROM clean.recordings ORDER BY line").groupby("engine").file.agg(list)
     prints = [nox_print([next(CACHE.glob(f"*/{f}")) for f in files[n]], v) for n, v in zip(e.engine, e.level)]
@@ -230,9 +251,10 @@ MEASURES["engines"] |= {
 
 def lamps():
     """DAX that draws 100 lamps for each method as one SVG picture. A lit lamp is one flagged check in 100."""
-    dots = lambda cond, x0: (
-        f"""CONCATENATEX(FILTER(GENERATESERIES(0, 99), [Value] {cond}), "M" & ({x0} + MOD([Value], 10) * 32) & " " & (110 + INT([Value] / 10) * 32) & "h.1", "")"""
-    )
+
+    def dots(cond, x0):
+        return f"""CONCATENATEX(FILTER(GENERATESERIES(0, 99), [Value] {cond}), "M" & ({x0} + MOD([Value], 10) * 32) & " " & (110 + INT([Value] / 10) * 32) & "h.1", "")"""
+
     body = []
     for x0, name, c in (
         (46, "NOxPrint", "%23ff5a3c"),
@@ -367,15 +389,24 @@ def model(tabs, root):
 # ---- Power BI report (PBIR) ----
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/"
 INK, RED, CYAN, AMBER, GREY, GROUND, PANEL = "#EAF2F6", "#FF5A3C", "#43D6E6", "#FFB454", "#9FB4C0", "#03070B", "#0B161E"
-lit = lambda v: {
-    "expr": {
-        "Literal": {
-            "Value": v if isinstance(v, str) else ("true" if v else "false") if isinstance(v, bool) else f"{v}D"
+
+
+def lit(v):
+    return {
+        "expr": {
+            "Literal": {
+                "Value": v if isinstance(v, str) else ("true" if v else "false") if isinstance(v, bool) else f"{v}D"
+            }
         }
     }
-}
-text = lambda v: lit("'" + v.replace("'", "''") + "'")
-colour = lambda v: {"solid": {"color": text(v)}}
+
+
+def text(v):
+    return lit("'" + v.replace("'", "''") + "'")
+
+
+def colour(v):
+    return {"solid": {"color": text(v)}}
 
 
 def field(name):
@@ -485,28 +516,37 @@ def point(table_col, value, c):
     }
 
 
-off = lambda *names: {n: [{"properties": {"show": lit(False)}}] for n in names}
-number = lambda box, measure, c, size=54: visual(
-    "card",
-    box,
-    "",
-    {"Values": [measure]},
-    {
-        "labels": [{"properties": {"fontSize": lit(size), "color": colour(c), "labelDisplayUnits": lit(1)}}],
-        **off("categoryLabels"),
-    },
-    alt=measure,
-    clear=True,
-)
-picture = lambda box, measure, alt: visual(
-    "image",
-    box,
-    objects={
-        "image": [{"properties": {"sourceType": text("imageData"), "sourceField": {"expr": field(measure)["field"]}}}],
-        "imageScaling": [{"properties": {"imageScalingType": text("Fit")}}],
-    },
-    alt=alt,
-)
+def off(*names):
+    return {n: [{"properties": {"show": lit(False)}}] for n in names}
+
+
+def number(box, measure, c, size=54):
+    return visual(
+        "card",
+        box,
+        "",
+        {"Values": [measure]},
+        {
+            "labels": [{"properties": {"fontSize": lit(size), "color": colour(c), "labelDisplayUnits": lit(1)}}],
+            **off("categoryLabels"),
+        },
+        alt=measure,
+        clear=True,
+    )
+
+
+def picture(box, measure, alt):
+    return visual(
+        "image",
+        box,
+        objects={
+            "image": [
+                {"properties": {"sourceType": text("imageData"), "sourceField": {"expr": field(measure)["field"]}}}
+            ],
+            "imageScaling": [{"properties": {"imageScalingType": text("Fit")}}],
+        },
+        alt=alt,
+    )
 
 
 HIDE = [{"properties": {"show": lit(False), "gridlineShow": lit(False), "showAxisTitle": lit(False)}}]
@@ -550,33 +590,45 @@ def grid(image=0, pad=4, size=11):
 
 def pages():
     """Name, background picture, visuals. Every page is 1280 by 720."""
-    choose = lambda box, column, alt: visual(
-        "slicer",
-        box,
-        "",
-        {"Values": [column]},
-        {
-            "data": [{"properties": {"mode": text("Basic")}}],
-            "general": [{"properties": {"orientation": lit("1D")}}],
-            "selection": [{"properties": {"singleSelect": lit(True)}}],
-            **off("header"),
-            "items": [{"properties": {"fontColor": colour(INK), "background": colour("#16252F"), "textSize": lit(11)}}],
-        },
-        alt=alt,
-        clear=True,
-    )
+
+    def choose(box, column, alt):
+        return visual(
+            "slicer",
+            box,
+            "",
+            {"Values": [column]},
+            {
+                "data": [{"properties": {"mode": text("Basic")}}],
+                "general": [{"properties": {"orientation": lit("1D")}}],
+                "selection": [{"properties": {"singleSelect": lit(True)}}],
+                **off("header"),
+                "items": [
+                    {"properties": {"fontColor": colour(INK), "background": colour("#16252F"), "textSize": lit(11)}}
+                ],
+            },
+            alt=alt,
+            clear=True,
+        )
+
     whole = (0, 0, 1280, 720)
     BLUE, ORANGE, AQUA, YELLOW, PINK, GREEN = SIX
-    lines = lambda t: {"dataPoint": [point(f"{t}.cylinder", f"Cylinder {i + 1}", c) for i, c in enumerate(SIX)]}
+
+    def lines(t):
+        return {"dataPoint": [point(f"{t}.cylinder", f"Cylinder {i + 1}", c) for i, c in enumerate(SIX)]}
+
     KINDS = [("Normal", GREY), ("Other fault", BLUE), ("One hole blocked", AMBER), ("Two holes blocked", RED)]
     kinds = {"dataPoint": [point("injector.kind", k, c) for k, c in KINDS]}
-    methods = lambda t: {
-        "dataPoint": [
-            point(f"{t}.method", k, c)
-            for k, c in (("NOxPrint", RED), ("Own normal only", AMBER), ("Fixed limit", CYAN))
-        ]
-    }
-    one = lambda c: {"dataPoint": [{"properties": {"fill": colour(c)}}], **off("legend")}
+
+    def methods(t):
+        return {
+            "dataPoint": [
+                point(f"{t}.method", k, c)
+                for k, c in (("NOxPrint", RED), ("Own normal only", AMBER), ("Fixed limit", CYAN))
+            ]
+        }
+
+    def one(c):
+        return {"dataPoint": [{"properties": {"fill": colour(c)}}], **off("legend")}
 
     def pick(x, y, w, column, name, kind="Basic"):
         """A filter with its name above it. Ctrl + click takes more than one."""
@@ -647,7 +699,10 @@ def pages():
 
     def heat(box, title, row, column, measure, back, front):
         t = measure.split(".")[0]
-        by = lambda m: {"solid": {"color": {"expr": field(f"{t}.[{m}]")["field"]}}}
+
+        def by(m):
+            return {"solid": {"color": {"expr": field(f"{t}.[{m}]")["field"]}}}
+
         return visual(
             "pivotTable",
             box,
@@ -698,21 +753,25 @@ def pages():
         """The filters of the page do not change this chart."""
         return {**v, "alone": True}
 
-    upright = lambda box, column, alt, one_only=True: visual(
-        "slicer",
-        box,
-        "",
-        {"Values": [column]},
-        {
-            "data": [{"properties": {"mode": text("Basic")}}],
-            "general": [{"properties": {"orientation": lit("0D")}}],
-            "selection": [{"properties": {"singleSelect": lit(one_only), "strictSingleSelect": lit(False)}}],
-            **off("header"),
-            "items": [{"properties": {"fontColor": colour(INK), "background": colour("#16252F"), "textSize": lit(12)}}],
-        },
-        alt=alt,
-        clear=True,
-    )
+    def upright(box, column, alt, one_only=True):
+        return visual(
+            "slicer",
+            box,
+            "",
+            {"Values": [column]},
+            {
+                "data": [{"properties": {"mode": text("Basic")}}],
+                "general": [{"properties": {"orientation": lit("0D")}}],
+                "selection": [{"properties": {"singleSelect": lit(one_only), "strictSingleSelect": lit(False)}}],
+                **off("header"),
+                "items": [
+                    {"properties": {"fontColor": colour(INK), "background": colour("#16252F"), "textSize": lit(12)}}
+                ],
+            },
+            alt=alt,
+            clear=True,
+        )
+
     yield (
         "Break it",
         "xray.png",
@@ -1279,10 +1338,13 @@ def pages():
             ),
         ],
     )
-    card = lambda x, y, m, t, c: [
-        number((x, y, 270, 84), m, c, 40),
-        words((x + 8, y + 78, 262, 60), (t, 11, INK, False)),
-    ]
+
+    def card(x, y, m, t, c):
+        return [
+            number((x, y, 270, 84), m, c, 40),
+            words((x + 8, y + 78, 262, 60), (t, 11, INK, False)),
+        ]
+
     yield (
         "Downtime",
         "ship_fleet.png",
@@ -1616,7 +1678,10 @@ def panel_filter(name, column, words):
 
 def frame(title, on):
     """What every page has at the bottom: the pages, the filters that are on, and a button to clear them."""
-    style = lambda **p: [{"properties": p}]
+
+    def style(**p):
+        return [{"properties": p}]
+
     nav = visual(
         "pageNavigator",
         (20, 666, 890, 48),
@@ -1666,10 +1731,13 @@ def report(root):
     res = root / "StaticResources/RegisteredResources"
     res.mkdir(parents=True)
     (d / "pages").mkdir(parents=True)
-    dump = lambda p, o: (
-        p.parent.mkdir(parents=True, exist_ok=True),
-        p.write_text(json.dumps(o, indent=1, ensure_ascii=False), encoding="utf8"),
-    )
+
+    def dump(p, o):
+        return (
+            p.parent.mkdir(parents=True, exist_ok=True),
+            p.write_text(json.dumps(o, indent=1, ensure_ascii=False), encoding="utf8"),
+        )
+
     dump(
         root / "definition.pbir",
         {"version": "4.0", "datasetReference": {"byPath": {"path": "../NOxPrint.SemanticModel"}}},
@@ -1795,6 +1863,7 @@ def report(root):
 
 
 if __name__ == "__main__":
+    database.require_rebuild()
     tabs, answers = fill()
     print("\n\n".join(answers))
     (HERE / "data").mkdir(exist_ok=True)

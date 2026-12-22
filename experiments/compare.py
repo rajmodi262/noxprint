@@ -1,7 +1,10 @@
 """Development comparison on the 2018 set. Trucks are the samples; the 2016 set is not touched here."""
 
-import glob, os, sys
-import numpy as np, pandas as pd
+import glob
+import os
+import sys
+import numpy as np
+import pandas as pd
 
 sys.path.insert(0, "src")
 from noxprint import method as M
@@ -14,7 +17,8 @@ def load(rule):
     T = {}
     for p in sorted(glob.glob("data/cache/2018/*.parquet")):
         d = pd.read_parquet(p, columns=["nox_gs", "co2_gs", "exhaust_c", "zero_check", "regen", "cold"])
-        ok = M.usable(d) if rule == "temp" else M.usable(d, -99) & (d.cold != 1).to_numpy()
+        # Same 250 C proxy used by the five-column CSV importer.
+        ok = M.usable(d.assign(cold=d.exhaust_c < 250)) if rule == "temp" else M.usable(d)
         w = M.windows(d, ok)
         T.setdefault(os.path.basename(p).split("__")[0], []).append(w.ratio.to_numpy())
     out = {}
@@ -26,7 +30,8 @@ def load(rule):
     return out
 
 
-lg = lambda m: np.log(m + M.OFFSET)
+def lg(m):
+    return np.log(m + M.OFFSET)
 
 
 def mad(r):

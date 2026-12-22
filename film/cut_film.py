@@ -1,7 +1,9 @@
 """Joins the Blender pictures into one film with captions and a last card.
 python film/cut_film.py <folder with 0000.png to 0647.png>"""
 
-import subprocess, sys, tempfile
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 

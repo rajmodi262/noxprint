@@ -8,7 +8,7 @@
 
 | Test | Result |
 |---|---|
-| 61 truck engines never seen before, simulated 5-point catalyst loss | 57% of half-hour checks flagged, against 6% with a fixed limit. With nothing added: 1% |
+| 61 truck engines never seen before, simulated 5-point catalyst loss | 57% of version 1.3 checks flagged, against 6% with a fixed limit. With nothing added: 1% |
 | 54 engines from families recalled for worn catalysts | 57% above the limit, against 2% of 41 others. This does not prove that one engine was bad |
 | Marine test engine with 13 real faults | 10 found, 2 of 13 normal parts raised an alarm. Only 6 named correctly: **failed** |
 | Same engine, two blocked injectors never opened before | Right cylinder at all 9 load steps, no alarm on 26 other parts |
@@ -17,6 +17,8 @@
 | 5,045 trucks with real repair records | The 5% with the highest scores have 3.4 times the average repair rate |
 
 The engine tests without NOx data test the idea, not the NOx model.
+
+[Version 1.4 results](VERSION_1_4.md) use stricter continuity checks and a revised forecast.
 
 **What a person gets.** A technician gets one sentence on what changed and what to check first. An engineer gets the charts behind it and a forecast for the next half hour. An analyst gets one table for a whole folder of trips.
 

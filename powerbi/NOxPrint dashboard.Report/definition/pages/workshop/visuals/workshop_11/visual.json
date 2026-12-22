@@ -3,10 +3,10 @@
   "name": "workshop_11",
   "position": {
     "x": 226,
-    "y": 8,
+    "y": 9,
     "z": 11000,
-    "width": 1030,
-    "height": 52,
+    "width": 802,
+    "height": 49,
     "tabOrder": 11000
   },
   "visual": {
@@ -32,7 +32,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Workshop: which of 5,045 trucks first?'"
+                  "Value": "'Which trucks should the workshop inspect first?'"
                 }
               }
             },
@@ -81,9 +81,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Workshop: which of 5,045 trucks first?",
+                    "value": "Which trucks should the workshop inspect first?",
                     "textStyle": {
-                      "fontSize": "24pt",
+                      "fontSize": "23pt",
                       "color": "#FFFFFF",
                       "fontFamily": "Bahnschrift",
                       "fontWeight": "bold"

@@ -23,7 +23,9 @@ def test_every_part_has_a_model_and_a_story():
 
 
 def test_shown_tests_match_the_saved_results_and_tell_the_fails():
-    result = lambda n: (ship.HERE.parents[1] / f"experiments/{n}.txt").read_text(encoding="utf8")
+    def result(n):
+        return (ship.HERE.parents[1] / f"experiments/{n}.txt").read_text(encoding="utf8")
+
     t = ship.DATA["tests"]
     f, s, n = t["second"]
     assert f"cylinder 3  {t['injector'][0]}/{t['injector'][1]}  PASS" in result("injector_result")

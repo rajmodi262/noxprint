@@ -1,6 +1,5 @@
 """Written AFTER the ship result: can load, copied readings or typing errors explain the cylinder change? No pass rule."""
 
-import numpy as np
 import pandas as pd
 from ship_test import CYL, ROOT, against_others, main_engine
 

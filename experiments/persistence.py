@@ -1,12 +1,10 @@
 """Does asking 'has it stayed high?' help? Both rivals get the same persistence step. 2018 development set only."""
 
-import sys
-
-sys.argv = ["x"]
-import io, contextlib
+import io
+import contextlib
 
 with contextlib.redirect_stdout(io.StringIO()):
-    from compare import *
+    from compare import FAULTS, lg, limit, load, np, pd, rng
 T = load("flag")
 names = list(T)
 FAULTS = {g: FAULTS[g] for g in ("healthy", "x2", "x3", "x5", "leak2%", "leak5%", "leak10%")}
@@ -28,7 +26,10 @@ for n, q in ((1, 0.5), (5, 0), (15, 0.5), (15, 0.25), (30, 0.5), (30, 0.25), (45
     U = {t: (a, b) for t, (a, b) in T.items() if min(len(a), len(b)) >= n + 10}
     R = {}
     for s, f in S.items():
-        g = lambda a, m: roll(f(a, m), n, q)
+
+        def g(a, m):
+            return roll(f(a, m), n, q)
+
         H = {t: g(a, b) for t, (a, b) in U.items()}
         R[s] = pd.DataFrame(
             {

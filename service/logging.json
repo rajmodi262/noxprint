@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {
+    "events": {
+      "format": "%(message)s"
+    }
+  },
+  "handlers": {
+    "audit": {
+      "class": "logging.StreamHandler",
+      "formatter": "events",
+      "stream": "ext://sys.stderr"
+    }
+  },
+  "loggers": {
+    "noxprint.audit": {
+      "level": "INFO",
+      "handlers": [
+        "audit"
+      ],
+      "propagate": false
+    },
+    "uvicorn": {
+      "level": "INFO",
+      "handlers": [
+        "audit"
+      ],
+      "propagate": false
+    }
+  }
+}

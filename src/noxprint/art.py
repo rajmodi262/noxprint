@@ -197,7 +197,10 @@ def land(p, day, roll, wide):
 
 def engine_body(p, kind):
     """Engine, catalyst and sensor. x = 0 is the tailpipe. `kind` is the fault pattern found, if any. The engine picture comes from film/engine_film.py."""
-    glow = lambda x, y, r: disc(p, x, y, r, rad(x, y, r, rgba(255, 74, 43, 0.75), rgba(255, 74, 43, 0)))
+
+    def glow(x, y, r):
+        return disc(p, x, y, r, rad(x, y, r, rgba(255, 74, 43, 0.75), rgba(255, 74, 43, 0)))
+
     fill(p, rgba(8, 10, 24, 0.4))
     p.drawEllipse(QPointF(300, GROUND + 6), 190, 9)
     box(p, 204, 556, 272, 12, 3, "#232c38")

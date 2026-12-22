@@ -1,6 +1,6 @@
 # Method
 
-Last changed: 20 December 2026, for version 1.3. Words, symbols and features are explained in [the reference](REFERENCE.md).
+Original 1.3 benchmark. [Current 1.4 evaluation](VERSION_1_4.md). Words, symbols and features are explained in [the reference](REFERENCE.md).
 
 **Question.** Can one tailpipe NOx sensor show that an engine's emission control has changed, and tell a catalyst change from a sensor fault, better than one fixed limit for all engines?
 
@@ -27,12 +27,12 @@ For each five-minute window, moved one minute at a time: `ratio = grams of NOx �
 | Setting | Value | Reason |
 |---|---|---|
 | Window | 5 min | Long enough to pass over gear changes and hills |
-| Look back | 30 windows, about 34 min | Best balance in `experiments/persistence.py` |
-| Least data | 85 windows | 40 to learn, 40 to check, 5 skipped between them |
+| Look back | 30 usable windows, at least 34 min | Best balance in `experiments/persistence.py` |
+| Least data | 89 windows | At the minimum, 44 to learn, 40 to check and 5 skipped between them |
 
 **Cold-Start Key.** A cold catalyst removes little NOx, so cold driving stands in for the missing sensor before the catalyst: `efficiency = 1 − ratio at 250 to 400 °C ÷ ratio at 100 to 175 °C`. This assumes that the engine makes the same NOx per CO2 hot and cold, which is only roughly true.
 
-**Model.** Twenty features describe each half hour. A `HistGradientBoostingClassifier` (150 rounds, learning rate 0.06, 12 leaves, L2 = 5) judges them. Each truck and fault type has the same total weight.
+**Model.** Twenty features describe each group of 30 usable windows. A `HistGradientBoostingClassifier` (150 rounds, learning rate 0.06, 12 leaves, L2 = 5) judges them. Each truck and fault type has the same total weight.
 
 **Training faults.** Less NOx removed (1.5 to 15 points), sensor drift (5 to 60 ppm per hour) and a stuck sensor. All readings are then rounded to 1 ppm, with or without a fault.
 
@@ -57,6 +57,8 @@ Five seeds gave 49 to 51%, and tree size changed little. More trucks helped most
 
 ## Results on 61 sealed engines
 
+The table uses the frozen operating thresholds. The first two pass rules in the original script instead compare methods after matching their unchanged flag rates to 5% on this group. This second comparison uses information from the evaluation group. With frozen thresholds the five-point gain over the fixed limit was 51 percentage points, with a reported 95% interval of 40 to 62 points.
+
 Ranges come from drawing engines again 5,000 times (`experiments/more_results.txt`).
 
 | Fault added | Checks flagged | 95% range | ROC AUC | Engines with any alarm |
@@ -77,6 +79,8 @@ Ranges come from drawing engines again 5,000 times (`experiments/more_results.tx
 
 ## Comparing engines with each other
 
+[Recall study follow-up and trip counts](RECALL_NOTES.md)
+
 The app also takes the NOx per CO2 at 250 to 300 °C. The limit of 0.5942 g/kg is the 95% point of 146 diesel engines. It was tested on 115 recordings of 2011 to 2015, with [rules written first](RECALL_TEST_RULE.md):
 
 | Rule | Result | |
@@ -86,6 +90,8 @@ The app also takes the NOx per CO2 at 250 to 300 °C. The limit of 0.5942 g/kg i
 | NOx rises with mileage in recalled families | Rank correlation 0.08, range -0.19 to 0.35 | **Fail** |
 
 ## Forecast
+
+**Historical protocol.** This section describes version 1.3. Adjacent five-minute windows could share raw readings across the forecast boundary and the elapsed horizon could vary. The 1.4 evaluation requires every target window to lie fully inside the next 30 elapsed minutes. See [the new results](VERSION_1_4.md#forecast).
 
 The middle level of the next half hour, checked on 47 sealed engines (`experiments/forecast.txt`). Error in log units, 0.10 is about 10%:
 

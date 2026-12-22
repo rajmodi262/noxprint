@@ -3,20 +3,34 @@ blender -b -P film/engine_film.py -- <folder> <first> <last> <step> <percent>   
 
 Everything follows from the time t, so any picture can be made alone. It illustrates how the engine and the catalyst work. It shows no measured data."""
 
-import math, sys
+import math
+import sys
 from pathlib import Path
-import bpy, numpy as np
+import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
-HERE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(HERE / "plan"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "film"))
 import build_engine as E
+
+HERE = Path(__file__).resolve().parents[1]
 
 E.FINE = 3
 FPS, A, B, C, D = 24, 7.0, 13.0, 20.0, 27.0  # ends of the four scenes: assembly, pistons, exhaust, catalyst
-sm = lambda x, a=0.0, b=1.0: (lambda q: q * q * q * (q * (6 * q - 15) + 10))(min(1, max(0, (x - a) / (b - a))))
-mix = lambda a, b, k: np.asarray(a, float) * (1 - k) + np.asarray(b, float) * k
-swap = lambda p: np.stack([p[..., 0], -p[..., 2], p[..., 1]], -1)  # our y is up, Blender's z is up
+
+
+def sm(x, a=0.0, b=1.0):
+    return (lambda q: q * q * q * (q * (6 * q - 15) + 10))(min(1, max(0, (x - a) / (b - a))))
+
+
+def mix(a, b, k):
+    return np.asarray(a, float) * (1 - k) + np.asarray(b, float) * k
+
+
+def swap(p):
+    return np.stack([p[..., 0], -p[..., 2], p[..., 1]], -1)  # our y is up, Blender's z is up
+
+
 S = bpy.context.scene
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)  # Blender starts with a cube, a lamp and a camera
@@ -26,7 +40,7 @@ for o in list(bpy.data.objects):
 def material(name, colour, metal, rough, coat=0.0, glow=0.0, bump=0.0, cuts=True):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    n, l = m.node_tree.nodes, m.node_tree.links
+    n, links = m.node_tree.nodes, m.node_tree.links
     b = n["Principled BSDF"]
     b.inputs["Base Color"].default_value = (*colour, 1)
     b.inputs["Metallic"].default_value = metal
@@ -43,8 +57,8 @@ def material(name, colour, metal, rough, coat=0.0, glow=0.0, bump=0.0, cuts=True
         u = n.new("ShaderNodeBump")
         u.inputs["Strength"].default_value = bump
         u.inputs["Distance"].default_value = 0.01
-        l.new(t.outputs["Fac"], u.inputs["Height"])
-        l.new(u.outputs["Normal"], b.inputs["Normal"])
+        links.new(t.outputs["Fac"], u.inputs["Height"])
+        links.new(u.outputs["Normal"], b.inputs["Normal"])
     if not cuts:
         return m
     cut = n.new("ShaderNodeMixShader")
@@ -64,17 +78,17 @@ def material(name, colour, metal, rough, coat=0.0, glow=0.0, bump=0.0, cuts=True
     on = n.new("ShaderNodeMath")
     on.operation = "MULTIPLY"
     on.inputs[1].default_value = 14
-    l.new(pos.outputs["Position"], xyz.inputs[0])
-    l.new(xyz.outputs["X"], less.inputs[0])
-    l.new(xyz.outputs["X"], edge.inputs[0])
-    l.new(edge.outputs[0], on.inputs[0])
-    l.new(on.outputs[0], ring.inputs["Strength"])
-    l.new(b.outputs[0], add.inputs[0])
-    l.new(ring.outputs[0], add.inputs[1])
-    l.new(less.outputs[0], cut.inputs[0])
-    l.new(add.outputs[0], cut.inputs[1])
-    l.new(gone.outputs[0], cut.inputs[2])
-    l.new(cut.outputs[0], n["Material Output"].inputs["Surface"])
+    links.new(pos.outputs["Position"], xyz.inputs[0])
+    links.new(xyz.outputs["X"], less.inputs[0])
+    links.new(xyz.outputs["X"], edge.inputs[0])
+    links.new(edge.outputs[0], on.inputs[0])
+    links.new(on.outputs[0], ring.inputs["Strength"])
+    links.new(b.outputs[0], add.inputs[0])
+    links.new(ring.outputs[0], add.inputs[1])
+    links.new(less.outputs[0], cut.inputs[0])
+    links.new(add.outputs[0], cut.inputs[1])
+    links.new(gone.outputs[0], cut.inputs[2])
+    links.new(cut.outputs[0], n["Material Output"].inputs["Surface"])
     CUTS.append((less.inputs[1], edge.inputs[1]))
     return m
 
@@ -83,7 +97,7 @@ def light(name, colour, strength, rim=False, attribute=False):
     """Glowing material. With `rim` only the edges glow, like glass in an X-ray."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    n, l = m.node_tree.nodes, m.node_tree.links
+    n, links = m.node_tree.nodes, m.node_tree.links
     n.remove(n["Principled BSDF"])
     e = n.new("ShaderNodeEmission")
     e.inputs["Color"].default_value = (*colour, 1)
@@ -92,24 +106,24 @@ def light(name, colour, strength, rim=False, attribute=False):
     if attribute:
         a = n.new("ShaderNodeAttribute")
         a.attribute_name = "glow"
-        l.new(a.outputs["Color"], e.inputs["Color"])
+        links.new(a.outputs["Color"], e.inputs["Color"])
     if rim:
         w = n.new("ShaderNodeLayerWeight")
         w.inputs["Blend"].default_value = 0.35
         q = n.new("ShaderNodeMath")
         q.operation = "MULTIPLY"
         q.inputs[1].default_value = strength
-        l.new(w.outputs["Facing"], q.inputs[0])
+        links.new(w.outputs["Facing"], q.inputs[0])
         t = n.new("ShaderNodeBsdfTransparent")
         s = n.new("ShaderNodeAddShader")
-        l.new(q.outputs[0], e.inputs["Strength"])
-        l.new(e.outputs[0], s.inputs[0])
-        l.new(t.outputs[0], s.inputs[1])
-        l.new(s.outputs[0], out.inputs["Surface"])
+        links.new(q.outputs[0], e.inputs["Strength"])
+        links.new(e.outputs[0], s.inputs[0])
+        links.new(t.outputs[0], s.inputs[1])
+        links.new(s.outputs[0], out.inputs["Surface"])
         m.surface_render_method = "BLENDED"
         GHOST.append(q.inputs[1])
     else:
-        l.new(e.outputs[0], out.inputs["Surface"])
+        links.new(e.outputs[0], out.inputs["Surface"])
     return m
 
 
@@ -135,17 +149,17 @@ XRAY, GAS, CELL = (
 )
 FIRE = light("fire", (1, 0.26, 0.03), 9)
 t = CELL.node_tree
-n, l = t.nodes, t.links
+n, links = t.nodes, t.links
 e = next(x for x in n if x.type == "EMISSION")
 a = next(x for x in n if x.type == "ATTRIBUTE")
 b = n.new("ShaderNodeBsdfPrincipled")
 q = n.new("ShaderNodeAddShader")
 e.inputs["Strength"].default_value = 0.9
 b.inputs["Roughness"].default_value = 0.45
-l.new(a.outputs["Color"], b.inputs["Base Color"])
-l.new(b.outputs[0], q.inputs[0])
-l.new(e.outputs[0], q.inputs[1])
-l.new(q.outputs[0], n["Material Output"].inputs["Surface"])
+links.new(a.outputs["Color"], b.inputs["Base Color"])
+links.new(b.outputs[0], q.inputs[0])
+links.new(e.outputs[0], q.inputs[1])
+links.new(q.outputs[0], n["Material Output"].inputs["Surface"])
 
 
 def thing(name, v, mats=None, parent=None):
@@ -462,7 +476,6 @@ def state(t):
     # the moving parts
     turn = 0 if t < 5.6 else (t - 5.6) ** 2 * 2.2 if t < 8 else 12.7 + (t - 8) * 10.5
     enter = 1 - sm(t, 0.4, 3.4) if s == 0 else 0
-    show = s in (1, 3) or enter > 0 or t < A
     for o, (x, y, z), k in TURNING:
         put(o, x + enter * 2.4, y, z, turn * k)
         o.hide_render = s == 2

@@ -1,11 +1,12 @@
 """Is the model reading the fault, or the way the fault was added? Fit with suspicious features removed."""
 
-import sys, warnings
+import sys
 
-warnings.filterwarnings("ignore")
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 
-sys.path[:0] = ["src", "experiments"]
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
 import ml
 from noxprint import features as X
 from sklearn.model_selection import GroupKFold

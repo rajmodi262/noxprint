@@ -327,7 +327,10 @@ class Scene(QWidget, TripView):
         p.translate(0, 150 - MID)
         hit = self.hit & (mode != "secret")
         tail = self.tail
-        place = lambda h: tail - (self.end - h) * (tail - LEFT) / self.end
+
+        def place(h):
+            return tail - (self.end - h) * (tail - LEFT) / self.end
+
         for hot, keep in ((False, ~hit), (True, hit)):
             for i in pieces(self.hours, keep):
                 x, w = place(self.hours[i]), half_width(self.times[i], self.big)
@@ -449,7 +452,10 @@ class Scene(QWidget, TripView):
         p.drawPath(edge)
         v, x, y, r = self.reading() if self.r else None, wide - 150, 744, 84
         top = max(64, 4 ** math.ceil(math.log2(max(getattr(self, "big", 1), 1)) / 2))
-        turn = lambda v: 180 * max(0, min(1, (math.log2(max(v, 1e-6)) + 2) / (math.log2(top) + 2)))
+
+        def turn(v):
+            return 180 * max(0, min(1, (math.log2(max(v, 1e-6)) + 2) / (math.log2(top) + 2)))
+
         arc = QRectF(x - r, y - r, 2 * r, 2 * r)
 
         def ring(a, b, colour):

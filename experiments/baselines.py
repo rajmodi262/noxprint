@@ -1,12 +1,15 @@
 """Is the chosen model worth it? Other models on the same held-out engine families, development years only. Writes baselines.txt"""
 
-import sys, time, warnings
+import sys
+import time
 
-warnings.filterwarnings("ignore")
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 
-sys.path[:0] = ["src", "experiments"]
-import ml, sealed
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
+import ml
+import sealed
 from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler

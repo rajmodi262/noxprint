@@ -1,12 +1,16 @@
 """More questions to the sealed result: single trucks, time, limits, agreement between methods. Uses the frozen model and changes nothing. Writes sealed_details.txt"""
 
-import glob, json, os, sys, warnings
+import glob
+import json
+import os
+import sys
 
-warnings.filterwarnings("ignore")
-import joblib, numpy as np, pandas as pd
+import joblib
+import numpy as np
+import pandas as pd
 from scipy import stats
 
-sys.path[:0] = ["src"]
+sys.path.insert(0, "src")
 from noxprint import analyse, features as X, method as M
 
 out = []

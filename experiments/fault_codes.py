@@ -1,6 +1,6 @@
 """Every stored fault code about the catalyst, the NOx sensors or the AdBlue system, from the info sheets of all EPA workbooks. Writes fault_codes.csv"""
 
-import re, sys
+import re
 from multiprocessing import Pool
 from pathlib import Path
 import pandas as pd
@@ -21,7 +21,10 @@ def one(path):
             for r in rows:
                 if len(r) > 1 and str(r[0]).strip() and str(r[1]).strip():
                     m.setdefault(re.sub(r"\s", "", str(r[0])), []).append(str(r[1]).strip())
-            g = lambda k: " | ".join(m.get(k, []))
+
+            def g(k):
+                return " | ".join(m.get(k, []))
+
             out.append(
                 dict(
                     file=path.stem,
@@ -47,9 +50,10 @@ if __name__ == "__main__":
     t.sort_values(["file", "sheet"]).to_csv("experiments/fault_codes.csv", index=False)
     print(len(f), "files", len(t), "sheets; failed:", list(t[t.sheet == "FAILED"].file))
     h = t[t.text.fillna("").str.contains(WORDS)]
-    parts = lambda x: " || ".join(
-        q.strip()[:200] for q in re.split(r"[|;\n]|[.] (?=[0-9])", str(x)) if WORDS.search(q)
-    )[:900]
+
+    def parts(x):
+        return " || ".join(q.strip()[:200] for q in re.split(r"[|;\n]|[.] (?=[0-9])", str(x)) if WORDS.search(q))[:900]
+
     for _, r in h.iterrows():
         print(
             f"## {r.file} / {r.sheet} / {r.miles} miles / {r.passed} / NOx pass ratio {r.nox_pass_ratio}",

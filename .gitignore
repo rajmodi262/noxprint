@@ -9,6 +9,12 @@ __pycache__/
 *.pbix
 **/.pbi/
 # Study PDFs and the film are large and not code.
-private/interview_module/*.pdf
 film/*.mp4
 film/*.blend1
+
+# Local working material and machine-specific Power BI parameters.
+/private/
+/powerbi/NOxPrint.SemanticModel/definition/expressions.tmdl
+NOxPrint results*.csv
+NOxPrint log.txt
+NOxPrint error.txt

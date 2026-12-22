@@ -2,10 +2,8 @@
 app keeps its frozen model, so none of this is a result of NOxPrint. Writes next_model.txt"""
 
 import sys
-import warnings
 from concurrent.futures import ProcessPoolExecutor
 
-warnings.filterwarnings("ignore")
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
@@ -17,7 +15,8 @@ from sklearn.model_selection import GroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-sys.path[:0] = ["src", "experiments"]
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
 import json
 
 from ml import model, weights
@@ -91,9 +90,10 @@ def size_fold(k):
         max_iter=150, learning_rate=0.06, max_leaf_nodes=12, min_samples_leaf=60, random_state=0
     )
     m.fit(L[USED].iloc[fit], L["size"].iloc[fit])
-    by = lambda i: (
-        L.iloc[i].assign(said=m.predict(L[USED].iloc[i])).groupby(["truck", "size"]).said.median().reset_index()
-    )
+
+    def by(i):
+        return L.iloc[i].assign(said=m.predict(L[USED].iloc[i])).groupby(["truck", "size"]).said.median().reset_index()
+
     a, b = by(hold), by(te)
     b["half"] = np.quantile(abs(a.said - a["size"]), 0.9)
     return b

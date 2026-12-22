@@ -19,13 +19,11 @@ NAME, BUDGET, RAYS = sys.argv[-1], 120_000, 40
 INNER = set()  # parts that only show through glass or cut walls, so nothing around them may darken them
 
 
-def borrow(file):
-    src = Path(f"film/{file}").resolve()
-    code = src.read_text(encoding="utf8").split('if __name__ == "__main__":')[0].replace("__file__", f"r'{src}'")
-    exec(compile(code, file, "exec"), globals())
+# Blender's command-line script folder is not always on sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ship_engine import CRANK_Z, DRIVE, HIDDEN, M, OB, PARTS, ROD, THROW  # noqa: E402
+from inside_parts import HOLES, MACHINES, valve_train  # noqa: E402
 
-
-borrow("ship_engine.py")
 if NAME == "ship":
     parts = {"filter": "filter", "turbo": "turbine", "cooler": "cooler", "sea_pump": "pump", "water_pump": "pump"}
     parts |= {f"head{i}": f"head{i}" for i in range(1, 7)} | {k: "case" for k in ("bed", "sump", "block", "doors")}
@@ -35,7 +33,6 @@ if NAME == "ship":
         OB[k].location = at
     things = [(o, parts.get(k, "body")) for k, o in OB.items() if k not in ("liner", *HIDDEN, *DRIVE)]
     PARTS.clear()
-    borrow("inside_parts.py")
     valve_train()
     INNER = {"crank", "piston", "rod", *PARTS}
     things += [(o, k) for k, v in PARTS.items() for o in v]
@@ -52,7 +49,6 @@ else:
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     PARTS.clear()
-    borrow("inside_parts.py")
     make, HUB = MACHINES[NAME]
     make()
     if NAME == "injector":
@@ -62,7 +58,12 @@ for o, _ in things:
     o.data.shade_smooth()
     o.data.set_sharp_from_angle(angle=math.radians(32))
 bpy.context.view_layer.update()
-size = lambda o: len(o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().loop_triangles)
+
+
+def size(o):
+    return len(o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().loop_triangles)
+
+
 total = sum(size(o) for o, _ in things)
 for o, _ in things:
     if total > BUDGET and size(o) > 300:
@@ -130,7 +131,12 @@ for i, (p, n) in enumerate(zip(at, nor)):
 order = np.argsort(part, kind="stable")
 tri, part = tri[order], part[order]
 names, first, count = np.unique(part, return_index=True, return_counts=True)
-pack = lambda a: base64.b64encode(gzip.compress(a.tobytes(), 9, mtime=0)).decode()
+
+
+def pack(a):
+    return base64.b64encode(gzip.compress(a.tobytes(), 9, mtime=0)).decode()
+
+
 v = np.zeros(len(one), [("p", "<u2", 3), ("ao", "<u2"), ("n", "i1", 4)])
 v["p"], v["n"][:, :3], v["n"][:, 3], v["ao"] = one[:, :3], one[:, 3:6], one[:, 7], np.round(open_sky * 65535)
 out = {

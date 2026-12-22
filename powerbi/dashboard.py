@@ -55,7 +55,10 @@ def rules():
 
 # ---- measures ----
 SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {} {}' font-family='" + FONT + "'>"
-safe = lambda dax: f'SUBSTITUTE({dax}, "%", "%25")'
+
+
+def safe(dax):
+    return f'SUBSTITUTE({dax}, "%", "%25")'
 
 
 def number(title, shown, note):
@@ -75,14 +78,25 @@ def sentence(dax):
 EACH = 'ADDCOLUMNS(FILTER(VALUES(cylinders[no]), NOT ISBLANK([Gap])), "g", [Gap])'
 HOLES = 'VAR k = SELECTEDVALUE(injector[kind], "Two holes blocked") '
 PROBLEM = 'VAR f = SELECTEDVALUE(detection[fault], "Catalyst loses 5 points") '
-flagged = lambda method: f'CALCULATE(MAX(detection[flagged_pct]), REMOVEFILTERS(detection), detection[method] = "{method}", detection[fault] = f)'  # fmt: skip
-found_by = lambda method: (
-    PROBLEM + "RETURN " + number(method, f'{flagged(method)} & " of 100"', '"checks raise an alarm"')
-)
+
+
+def flagged(method):
+    return f'CALCULATE(MAX(detection[flagged_pct]), REMOVEFILTERS(detection), detection[method] = "{method}", detection[fault] = f)'  # fmt: skip
+
+
+def found_by(method):
+    return PROBLEM + "RETURN " + number(method, f'{flagged(method)} & " of 100"', '"checks raise an alarm"')
+
+
 METHODS = {"NOxPrint": HOT, "Own normal only": GREY, "Fixed limit": COLD}
 BENCH = "VAR n = COUNTROWS(bench) RETURN "
 SHARE = "VAR share = SELECTEDVALUE(shares[share], 5) "
-first = lambda dax: f"VAR pick = TOPN(ROUND(COUNTROWS(trucks) * share / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) VAR hit = SUMX(pick, trucks[repair]) RETURN {dax}"  # fmt: skip
+
+
+def first(dax):
+    return f"VAR pick = TOPN(ROUND(COUNTROWS(trucks) * share / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) VAR hit = SUMX(pick, trucks[repair]) RETURN {dax}"  # fmt: skip
+
+
 MEASURES = {
     "ship_log": {
         "Gap": ("MEDIAN(ship_log[gap_c])", "+0;\u22120;0"),
@@ -157,7 +171,7 @@ MEASURES = {
         "Finding SQL": (sentence('VAR n = COUNTROWS(sql_steps) RETURN IF(n = 1, MAX(sql_steps[data]) & ": " & FORMAT(SUM(sql_steps[rows_in]), "#,0") & " rows in, " & FORMAT(SUM(sql_steps[rows_out]), "#,0") & " rows out. " & MAX(sql_steps[why]) & ".", "PostgreSQL cleans the raw files. No row disappears without a written reason.")'), ""),
     },
     "asks": {
-        "Answer": (f'"{SVG.format(848, 290)}" & CALCULATE(MAX(asks[picture]), asks[page] = SELECTEDVALUE(asks[page], "Ship engine")) & "</svg>"', ""),
+        "Answer": (f'"{SVG.format(848, 290)}" & CALCULATE(MAX(asks[picture]), asks[page] = SELECTEDVALUE(asks[page], "Engine queue")) & "</svg>"', ""),
     },
     "rules": {
         "Rules passed": ("SUM(rules[passed]) + 0", "0"),
@@ -183,7 +197,10 @@ def visual_3d(kit, root):
     code = (HERE / "visual/engine3d.js").read_text(encoding="utf8")
     about = dict(name="engine3d", displayName="Engine in 3D", guid=GUID, visualClassName="Scene", version="1.0.0.0", description="Live 3D scenes of NOxPrint", supportUrl="", gitHubUrl="")  # fmt: skip
     who, file = {"name": "Raj Modi", "email": ""}, f"{GUID}.pbiviz.json"
-    kind = lambda name: {"type": {name: True}}
+
+    def kind(name):
+        return {"type": {name: True}}
+
     able = {
         "dataRoles": [
             {"displayName": "Rows", "name": "rows", "kind": "GroupingOrMeasure"},
@@ -223,8 +240,13 @@ def visual_3d(kit, root):
 
 def report(kit, root):
     lit, text, colour, visual, picture = kit.lit, kit.text, kit.colour, kit.visual, kit.picture
-    style = lambda **p: [{"properties": p}]
-    state = lambda name, **p: {"properties": p, "selector": {"id": name}}
+
+    def style(**p):
+        return [{"properties": p}]
+
+    def state(name, **p):
+        return {"properties": p, "selector": {"id": name}}
+
     d, res = root / "definition", root / "StaticResources/RegisteredResources"
     res.mkdir(parents=True)
 
@@ -452,7 +474,10 @@ def report(kit, root):
 
     def coloured(v, value, back, ink, pad=6):
         """A table without lines whose cells take their colour from a measure."""
-        by = lambda m: {"solid": {"color": {"expr": kit.field(m)["field"]}}}
+
+        def by(m):
+            return {"solid": {"color": {"expr": kit.field(m)["field"]}}}
+
         plain = dict(fontFamily=text(FONT), fontColor=colour(INK), backColor=colour(CARD))
         lines = {f"grid{k}{w}": x for k in ("Vertical", "Horizontal") for w, x in (("", lit(True)), ("Color", colour(CARD)), ("Weight", lit(3)))}  # fmt: skip
         v["visual"]["objects"] = {
@@ -488,11 +513,16 @@ def report(kit, root):
         bar = visual("shape", (212, 22, 5, 60), objects={"shape": style(tileShape=text("rectangle")), "fill": [{"properties": {"show": lit(True)}}, state("default", fillColor=colour(GOLD), transparency=lit(0))], "outline": style(show=lit(False))}, alt="Gold mark", clear=True)  # fmt: skip
         return [stage, copy.deepcopy(rail), name, copy.deepcopy(nav), *out, copy.deepcopy(reset), box, bar, words((226, 8, 1030, 52), title, 24, INK, True), finding, *keys, *large]  # fmt: skip
 
-    high = lambda h: (16, 0, 168, h)
-    of = lambda t, *names: [f"{t}.[Card {n}]" for n in names]
+    def high(h):
+        return (16, 0, 168, h)
+
+    def of(t, *names):
+        return [f"{t}.[Card {n}]" for n in names]
 
     # ---- 1 ship engine
-    point = lambda n, c: {"properties": {"fill": colour(c)}, "selector": {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": kit.field("cylinders.no")["field"], "Right": {"Literal": {"Value": f"{n}L"}}}}}]}}  # fmt: skip
+    def point(n, c):
+        return {"properties": {"fill": colour(c)}, "selector": {"data": [{"scopeId": {"Comparison": {"ComparisonKind": 0, "Left": kit.field("cylinders.no")["field"], "Right": {"Literal": {"Value": f"{n}L"}}}}}]}}  # fmt: skip
+
     shades = [(1, HOT), (2, GOLD), (3, LILAC), (4, COLD), (5, GREY), (6, GOOD)]
     line = chart(
         "lineChart", TOP, "Month by month, \u00b0C against the other five", {"Category": ["months.month"], "Y": ["ship_log.[Gap]"], "Series": ["cylinders.no"]},
@@ -626,7 +656,7 @@ def report(kit, root):
     )  # fmt: skip
 
     # ---- 7 SQL
-    which = buttons((224, 424, 184, 284), "asks.page", 1, 6, "Page whose SQL is shown", True, "Ship engine")
+    which = buttons((224, 424, 184, 284), "asks.page", 1, 8, "Page whose SQL is shown", True, "Engine queue")
     answer = card(
         picture((418, 410, 842, 290), "asks.[Answer]", "The SQL of the chosen page and its answer"), back=CHARCOAL
     )
@@ -661,7 +691,10 @@ def report(kit, root):
         n = re.sub(r"\W", "_", title.lower())
         filters = [v for v in items if v["visual"]["visualType"] in ("advancedSlicerVisual", "slicer")]
         back = style(color=colour(GROUND), transparency=lit(0))
-        away = lambda a, b: (a not in filters and b in filters) or (a in filters and b in whole and a["position"]["y"] < 400)  # fmt: skip
+
+        def away(a, b):
+            return (a not in filters and b in filters) or (a in filters and b in whole and a["position"]["y"] < 400)  # fmt: skip
+
         dump(
             d / f"pages/{n}/page.json",
             {
@@ -697,3 +730,6 @@ def report(kit, root):
         d / "pages/pages.json",
         {"$schema": kit.SCHEMA + "pagesMetadata/1.0.0/schema.json", "pageOrder": names, "activePageName": names[0]},
     )
+
+    from presentation import skin
+    skin(root)

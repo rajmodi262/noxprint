@@ -1,12 +1,14 @@
 """Looks made AFTER the recall test, so they explain it but prove nothing new. Writes recall_followup.txt"""
 
-import glob, re, sys
+import glob
+import re
+import sys
 from multiprocessing import Pool
 from pathlib import Path
-import numpy as np, pandas as pd
+import pandas as pd
 
 sys.path.insert(0, "experiments")
-from recall_test import auc, level, RECALLED
+from recall_test import auc, level
 
 if __name__ == "__main__":
     f = [

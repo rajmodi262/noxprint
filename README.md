@@ -1,15 +1,29 @@
 <h1 align="center">NOxPrint</h1>
 
+**NOxPrint 3.0.1** is an offline Windows studio for reviewing diesel exhaust recordings. Engineers can inspect the signal behind an alert, compare matched operating periods on the same engine, test the forecast against subsequent measurements and hand a traceable case to the next shift.
+
+[Pilot toolkit and recovery](docs/PILOT.md) · [Studio guide](docs/STUDIO_3.md) · [Product and pilot plan](docs/RELEASE_3_PLAN.md) · [Walkthrough](docs/START-HERE.html) · [Blender film](film/NOxPrint-3.0.mp4) · [Editable assembly](film/NOxPrint-Assembly.blend) · [MATLAB verification](matlab/README.md)
+
+![NOxPrint 3.0.1 command center](docs/pictures/studio3.png)
+
+The nine views share one selected case. Use **Engine explorer** for a Blender-rendered turntable, separation slider, cutaways and synchronized signals. For **Diagnostics**, the model response to feature substitutions, peer measurements and data gaps remain visible. **Reports** produces English or German handoffs in HTML, PDF and Excel. A separate [optional review API](service/README.md) supports explicit publication to a team workspace. No shared backend is required to run locally.
+
+![Component inspection and linked elapsed time plots](docs/pictures/explorer3.png)
+
+The generic six-cylinder mechanism and illustrated flow are separate from measured sensor data. NOxPrint cannot authorize repairs or estimate component life. A recording with no change alert can still contain a fault.
+
+The analytics from **version 1.4** include gap-aware checks and a forecast with non-overlapping targets. [Read the changes, evaluation and limits](docs/VERSION_1_4.md). The original 1.3 benchmark and report pages remain available for comparison.
+
 <p align="center"><b>Every diesel engine has its own normal.<br>NOxPrint learns it from the engine's own recording, flags a lasting change and says what to check first.</b></p>
 
-<p align="center"><a href="https://github.com/rajmodi262/noxprint/releases/latest"><b>Download for Windows</b></a></p>
+<p align="center"><a href="docs/STUDIO_3.md"><b>Run the Windows studio</b></a></p>
 
 <p align="center">
 <img alt="Python" src="https://img.shields.io/badge/Python-3.10-F3BF4C?style=flat-square&logo=python&logoColor=white&labelColor=2C2830">
-<img alt="MATLAB" src="https://img.shields.io/badge/MATLAB-R2026b-F3BF4C?style=flat-square&labelColor=2C2830">
+<img alt="MATLAB" src="https://img.shields.io/badge/MATLAB-R2026b_verified-F3BF4C?style=flat-square&labelColor=2C2830">
 <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-33_views-F3BF4C?style=flat-square&logo=postgresql&logoColor=white&labelColor=2C2830">
 <img alt="Power BI" src="https://img.shields.io/badge/Power_BI-8_%2B_17_pages-F3BF4C?style=flat-square&logo=powerbi&logoColor=white&labelColor=2C2830">
-<img alt="Tests" src="https://img.shields.io/badge/tests-113_passing-3FD1A8?style=flat-square&labelColor=2C2830">
+<img alt="Tests" src="https://img.shields.io/badge/tests-177_passing-3FD1A8?style=flat-square&labelColor=2C2830">
 <img alt="Rules" src="https://img.shields.io/badge/rules_written_first-20_of_29_passed-F3BF4C?style=flat-square&labelColor=2C2830">
 </p>
 
@@ -23,7 +37,7 @@
 
 1. Diesel engines make NOx, two harmful gases. A catalyst in the exhaust removes most of it.
 2. When the catalyst or its NOx sensor slowly gets worse, **one fixed limit for all engines misses it**, because every engine has a different normal level.
-3. So NOxPrint compares each engine **with itself**: the first half of a trip shows what is usual, and the second half is checked every minute for a lasting change.
+3. So NOxPrint compares each engine **with itself**. It learns from the first half of usable windows and looks for a lasting change in the second half. Checks restart after long gaps.
 
 ## What it does
 
@@ -31,18 +45,22 @@
 |---|---|
 | **Monitors health** | Reads one value per second of NOx, CO2 and exhaust temperature, and scores every five-minute window against the engine's own normal |
 | **Diagnoses faults** | Says which pattern fits best: the catalyst removes less, the sensor drifts, or the sensor is stuck. It also compares the engine with 146 others at the same exhaust temperature |
-| **Forecasts** | Gives the NOx level for the next half hour, with an 80% range |
-| **Windows tool** | A desktop app for one trip, and a command that checks a whole folder of trips into one table |
-| **SQL and Power BI** | PostgreSQL cleans 10,227 raw rows into 33 views, and two Power BI reports read them |
-| **MATLAB** | The score and the forecast as MATLAB functions with no toolbox, giving the same numbers as Python to 1e-12 |
+| **Forecasts** | Estimates the next 30 minutes when recent history qualifies. The updated evaluation covers eight test trucks |
+| **Windows tool** | An incremental folder scanner, review queue, handoffs, scheduled scans and a separate engine lab |
+| **SQL and Power BI** | PostgreSQL loads 22 CSV tables with 36,197 records, including 10,227 main-engine rounds. Two reports use 33 views and two supporting tables |
+| **MATLAB** | [MATLAB Online R2026b verification](matlab/README.md) with 728 Python comparisons, plus baseline and forecast arithmetic tests |
 
 ![The desktop app with a sample engine](docs/pictures/app.png)
 
-## What was found
+## Current application results
+
+Version 1.4 scored 47 of 77 previously studied EPA recordings. With a simulated five-point loss, 58.11% of eligible checks flagged and 35 of 47 engines had an alert. With nothing added, 2.59% of checks flagged and 3 of 47 engines had an alert. The other 30 recordings did not support a judgment. [See the comparison with five-column CSV files](docs/VERSION_1_4.md).
+
+## Original 1.3 research benchmark
 
 The model, limits and rules were **frozen before the test files were opened**: 61 truck engines the model had never seen. The faults were simulated on real recordings.
 
-| Share of half-hour checks flagged | NOxPrint | Own normal only | Fixed limit |
+| Share of 30-window checks flagged | NOxPrint | Own normal only | Fixed limit |
 |---|---:|---:|---:|
 | Nothing added | **1%** | 2% | 2% |
 | Catalyst loses 5 points | **57%** | 32% | 6% |
@@ -75,7 +93,7 @@ Student prototype. It supports a technician's check and must not be used for saf
 ```text
 raw public data ──► PostgreSQL ──► clean tables + 33 views ──► Power BI (8 + 17 pages)
                         │
-                        └──► Python method ──► desktop app · folder check · 113 tests
+                        └──► Python method ──► desktop app · folder check · 151 tests
                                     │
                                     └──► MATLAB functions, checked number by number
 ```
@@ -92,7 +110,9 @@ raw public data ──► PostgreSQL ──► clean tables + 33 views ──►
 
 ## Run it
 
-**Download the Windows program:** [NOxPrint 1.3](https://github.com/rajmodi262/noxprint/releases/latest) (133 MB). Unzip it, open `NOxPrint.exe`, choose Engine C and press "Follow the exhaust". No Python or internet needed.
+**Version 3.0.1** is a local build. Open the extracted Windows folder and launch NOxPrint.exe. The packaged guide is START-HERE.html. See the [operator and release guide](docs/STUDIO_3.md).
+
+**Earlier Windows release** [NOxPrint 1.3](https://github.com/rajmodi262/noxprint/releases/latest) (133 MB). Unzip it, open `NOxPrint.exe`, choose Engine C and press "Follow the exhaust". No Python or internet needed.
 
 From source, on Windows:
 
@@ -108,8 +128,8 @@ Check a whole folder of trips without a window:
 python run_app.py --check "C:\path\to\trips"
 ```
 
-- **The Windows program:** `tools/build_app.ps1` builds `NOxPrint.exe`. It needs `requirements-dev.txt`.
-- **The Power BI reports:** `powerbi/database.py` fills PostgreSQL. Then open `powerbi/NOxPrint dashboard.pbip` and press Refresh. Details in [using the report](docs/USING_IT.md#the-power-bi-report).
+- **The Windows program:** Build 3.0.1 with 64-bit Python 3.11 and PyInstaller 6.22.3. [Build instructions](docs/STUDIO_3.md#rebuild-and-check).
+- **The Power BI reports:** Run `python powerbi/configure_files.py` to connect the local exports. Then open `powerbi/NOxPrint dashboard.pbip` and press Refresh. Details in [using the report](docs/USING_IT.md#the-power-bi-report).
 - **MATLAB:** open `matlab/test_nox_score.m` and press Run. Steps in [matlab/README.md](matlab/README.md).
 
 ## Where things are
@@ -119,7 +139,7 @@ python run_app.py --check "C:\path\to\trips"
 | `src/`, `tests/`, `tools/` | The method and the app, automatic tests, build and start scripts |
 | `experiments/`, `models/` | Every test with its output, and the frozen model |
 | `powerbi/` | The SQL, the database builder and both Power BI reports |
-| `matlab/` | The score and the forecast in MATLAB |
+| `matlab/` | The classifier, score and forecast in MATLAB |
 | `business/` | A downtime calculator that takes your own costs |
 | `film/` | The Blender scripts, a short film and a print for a 3D printer |
 | `samples/` | Sample engines to try the app with |

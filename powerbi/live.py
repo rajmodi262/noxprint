@@ -57,9 +57,16 @@ def case_rows():
                 features.inject(trip.iloc[split:].reset_index(drop=True), kind, size, r["reference"])
             )
         end = r["now_h"][-1]
-        x = lambda h: 60 + 700 * np.asarray(h) / end
-        times = lambda v: 150 - 85 * np.clip(np.log10(np.maximum(v, 1e-4) / r["normal_median"]), -1.4, 1.4)
-        same = lambda w: 380 - 70 * w.same.to_numpy()
+
+        def x(h):
+            return 60 + 700 * np.asarray(h) / end
+
+        def times(v):
+            return 150 - 85 * np.clip(np.log10(np.maximum(v, 1e-4) / r["normal_median"]), -1.4, 1.4)
+
+        def same(w):
+            return 380 - 70 * w.same.to_numpy()
+
         half = float(x(r["split_h"]))
         alarm = "".join(f"M{v:.0f} 282h3" for v in np.unique(np.round(x(r["flag_h"][r["flagged"]]) / 3) * 3))
         said = WORDS[r.get("kind", "healthy")]
@@ -193,9 +200,10 @@ def break_it():
         ".p{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%25{opacity:.25}}"
         ".s{animation:slide 4s linear infinite}@keyframes slide{to{transform:translateX(-104px)}}"
     )
-    dot = lambda k, path, cls, t: (
-        f"<circle class='{cls}' r='3.2' cy='{(k * 7) % 23 - 11}' style='offset-path:path(&quot;{path}&quot;);animation-delay:-{t * k / DOTS:.2f}s'/>"
-    )
+
+    def dot(k, path, cls, t):
+        return f"<circle class='{cls}' r='3.2' cy='{(k * 7) % 23 - 11}' style='offset-path:path(&quot;{path}&quot;);animation-delay:-{t * k / DOTS:.2f}s'/>"
+
     before = f"<g fill='{AMBER}'>" + "".join(dot(k, ROUTE, "a", 5) for k in range(0, DOTS, 2)) + "</g>"
     # 37 and 60 have no common factor, so the dots that stay amber are spread over the whole pipe
     after = (
@@ -206,9 +214,10 @@ def break_it():
         f"<ellipse class='f' cx='{x}' cy='418' rx='11' ry='30' fill='{AMBER}' style='animation-delay:{0.3 * order:.1f}s'/>"
         for x, order in zip((152, 232, 314, 392, 470, 548), (0, 4, 2, 5, 1, 3))
     )
-    wave = lambda rise: (
-        "M" + "L".join(f"{x * 4} {40 - rise * x + 6 * np.sin(x * 2 * np.pi / 13):.0f}" for x in range(53))
-    )
+
+    def wave(rise):
+        return "M" + "L".join(f"{x * 4} {40 - rise * x + 6 * np.sin(x * 2 * np.pi / 13):.0f}" for x in range(53))
+
     return (
         'VAR f = SELECTEDVALUE(detection[fault], "Nothing added") VAR size = CALCULATE(MAX(detection[size]), detection[fault] = f) '
         'VAR weak = LEFT(f, 8) = "Catalyst" VAR drift = LEFT(f, 13) = "Sensor drifts" VAR stuck = f = "Sensor stuck" '
@@ -237,9 +246,10 @@ def alarms():
     for i, (name, c) in enumerate((("NOxPrint", RED), ("Own normal only", AMBER), ("Fixed limit", CYAN))):
         y = 30 + 84 * i
         v = f'CALCULATE(AVERAGE(detection[flagged_pct]), detection[method] = "{name}", detection[fault] = f)'
-        lights = lambda test: (
-            f'CONCATENATEX(FILTER(GENERATESERIES(0, 49), [Value] * 2 {test} {v}), "M" & ([Value] * 9 + 4) & " {y + 16}v24", "")'
-        )
+
+        def lights(test):
+            return f'CONCATENATEX(FILTER(GENERATESERIES(0, 49), [Value] * 2 {test} {v}), "M" & ([Value] * 9 + 4) & " {y + 16}v24", "")'
+
         rows += (
             f" & \"{label(0, y, name, 17, INK, 'start', 600)}<path d='\" & {lights('>=')} & \"' stroke='{DARK}' stroke-width='5'/>"
             f"<path class='p' d='\" & {lights('<')} & \"' stroke='{c}' stroke-width='5' style='animation-delay:{i * 0.3}s'/>"
@@ -318,7 +328,10 @@ def cleaning():
 
 
 PICK = "VAR t = SELECTEDVALUE(puzzles[trip], 1) VAR g = IF(ISFILTERED(guesses[guess]), SELECTEDVALUE(guesses[guess])) "
-CASE = lambda c: f"CALCULATE(MAX(puzzles[{c}]), puzzles[trip] = t)"
+
+
+def CASE(c):
+    return f"CALCULATE(MAX(puzzles[{c}]), puzzles[trip] = t)"
 
 
 def trip_picture():
@@ -334,12 +347,15 @@ def trip_picture():
 
 def verdict():
     css = ".q{animation:beat 1.8s ease-in-out infinite}@keyframes beat{50%25{opacity:.35}}"
-    row = lambda y, head, value, good: (
-        f"\"<circle cx='22' cy='{y + 8}' r='15' fill='\" & IF({good}, \"{CYAN}\", \"{RED}\") & \"'/><path fill='none' stroke='%2303070b' stroke-width='4' d='\" & IF({good}, \"M14 {y + 8}l6 7l11 -13\", \"M15 {y + 1}l14 14m0 -14l-14 14\") & \"'/>"
-        + label(52, y, head, 14, anchor="start")
-        + label(52, y + 22, f'" & {value} & "', 19, INK, "start", 600)
-        + '"'
-    )
+
+    def row(y, head, value, good):
+        return (
+            f"\"<circle cx='22' cy='{y + 8}' r='15' fill='\" & IF({good}, \"{CYAN}\", \"{RED}\") & \"'/><path fill='none' stroke='%2303070b' stroke-width='4' d='\" & IF({good}, \"M14 {y + 8}l6 7l11 -13\", \"M15 {y + 1}l14 14m0 -14l-14 14\") & \"'/>"
+            + label(52, y, head, 14, anchor="start")
+            + label(52, y + 22, f'" & {value} & "', 19, INK, "start", 600)
+            + '"'
+        )
+
     return (
         PICK
         + f"VAR truth = {CASE('truth')} VAR said = {CASE('said')} RETURN "
@@ -407,9 +423,10 @@ def repair_queue():
     """Every repair of the fleet at its place in the queue. The score puts the most suspicious truck on the left."""
     css = ".w{animation:walk 4s ease-in-out infinite alternate}@keyframes walk{from{transform:translateX(0)}}"
     x = "(6 + trucks[place] * 1200 / 5045)"
-    dots = lambda test: (
-        f'CONCATENATEX(FILTER(trucks, trucks[repair] = 1 && trucks[place] {test} cut), "M" & FORMAT({x}, "0") & " " & (120 - trucks[lane] * 13) & "h.1", "")'
-    )
+
+    def dots(test):
+        return f'CONCATENATEX(FILTER(trucks, trucks[repair] = 1 && trucks[place] {test} cut), "M" & FORMAT({x}, "0") & " " & (120 - trucks[lane] * 13) & "h.1", "")'
+
     return (
         "VAR pick = TOPN(ROUND(COUNTROWS(trucks) * SELECTEDVALUE(check[check_pct], 5) / 100, 0), trucks, trucks[score], DESC, trucks[place], ASC) "
         'VAR cut = MAXX(pick, trucks[place]) VAR edge = FORMAT(6 + cut * 1200 / 5045, "0") RETURN '

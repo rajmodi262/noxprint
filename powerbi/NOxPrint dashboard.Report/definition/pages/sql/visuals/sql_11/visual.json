@@ -32,7 +32,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'The query behind'"
+                  "Value": "'Select a query and read its stored result'"
                 }
               }
             },
@@ -81,7 +81,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The query behind",
+                    "value": "SQL examples",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#F3BF4C",

@@ -38,5 +38,3 @@ Every result is reported, also a fail. The frozen within-trip model is run on bo
 ## Notes added later
 
 - 20 December 2026, after reading column headers and mileage only, before any NOx result: some 2011 sheets have another layout. They have NOx mass without the humidity correction and no "cold" flag. They are kept. Their cold driving is marked by the 250 °C limit behind that flag, which does not touch the 250 to 300 °C measurement.
-
-- 20 December 2026, after the test: one 2012 workbook repeats the recordings of four trucks under the name of a fifth, and one 2011 recording was stored twice. The first run counted these copies as six extra trips. They are removed (115 trips, not 121). The three rules use one middle value per engine and did not change. The alarm count of the within-trip model did: 10 of 43 judged comparison trips, not 14 of 48.

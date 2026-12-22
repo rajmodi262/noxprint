@@ -1,12 +1,14 @@
 """Does the Cold-Start Key help? Same held-out-family test with and without its features (development years only)."""
 
-import sys, warnings
+import sys
 
-warnings.filterwarnings("ignore")
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 
-sys.path[:0] = ["src", "experiments"]
-import ml, sealed
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
+import ml
+import sealed
 from noxprint import features as X
 from sklearn.model_selection import GroupKFold
 

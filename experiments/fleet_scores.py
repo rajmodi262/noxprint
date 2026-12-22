@@ -9,10 +9,10 @@ if __name__ == "__main__":
     level, own, spec, y = training()
     d = readouts("test")
     order = d.vehicle_id.drop_duplicates().to_numpy()
-    l, o = features(d, np.full(len(order), np.inf))
+    levels, o = features(d, np.full(len(order), np.inf))
     score = np.mean(
         [
-            model(k).fit(np.c_[level, own, spec], y).predict_proba(np.c_[l, o, specs("test", order)])[:, 1]
+            model(k).fit(np.c_[level, own, spec], y).predict_proba(np.c_[levels, o, specs("test", order)])[:, 1]
             for k in range(3)
         ],
         axis=0,
@@ -23,8 +23,8 @@ if __name__ == "__main__":
             truck=order,
             score=score.round(5),
             repair=(truth > 0).astype(int),
-            age=l[:, 0].round(1),
-            readings=l[:, 1].astype(int),
+            age=levels[:, 0].round(1),
+            readings=levels[:, 1].astype(int),
             truck_type=pd.read_csv(DATA / "test_specifications.csv")
             .set_index("vehicle_id")
             .Spec_0.loc[order]

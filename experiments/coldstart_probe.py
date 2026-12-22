@@ -1,6 +1,8 @@
 """Can cold-catalyst driving stand in for a NOx sensor before the catalyst? 2018 + 2016 development trucks."""
 
-import glob, os, numpy as np, pandas as pd
+import glob
+import os
+import pandas as pd
 
 B = [0, 100, 150, 175, 200, 225, 250, 275, 300, 350, 400, 600]
 out = {}

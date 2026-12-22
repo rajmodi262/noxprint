@@ -3,15 +3,14 @@ Made after the sealed trips had been opened, so this is not a new test. Writes h
 
 import os
 import sys
-import warnings
 from concurrent.futures import ProcessPoolExecutor
 
 os.environ.setdefault("LOKY_MAX_CPU_COUNT", "1")
-warnings.filterwarnings("ignore")
 import numpy as np
 import pandas as pd
 
-sys.path[:0] = ["src", "experiments"]
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
 from noxprint import analyse, coldkey, features, method
 from robustness import hold, shift, trips_by_truck
 
@@ -37,7 +36,10 @@ def scale(d, k):
 
 def cases(d, ref):
     g, s = np.random.default_rng(0), np.arange(len(d))
-    put = lambda kind, size, t=d: features.inject(t, kind, size, ref)
+
+    def put(kind, size, t=d):
+        return features.inject(t, kind, size, ref)
+
     flat = float(d.nox_ppm.median())
     stuck = shift(d, flat + g.integers(-1, 2, len(d)) - d.nox_ppm)  # jumps between three values, 2 ppm apart
     yield "nothing added", d

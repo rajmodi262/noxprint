@@ -5,7 +5,6 @@ Type-test averages at set loads, not recordings. No fault can be seen here.
 
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).parents[1]

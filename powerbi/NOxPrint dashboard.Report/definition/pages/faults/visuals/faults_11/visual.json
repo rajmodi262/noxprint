@@ -3,10 +3,10 @@
   "name": "faults_11",
   "position": {
     "x": 226,
-    "y": 8,
+    "y": 9,
     "z": 11000,
-    "width": 1030,
-    "height": 52,
+    "width": 802,
+    "height": 49,
     "tabOrder": 11000
   },
   "visual": {
@@ -32,7 +32,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Faults: is real engine damage found?'"
+                  "Value": "'Did the alarm identify the damaged part?'"
                 }
               }
             },
@@ -81,9 +81,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Faults: is real engine damage found?",
+                    "value": "Did the alarm identify the damaged part?",
                     "textStyle": {
-                      "fontSize": "24pt",
+                      "fontSize": "23pt",
                       "color": "#FFFFFF",
                       "fontFamily": "Bahnschrift",
                       "fontWeight": "bold"

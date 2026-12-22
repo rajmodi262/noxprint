@@ -1,9 +1,11 @@
 """Quality and key numbers of every recording. Writes data_audit.csv and data_summary.txt. python experiments/data_audit.py"""
 
-import glob, os, sys, warnings
+import glob
+import os
+import sys
 
-warnings.filterwarnings("ignore")
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, "src")

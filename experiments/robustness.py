@@ -1,16 +1,19 @@
 """What happens to the frozen model when the recording is worse than EPA's? A later look at opened trips: it changes no model
 and no published result. Also gives the uncertainty of every small test. Writes robustness.txt"""
 
-import glob, os, sys, warnings
+import glob
+import os
+import sys
 
 os.environ.setdefault("LOKY_MAX_CPU_COUNT", "4")
-warnings.filterwarnings("ignore")
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from scipy.stats import binomtest
 
-sys.path[:0] = ["src", "experiments"]
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
 from noxprint import analyse
 
 HARM = {

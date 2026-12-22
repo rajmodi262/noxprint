@@ -90,9 +90,17 @@ CLOSE = {
     "file": ((-1.6, 2.5, 11.8), (-0.6, 1.6, 0)),
 }
 
-clamp = lambda x, a=0.0, b=1.0: max(a, min(b, x))
-mix = lambda a, b, k: a + (b - a) * k
-rise = lambda times: 0.42 * np.log2(1 + times)  # height of the mountains: the same log scale as the print
+
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+
+def mix(a, b, k):
+    return a + (b - a) * k
+
+
+def rise(times):
+    return 0.42 * np.log2(1 + times)  # height of the mountains: the same log scale as the print
 
 
 def ease(x):
@@ -183,18 +191,21 @@ def print_mesh(hours, times, hit, count=2600):
     p = spiral(h, first, end)
     d = np.gradient(p, axis=0)[:, :2]
     d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
-    side = lambda s: np.column_stack(
-        [
-            p,
-            -d[:, 1],
-            d[:, 0],
-            h,
-            np.where(ok, ridge_width(v), 0.008),
-            np.full(len(h), s),
-            bad,
-            np.where(ok, rise(v), 0),
-        ]
-    )
+
+    def side(s):
+        return np.column_stack(
+            [
+                p,
+                -d[:, 1],
+                d[:, 0],
+                h,
+                np.where(ok, ridge_width(v), 0.008),
+                np.full(len(h), s),
+                bad,
+                np.where(ok, rise(v), 0),
+            ]
+        )
+
     return np.stack([side(-1.0), side(1.0)], 1).reshape(-1, 10)
 
 
@@ -611,6 +622,10 @@ class World(QOpenGLWidget, TripView, ShipRoom):
         """A frame is on the screen: plan the next one. On a fast screen an even 60 looks smoother than an uneven 120."""
         if self.pace.isActive() or not self.gl:
             return
+        # Give the analysis worker time between draws while the requested result is pending.
+        if getattr(self.window(), "busy", False):
+            self.pace.start(45)
+            return
         if self.window().screen().refreshRate() < 90:
             return self.tick()
         now = time.perf_counter()
@@ -645,8 +660,13 @@ class World(QOpenGLWidget, TripView, ShipRoom):
         for a in ready:
             a()
         fast = dt if self.lively else 1e3
-        near = lambda s: 1 - math.exp(-fast * s)
-        to = lambda a, b, s: b if abs(b - a) <= s * fast else a + math.copysign(s * fast, b - a)
+
+        def near(s):
+            return 1 - math.exp(-fast * s)
+
+        def to(a, b, s):
+            return b if abs(b - a) <= s * fast else a + math.copysign(s * fast, b - a)
+
         on = not self.secret and self.kind and (self.fault_h is None or self.t >= self.fault_h)
         self.white = max(0, self.white - fast * 2.2)
         self.cut = to(self.cut, 1.0 if self.next_place else 0.0, 4)
@@ -694,7 +714,9 @@ class World(QOpenGLWidget, TripView, ShipRoom):
         return (i - 1.5) * 8.6
 
     def view(self):
-        wave = lambda s: math.sin(self.now * s) if self.lively else 0
+        def wave(s):
+            return math.sin(self.now * s) if self.lively else 0
+
         if self.at == "engine":
             x = self.bay_x(self.chosen)
             far = np.array([[x + 2.6, 3.1, 12.2], [x - 1.75, 2.18, 0]])
@@ -750,7 +772,10 @@ class World(QOpenGLWidget, TripView, ShipRoom):
         self.setCursor(Qt.OpenHandCursor)
         if self.moved or self.was_busy:
             return
-        near = lambda p: math.hypot(*(np.array(self.screen(p)[:2]) - (e.position().x(), e.position().y()))) / self.scale
+
+        def near(p):
+            return math.hypot(*(np.array(self.screen(p)[:2]) - (e.position().x(), e.position().y()))) / self.scale
+
         if self.at == "engine":
             d, i = min((near((self.bay_x(i), 1.7, 0)), i) for i in range(len(self.names)))
             if d < 150 and i != self.chosen:
@@ -1383,7 +1408,10 @@ class World(QOpenGLWidget, TripView, ShipRoom):
         if not self.end:
             return
         t, up = self.r["temperature"], ease(self.age(self.arrive) / 1.6)
-        high = lambda q: max(0.02, clamp(q / 100)) * 3 * up + 0.01
+
+        def high(q):
+            return max(0.02, clamp(q / 100)) * 3 * up + 0.01
+
         for i, (b, a) in enumerate(zip(self.r["before"], self.r["after"])):
             x, c = (i - (len(t) - 1) / 2) * 0.98, i / (len(t) - 1)
             if np.isfinite(a):

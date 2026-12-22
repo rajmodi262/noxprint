@@ -1,6 +1,7 @@
 """Find the same recording saved under two truck names. EPA's 2019 sheet for truck 229 repeats truck 228."""
 
-import glob, pandas as pd
+import glob
+import pandas as pd
 
 R = {
     p[11:]: tuple(pd.read_parquet(p, columns=["co2_gs", "nox_gs"]).sum().round(1))

@@ -31,7 +31,7 @@ The choices that shaped the project, grouped by subject.
 19. **A very clean truck is not a stuck sensor.** The model called one so. The app now adds that possibility to its text.
 20. **The model file is checked before it is opened.** A saved model can run code, so a file with another fingerprint is refused.
 21. **The check without a window never waits for a click.** An emoji in a file name once stopped it.
-22. **Nothing is stored.** So there is no list of recent files.
+22. **Local storage.** There is no list of recent files. Version 1.4 keeps workbook imports in memory. Explicit exports, the batch log and any crash diagnostics remain on disk.
 23. **English only,** with one German page. A second language doubles every text and its tests.
 
 ## Left out

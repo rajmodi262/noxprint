@@ -10,7 +10,8 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 
-sys.path[:0] = ["src", "experiments"]
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
 from noxprint import analyse
 from noxprint.world import print_mesh
 
@@ -114,7 +115,9 @@ def solid(name="Engine B", mm=80, base=2.0, size=260):
         t = np.concatenate([np.stack([a, b, c], 2).reshape(-1, 3, 3), np.stack([a, c, e], 2).reshape(-1, 3, 3)])
         return t[:, ::-1] if flip else t
 
-    edge = lambda f: np.stack([f(low), f(top)])
+    def edge(f):
+        return np.stack([f(low), f(top)])
+
     tri = np.concatenate([
         faces(top), faces(low, True),
         faces(edge(lambda p: p[0])), faces(edge(lambda p: p[-1]), True),

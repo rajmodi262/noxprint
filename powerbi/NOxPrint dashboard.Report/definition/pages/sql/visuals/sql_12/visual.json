@@ -5,7 +5,7 @@
     "x": 224,
     "y": 424,
     "z": 12000,
-    "width": 184,
+    "width": 268,
     "height": 284,
     "tabOrder": 12000
   },
@@ -41,21 +41,21 @@
             "columnCount": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "2L"
                 }
               }
             },
             "rowCount": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "4L"
                 }
               }
             },
             "cellPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "3L"
                 }
               }
             }
@@ -127,7 +127,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -168,7 +168,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2C2830'"
+                      "Value": "'#1B3345'"
                     }
                   }
                 }
@@ -213,7 +213,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2C2830'"
+                      "Value": "'#1B3345'"
                     }
                   }
                 }
@@ -331,7 +331,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Ship engine'"
+                                "Value": "'Engine queue'"
                               }
                             }
                           ]
@@ -366,7 +366,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Page whose SQL is shown'"
+                  "Value": "'PostgreSQL examples with saved results'"
                 }
               }
             },

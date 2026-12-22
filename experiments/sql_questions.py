@@ -1,6 +1,7 @@
 """Ordinary analyst questions answered with SQL on the trip tables, using SQLite from the standard library. Writes sql_questions.txt"""
 
-import sqlite3, pandas as pd
+import sqlite3
+import pandas as pd
 
 a, r = pd.read_csv("experiments/data_audit.csv"), pd.read_csv("experiments/all_trips.csv")
 a["trip_no"] = a.truck + "__" + a.test.astype(str)

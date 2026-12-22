@@ -1,13 +1,20 @@
 """Last development step: own normal, strongest fixed limit, and both together with the false alarm budget split."""
 
-import io, contextlib
+import io
+import contextlib
 
 with contextlib.redirect_stdout(io.StringIO()):
-    from persistence import *
+    from persistence import FAULTS, T, lg, limit, np, pd, roll
 FAULTS.update({"x10": lambda m: m * 10, "leak3%": lambda m: m + 0.18})
 U = {t: v for t, v in T.items() if min(map(len, v)) >= 40}
-own = lambda a, m: roll(lg(m) - np.median(lg(a)), 30, 0.5)
-fix = lambda a, m: roll(lg(m), 30, 0.25)
+
+
+def own(a, m):
+    return roll(lg(m) - np.median(lg(a)), 30, 0.5)
+
+
+def fix(a, m):
+    return roll(lg(m), 30, 0.25)
 
 
 def table(budget_own, budget_fix):

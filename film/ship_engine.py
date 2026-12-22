@@ -46,7 +46,7 @@ M, PARTS, NOW = {}, {}, [None]
 def material(name, colour, metal, rough, coat):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    n, l = m.node_tree.nodes, m.node_tree.links
+    n, links = m.node_tree.nodes, m.node_tree.links
     b = n["Principled BSDF"]
     for k, v in {
         "Base Color": (*colour, 1),
@@ -66,8 +66,8 @@ def material(name, colour, metal, rough, coat):
         u = n.new("ShaderNodeBump")
         u.inputs["Strength"].default_value = 0.10 if name == "paint" else 0.28
         u.inputs["Distance"].default_value = 0.012
-        l.new(t.outputs["Fac"], u.inputs["Height"])
-        l.new(u.outputs["Normal"], b.inputs["Normal"])
+        links.new(t.outputs["Fac"], u.inputs["Height"])
+        links.new(u.outputs["Normal"], b.inputs["Normal"])
     return m
 
 
@@ -717,7 +717,10 @@ def genset(at, name):
     """A generator set: a small six-cylinder engine drives an alternator."""
     part(name)
     ox, oy, oz = at
-    p = lambda x, y, z: (ox + x, oy + y, oz + z)
+
+    def p(x, y, z):
+        return (ox + x, oy + y, oz + z)
+
     for y in (-0.36, 0.36):
         box(p(0, y, 0.12), (3.1, 0.12, 0.18), "cast", 0.02)
     for x in (-1.4, -0.5, 0.4, 1.4):
@@ -891,10 +894,10 @@ def export():
 
 # ---------- pictures
 def area(at, to, size, colour, watts):
-    l = bpy.data.lights.new("area", "AREA")
-    l.shape, l.color, l.energy = "RECTANGLE", colour, watts
-    l.size, l.size_y = size
-    o = bpy.data.objects.new("area", l)
+    lamp = bpy.data.lights.new("area", "AREA")
+    lamp.shape, lamp.color, lamp.energy = "RECTANGLE", colour, watts
+    lamp.size, lamp.size_y = size
+    o = bpy.data.objects.new("area", lamp)
     o.location, o.rotation_euler = at, (Vector(to) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
     S.collection.objects.link(o)
     return o
@@ -962,7 +965,7 @@ def ghost():
     """Only the edges glow, like glass in an X-ray."""
     m = bpy.data.materials.new("ghost")
     m.use_nodes = True
-    n, l = m.node_tree.nodes, m.node_tree.links
+    n, links = m.node_tree.nodes, m.node_tree.links
     n.remove(n["Principled BSDF"])
     edge, power, glow, clear, mix = (
         n.new(f"ShaderNode{k}") for k in ("LayerWeight", "Math", "Emission", "BsdfTransparent", "AddShader")
@@ -970,11 +973,11 @@ def ghost():
     edge.inputs["Blend"].default_value = 0.30
     power.operation, power.inputs[1].default_value = "MULTIPLY", 0.34
     glow.inputs["Color"].default_value = (0.10, 0.62, 0.78, 1)
-    l.new(edge.outputs["Facing"], power.inputs[0])
-    l.new(power.outputs[0], glow.inputs["Strength"])
-    l.new(glow.outputs[0], mix.inputs[0])
-    l.new(clear.outputs[0], mix.inputs[1])
-    l.new(mix.outputs[0], n["Material Output"].inputs["Surface"])
+    links.new(edge.outputs["Facing"], power.inputs[0])
+    links.new(power.outputs[0], glow.inputs["Strength"])
+    links.new(glow.outputs[0], mix.inputs[0])
+    links.new(clear.outputs[0], mix.inputs[1])
+    links.new(mix.outputs[0], n["Material Output"].inputs["Surface"])
     return m
 
 
@@ -1065,9 +1068,9 @@ def pictures(out, percent, want):
             o = bpy.data.objects.new("genset", bad if i in failed else good)
             o.location = ((i % 10 - 4.5) * 3.5, (i // 10 - 4.5) * 2.3, 0)
             S.collection.objects.link(o)
-        for l in lamps:
-            l.data.energy *= 9
-            l.location = Vector(l.location) * 3.2
+        for lamp in lamps:
+            lamp.data.energy *= 9
+            lamp.location = Vector(lamp.location) * 3.2
         aim(cam, (-32, -44, 40), (11.6, -9.6, 0), 34)
         save("fleet")
 

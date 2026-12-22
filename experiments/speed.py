@@ -1,7 +1,10 @@
 """Times the fast algorithms against the simple ones, in plain Python on both sides so the comparison is fair."""
 
-import glob, sys, time
-import numpy as np, pandas as pd
+import glob
+import sys
+import time
+import numpy as np
+import pandas as pd
 
 sys.path.insert(0, "src")
 from noxprint.fast import rolling_max, rolling_median

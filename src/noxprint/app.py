@@ -38,6 +38,7 @@ from PySide6.QtWidgets import (
 
 from . import analyse, batch, csv_input, listen
 from .csv_dialog import CsvDialog
+from .workflow import VERSION
 from .scene import Drawn, Scene, clock
 
 INK, SOFT, GRID, PAGE, NOW, NORMAL, ALARM, SUN = (
@@ -57,20 +58,20 @@ FAULTS = [
     ("Drifting sensor", "sensor drift", (5, 60), 1, "{:g} ppm more each hour"),
     ("Stuck sensor", "sensor stuck", None, 0, ""),
 ]
-VERSION = "1.3"
 HELP = """<h2>What this is for</h2><p>A diesel engine makes NOx, the name for two harmful gases (NO and NO2). A catalyst in the exhaust removes most of it, and a sensor after the catalyst measures what is left. NOxPrint learns what is usual for one engine in the first half of a recording, then looks for a lasting change in the second half. It also compares the engine with 146 others at the same exhaust temperature.</p>
 <h2>Try it in one minute</h2><p>1. Choose Engine C in the list at the top.<br>2. Press <b>Follow the exhaust</b> and click the catalyst to break it.<br>3. Watch the ridge grow. Red marks an alarm.<br>4. Open <b>Report card</b> to read the result.</p>
-<h2>Words</h2><p><b>NOx per CO2</b>: grams of NOx for each kilogram of CO2, so heavy and light driving can be compared.<br><b>Times usual</b>: the reading divided by this engine's own middle value in the first half.<br><b>Points lost</b>: a catalyst that removed 95% and now removes 85% has lost 10 points.<br><b>DEF</b>: the mix of urea and water that the catalyst needs to remove NOx.<br><b>ppm</b>: parts of NOx in a million parts of exhaust gas.<br><b>Drift</b>: the sensor reads a little more each hour.<br><b>Window</b>: a five-minute piece of the trip.<br><b>Half-hour check</b>: the last 30 usable windows, judged together once a minute.<br><b>Print</b>: this engine's NOx pattern, drawn like a fingerprint.<br><b>Forecast</b>: the purple line in Details. The dot is the likely level of the next half hour of driving, and the line is the 80% range.</p>
+<h2>Words</h2><p><b>NOx per CO2</b>: grams of NOx for each kilogram of CO2, so heavy and light driving can be compared.<br><b>Times usual</b>: the reading divided by this engine's own middle value in the first half.<br><b>Points lost</b>: a catalyst that removed 95% and now removes 85% has lost 10 points.<br><b>DEF</b>: the mix of urea and water that the catalyst needs to remove NOx.<br><b>ppm</b>: parts of NOx in a million parts of exhaust gas.<br><b>Drift</b>: the sensor reads a little more each hour.<br><b>Window</b>: a five-minute piece of the trip.<br><b>Check</b>: 30 usable windows over 34 to 45 minutes. A gap between window starts over five minutes restarts the check.<br><b>Print</b>: this engine's NOx pattern, drawn like a fingerprint.<br><b>Forecast</b>: the purple line in Details. The dot is the likely level of the next half hour of driving, and the line is an estimated range.</p>
 <h2>Colours and gaps</h2><p>Red marks an alarm. Red stripes mean that the pattern fits a sensor fault, so the reading itself may be wrong. Gaps in a trip are cold driving, filter cleaning or sensor checks. They are not judged.</p>
 <h2>Keys</h2><p><b>Tab</b> moves between controls, <b>Space</b> presses a button, <b>F1</b> opens this help, <b>Ctrl+O</b> opens a file or a folder, <b>Ctrl+S</b> saves the report, <b>F11</b> fills the screen and <b>Esc</b> goes back, <b>Page Up</b> and <b>Page Down</b> go through the parts of the ship engine, the <b>arrow keys</b> move a slider or the trip timeline.</p><p>A <b>right click</b> copies the result, keeps a line so that you can compare two engines in Details, or plays the trip as a tone: high means more NOx, rough means an alarm.</p>
-<h2>Limits</h2><p>The recordings come from engines in trucks on the road, so ship, train and generator engines need their own test first. The faults that you add are simulated. Only Engine E has a real one. An alarm means that a pattern fits, not that a part has failed. No alarm does not prove that an engine has no fault. Your files stay on this computer.</p>"""
+<h2>Limits</h2><p>The recordings come from engines in trucks on the road, so ship, train and generator engines need their own test first. The faults that you add are simulated. Engine E has a recorded catalyst code. An alarm means that a pattern fits, not that a part has failed. No alarm does not prove that an engine has no fault. Your files stay on this computer.</p>"""
 START_VALUE = {"less NOx removed": 10, "sensor drift": 30}
-OWN_DATA = (
-    "Your own file: NOxPrint was tested only on EPA recordings of truck engines, so treat this result as a trial."
-)
+OWN_DATA = "CSV trial. NOx mass is estimated. Cold operation uses 250 °C. Zero checks and regeneration are unknown."
 REAL_FAULT = "Engine E"  # EPA 2014, family BCEXH0912XAQ, test 170
 REPLAY_S = 9.5
-OPTIONS = """NOxPrint.exe                         open the window
+OPTIONS = """NOxPrint.exe                         open the engineering studio
+NOxPrint.exe --classic               open the original review queue
+NOxPrint.exe --scan FOLDER           update the local queue (0 success, 2 input errors, 1 failure)
+NOxPrint.exe --lab                   open the engine lab
 NOxPrint.exe --simple                open the flat view without 3D
 NOxPrint.exe --check FOLDER          check every trip without a window and save one table there
 NOxPrint.exe --check FILE            the same for one file
@@ -78,7 +79,7 @@ NOxPrint.exe --check FILE            the same for one file
 NOxPrint.exe --shots FOLDER [FILE]   let the program test itself and save pictures
 NOxPrint.exe --help                  show this text
 
-A check also adds one line per trip to "NOxPrint log.txt" beside the table.
+Only a previous NOxPrint table can be replaced. A check also adds one line per trip to "NOxPrint log.txt" beside the table.
 It ends with code 0 when the table is saved, otherwise with code 1."""
 FOOT = "Student prototype. It supports a technician's check and must not be used for safety or emissions compliance."
 TITLES = {
@@ -111,7 +112,7 @@ def peer_words(r):
 
 def real_words(name):
     return (
-        "This engine had a real catalyst fault: its own computer showed an active code for the catalyst system, and it failed the official NOx test."
+        "The bundled Engine E sample has a catalyst code and failed its official NOx test."
         if name == REAL_FAULT
         else ""
     )
@@ -124,7 +125,7 @@ def finding(r):
             return f"The {r['still'][0]} never changes", r["why_short"]
         return (
             "Not enough data",
-            f"This trip has {r['windows']} usable five-minute windows and needs {r['needed']}. {r['why_short']}",
+            f"{r['windows']} usable windows. Minimum {r['needed']}. {r['why_short']}",
         )
     if r["status"] == "none":
         if not r["simulated"] and high(r):
@@ -141,7 +142,7 @@ def finding(r):
             "No unusual pattern found",
             "The second half of the trip matches this engine's own first half. This does not prove that the engine has no fault.",
         )
-    found = f"First seen {clock(r['first_h'])} into the recording, in {r['share'] * 100:.0f}% of the half-hour checks."
+    found = f"First seen {clock(r['first_h'])} into the recording, in {r['share'] * 100:.0f}% of the eligible checks."
     if r["simulated"] and r["first_h"] < r["fault_h"]:
         found = f"Alarms began at {clock(r['first_h'])}, before the simulated fault started at {clock(r['fault_h'])}."
     elif r["simulated"]:
@@ -188,9 +189,13 @@ def amount_words(r):
 def ahead_words(r):
     """The forecast in one sentence, or nothing when the trip is too short for one."""
     if not r.get("outlook"):
-        return ""
+        return (
+            ""
+            if r["status"] == "short"
+            else "Forecast unavailable. Need 60 recent usable windows ending in the last minute."
+        )
     low, middle, high = r["outlook"]
-    return f"If nothing changes, the next half hour of driving is likely to read {middle:.1f} times usual (80% range {low:.1f} to {high:.1f})."
+    return f"If nothing changes, the next half hour of driving is likely to read {middle:.1f} times usual (estimated range {low:.1f} to {high:.1f})."
 
 
 def folder_words(table, name):
@@ -346,7 +351,10 @@ class Window(QMainWindow):
         self.setMinimumSize(980, 660)
         self.scene = self.View()
         self.setCentralWidget(self.scene)
-        label = lambda text="", name="", wrap=False: self._label(text, name, wrap, self.scene)
+
+        def label(text="", name="", wrap=False):
+            return self._label(text, name, wrap, self.scene)
+
         self.name, self.trip, self.details_button, self.open_button, self.save_button = (
             label("NOxPrint", "name"),
             QComboBox(self.scene),
@@ -460,7 +468,10 @@ class Window(QMainWindow):
         if self.zoom is None or abs(self.zoom - s) > 0.01:
             self.zoom = s
             self.setStyleSheet(self.style_for(s))
-        put = lambda w, x, y, wd, h: w.setGeometry(round(x * s), round(y * s), round(wd * s), round(h * s))
+
+        def put(w, x, y, wd, h):
+            return w.setGeometry(round(x * s), round(y * s), round(wd * s), round(h * s))
+
         put(self.name, 32, 18, 120, 34)
         put(self.say, 32, 60, 850, 225 + top)
         put(self.own, right - 330, 62, 330, 66)
@@ -498,7 +509,9 @@ class Window(QMainWindow):
 
     @staticmethod
     def style_for(s):
-        px = lambda n: f"{max(11, round(n * s))}px"
+        def px(n):
+            return f"{max(11, round(n * s))}px"
+
         return f"""
             * {{ font-family: Bahnschrift, 'Segoe UI'; font-size: {px(15)}; color: {INK}; }}
             QLabel#name {{ font-size: {px(21)}; font-weight: 600; }}  QLabel#head {{ font-family: 'Bahnschrift SemiBold SemiCondensed', Bahnschrift; font-size: {px(50)}; font-weight: 600; }}
@@ -522,10 +535,10 @@ class Window(QMainWindow):
 
     @staticmethod
     def _label(text, name, wrap, parent):
-        l = QLabel(text, parent)
-        l.setObjectName(name)
-        l.setWordWrap(wrap)
-        return l
+        label = QLabel(text, parent)
+        label.setObjectName(name)
+        label.setWordWrap(wrap)
+        return label
 
     def add_trips(self, trips):
         """`trips` holds (name, Parquet path or table, True if it is the person's own file)."""
@@ -886,7 +899,7 @@ class Window(QMainWindow):
             self.add_trips([(Path(name).stem, dialog.data, True)])
 
     def load_workbook(self, name):
-        from .loader import build_cache
+        from .loader import read_workbook
 
         controls = (
             self.trip,
@@ -904,9 +917,8 @@ class Window(QMainWindow):
         self.detail.setText("A large workbook can take about a minute.")
 
         def work():
-            out = Path(tempfile.mkdtemp())
-            build_cache(name, out)
-            return sorted(out.glob("*.parquet"))
+            # Keep loaded tables in memory. No recording needs a temporary file.
+            return [(test.replace("_", " "), table, False) for test, _, table, _ in read_workbook(name)]
 
         def ready(
             paths=(),
@@ -915,12 +927,16 @@ class Window(QMainWindow):
             for w in controls:
                 w.setEnabled(True)
             if paths:
-                self.add_trips([(p.stem.split("__")[-1].replace("_", " "), p, False) for p in paths])
+                self.add_trips(paths)
             else:
                 self.start()
                 self.problem(message)
 
         self.run_job(work, ready, lambda m: ready(message=f"The workbook could not be read. {m}"))
+
+    def sample_note(self):
+        name, source, _ = self.trips[self.trip.currentIndex()]
+        return real_words(name) if isinstance(source, Path) else ""
 
     def show_result(self, r):
         self.result = r
@@ -957,18 +973,15 @@ class Window(QMainWindow):
             lambda p: f"{p.x():.0f} °C: {p.y():.0f}%",
         )
         self.curve_note.setText(
-            f"The engine's own cold driving ({r['reference']:.1f} g/kg) stands in for the missing sensor before the catalyst. This is an estimate."
+            f"The engine's pre-split cold driving ({r['reference']:.1f} g/kg) stands in for the missing sensor before the catalyst. This is an estimate."
             if r["own_reference"]
-            else "This trip has no cold driving to learn from, so a typical value of 3.7 g/kg is used. Compare the two lines, not the exact percentages."
+            else "No reliable pre-split cold reference was available, so a typical value of 3.7 g/kg is used. Compare the two lines, not the exact percentages."
         )
         self.draw_line()
-        self.line_about = (
-            "Each point covers five minutes. A red dot: the half hour before it was unusual. Move the mouse over a line to read it. "
-            + (
-                "Cold driving is left out. Filter cleaning and sensor checks are not recognised in your own file and can raise an alarm."
-                if self.trips[self.trip.currentIndex()][2]
-                else "Gaps are cold driving, filter cleaning and analyser checks."
-            )
+        self.line_about = f"Each point covers five minutes. Red dots mark alarms. {batch.timing(r)} " + (
+            "Cold driving is left out. Filter cleaning and sensor checks are not recognised in your own file and can raise an alarm."
+            if self.trips[self.trip.currentIndex()][2]
+            else "Gaps are cold driving, filter cleaning and analyser checks."
         )
         self.line_note.setText(
             "\n".join(
@@ -976,7 +989,7 @@ class Window(QMainWindow):
                 for part in (
                     (self.line_about,),
                     (ahead_words(r), "" if self.secret else r.get("why", "")),
-                    (peer_words(r), "" if self.secret else real_words(self.trip.currentText()), batch.aside(r)),
+                    (peer_words(r), "" if self.secret else self.sample_note(), batch.aside(r)),
                 )
             )
         )
@@ -991,10 +1004,13 @@ class Window(QMainWindow):
         x1 = float(r["now_h"][-1])
         top = float(np.nanmax(np.r_[r["normal_ratio"], r["now_ratio"]])) * 1.08
         step = next(s for s in (0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 1e9) if top / s <= 6)
-        gap = lambda h, v: (
-            np.insert(h, np.flatnonzero(np.diff(h) > 0.05) + 1, np.nan),
-            np.insert(v, np.flatnonzero(np.diff(h) > 0.05) + 1, np.nan),
-        )
+
+        def gap(h, v):
+            return (
+                np.insert(h, np.flatnonzero(np.diff(h) > 0.05) + 1, np.nan),
+                np.insert(v, np.flatnonzero(np.diff(h) > 0.05) + 1, np.nan),
+            )
+
         s = []
         if self.pinned:
             name, h, v = self.pinned
@@ -1057,7 +1073,7 @@ class Window(QMainWindow):
             ) + f", {self.start_text.text().lower()}"
         return f"""<!DOCTYPE html><html lang=en><meta charset=utf-8><title>NOxPrint {e(self.trip.currentText())}</title>
 <style>body{{font:16px/1.5 Bahnschrift,'Segoe UI',sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#191919}}img{{width:100%}}.s{{background:#fbb315;padding:8px 12px}}</style>
-<h1>{e(head)}</h1>{sim}<p>{e(detail)}</p><p>{e(r.get("why", ""))} {e(ahead_words(r))}</p><p>{e(peer_words(r))} {e(real_words(self.trip.currentText()))}</p>{own}<p>Trip: {e(self.trip.currentText())}<br>Fault added: {e(test)}<br>Made: {datetime.now():%d %B %Y, %H:%M} with NOxPrint {VERSION}</p>{pics}<p>{FOOT}</p></html>"""
+<h1>{e(head)}</h1>{sim}<p>{e(detail)}</p><p>{e(r.get("why", ""))} {e(ahead_words(r))}</p><p>{e(peer_words(r))} {e(self.sample_note())}</p>{own}<p>Trip: {e(self.trip.currentText())}<br>Fault added: {e(test)}<br>Made: {datetime.now():%d %B %Y, %H:%M} with NOxPrint {VERSION}</p>{pics}<p>{FOOT}</p></html>"""
 
 
 def best_window():
@@ -1081,6 +1097,12 @@ def report_crash(kind, error, trace):
         )
     except OSError:
         pass
+    if "--shots" in sys.argv or "--studio-check" in sys.argv:
+        if sys.stderr:
+            traceback.print_exception(kind, error, trace)
+        if QApplication.instance():
+            QApplication.exit(3)
+        return
     if QApplication.instance() and not QApplication.activeModalWidget():
         QMessageBox.critical(
             None,
@@ -1095,6 +1117,10 @@ def main():
             return print(OPTIONS)
         app = QApplication(sys.argv)  # the packaged program has no console
         return QMessageBox.information(None, f"NOxPrint {VERSION}", OPTIONS)
+    if "--scan" in sys.argv:
+        from .workflow import command
+
+        sys.exit(command(sys.argv[1:]))
     if "--check" in sys.argv:  # for a scheduled task: no window, one table in the folder
         folder = Path((sys.argv + [""])[sys.argv.index("--check") + 1] or "?")
         if not folder.exists():
@@ -1104,17 +1130,32 @@ def main():
         out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv[:-1] else None
         if out and out.suffix.lower() != ".csv" and not out.is_dir():
             sys.exit("Give --out a folder that exists or a name that ends with .csv")
-        table = batch.check_folder(folder, analyse.load_model())
+        if "--out" in sys.argv and out is None:
+            sys.exit("Give --out an existing folder or a CSV name.")
         if not out or out.is_dir():
             out = (out or (folder.parent if folder.is_file() else folder)) / (
                 f"NOxPrint results {datetime.now():%Y-%m-%d %H%M%S}.csv"
             )
-        batch.save(table, out)
-        batch.log(table, out.with_name("NOxPrint log.txt"), VERSION)
+        try:
+            batch.validate_output(folder, out)
+            table = batch.check_folder(folder, analyse.load_model())
+            if table.empty:
+                sys.exit("No input recordings found. Check the folder or file.")
+            batch.save(table, out)
+            batch.log(table, out.with_name("NOxPrint log.txt"), VERSION)
+        except (OSError, ValueError) as error:
+            sys.exit(str(error))
         if sys.stdout:
             sys.stdout.reconfigure(errors="replace")  # a console may not know every letter of a file name
             print(table[["File", "Trip", "Result", "Pattern"]].to_string(index=False))
         return
+    for flag in ("--shots", "--studio-check"):
+        if flag in sys.argv:
+            args = sys.argv[sys.argv.index(flag) + 1:]
+            if not args or not args[0].strip() or args[0].startswith("--"):
+                sys.exit(2)
+    if "--studio-check" in sys.argv and any(x in sys.argv for x in ("--classic", "--simple", "--lab", "--shots")):
+        sys.exit(2)
     sys.excepthook = report_crash
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
@@ -1123,14 +1164,30 @@ def main():
     colours.setColor(QPalette.Highlight, QColor(SUN))
     colours.setColor(QPalette.Accent, QColor(SUN))
     app.setPalette(colours)  # red is kept for alarms
-    Best = best_window()
+    if any(arg in sys.argv for arg in ("--lab", "--simple", "--shots")):
+        Best = best_window()
+    elif "--classic" in sys.argv:
+        from .workbench import Workbench
+
+        Best = Workbench
+    else:
+        from .studio import Studio
+
+        Best = Studio
     if "--shots" in sys.argv:
         from .self_check import run
 
         k = sys.argv.index("--shots")
         return run(app, Best(), Path(sys.argv[k + 1]), sys.argv[k + 2 :])
     w = Best()
+    if "--studio-check" in sys.argv:
+        w.auto = True
+        w.setAttribute(Qt.WA_ShowWithoutActivating)
     w.show()
+    if "--studio-check" in sys.argv and hasattr(w,"go"):
+        from .studio_check import check
+
+        check(app,w)
     sys.exit(app.exec())
 
 

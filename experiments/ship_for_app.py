@@ -72,7 +72,10 @@ def tests():
     u["right"] = u.system == u.named_system
     m = pd.read_csv(ROOT / "experiments/marine_result.csv")
     told = pd.read_csv(ROOT / "experiments/fault_shortlist.csv").query("answer != 'cannot tell'")
-    count = lambda d: [int(d.alarm.sum()), int(d.right.sum()), len(d)]
+
+    def count(d):
+        return [int(d.alarm.sum()), int(d.right.sum()), len(d)]
+
     return dict(
         first=[int(m.alarm.sum()), int((m.named == m.fault).sum()), len(m), int(m.false_alarm.sum())],
         injector=[

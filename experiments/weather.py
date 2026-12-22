@@ -4,16 +4,15 @@ Nothing was added to these trips. They had been opened before, so this is not a 
 import glob
 import os
 import sys
-import warnings
 from concurrent.futures import ProcessPoolExecutor
 
 os.environ.setdefault("LOKY_MAX_CPU_COUNT", "1")
-warnings.filterwarnings("ignore")
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-sys.path[:0] = ["src", "experiments"]
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
 from noxprint import analyse
 
 
@@ -21,8 +20,13 @@ def one(path):
     d = pd.read_parquet(path)
     r = analyse.analyse(d, analyse.load_model())
     on = d.co2_gs > 0.5
-    spread = lambda c: float(d[c].max() - d[c].min())
-    still = lambda c: float((d[c][on].diff() == 0).mean())
+
+    def spread(c):
+        return float(d[c].max() - d[c].min())
+
+    def still(c):
+        return float((d[c][on].diff() == 0).mean())
+
     judged = r["status"] != "short"
     return dict(
         test=os.path.basename(path)[:-8].split("__")[-1], family=os.path.basename(path).split("_")[0], judged=judged,

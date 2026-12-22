@@ -1,7 +1,7 @@
 table asks
 	lineageTag: d7b61fdb-86f8-4be3-be05-1e189af50a5d
 
-	measure Answer = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 848 290' font-family='Bahnschrift'>" & CALCULATE(MAX(asks[picture]), asks[page] = SELECTEDVALUE(asks[page], "Ship engine")) & "</svg>"
+	measure Answer = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 848 290' font-family='Bahnschrift'>" & CALCULATE(MAX(asks[picture]), asks[page] = SELECTEDVALUE(asks[page], "Engine queue")) & "</svg>"
 		lineageTag: d9f6ed45-3131-4ca0-b568-9a8d1dcee5d4
 		dataCategory: ImageUrl
 

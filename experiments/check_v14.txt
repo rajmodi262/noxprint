@@ -1,0 +1,13 @@
+1.4 reanalysis on previously used recordings. Equal weight per scored engine. CSV conversion in memory.
+                            trips  scored  any_alarm  checks  skipped  forecast  avg_pct
+source fault
+CSV    healthy 0               77      47          4    2059     1732         5    3.545
+       less NOx removed 10     77      47         45    2059     1732         5   81.766
+       less NOx removed 5      77      47         38    2059     1732         5   56.218
+       sensor drift 10         77      47         47    2059     1732         5   82.417
+       sensor stuck 0          77      47         45    2059     1732         5   95.745
+EPA    healthy 0               77      47          3    1906     1729         6    2.593
+       less NOx removed 10     77      47         46    1906     1729         6   83.978
+       less NOx removed 5      77      47         35    1906     1729         6   58.112
+       sensor drift 10         77      47         46    1906     1729         6   82.402
+       sensor stuck 0          77      47         45    1906     1729         6   95.745

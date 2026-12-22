@@ -7,7 +7,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 
-from second_engine_test import NAMES, READINGS, ROOT, WINDOW, ZIP, inputs, learn, read, targets
+from second_engine_test import NAMES, ROOT, WINDOW, ZIP, inputs, learn, read, targets
 
 OWN = 100  # seconds; the faults start after 122
 
@@ -21,7 +21,9 @@ def main():
         g = targets(d) - pd.DataFrame({k: inputs(d) @ b for k, b in coef.items()}, index=d.index)
         return g - g[g.index < OWN].median()
 
-    check = lambda g: g.rolling(WINDOW, min_periods=WINDOW // 2).median().dropna()
+    def check(g):
+        return g.rolling(WINDOW, min_periods=WINDOW // 2).median().dropna()
+
     quiet = {n: check(gaps(d)[lambda g: g.index >= OWN]).abs().max() for n, d in runs.items() if "_NF" in n}
     limit = (pd.DataFrame([v for n, v in quiet.items() if n.startswith("wltp")]).max() * 1.2).clip(lower=0.02)
     rows = []

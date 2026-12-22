@@ -1,13 +1,17 @@
 """Extra numbers for the frozen model, worked out after the sealed test. Nothing is retrained or tuned here. Writes more_results.txt and per_truck.csv."""
 
-import io, sys, warnings
+import io
+import sys
 
-warnings.filterwarnings("ignore")
-import numpy as np, pandas as pd, json, joblib
+import numpy as np
+import pandas as pd
+import json
+import joblib
 
-sys.path[:0] = ["src", "experiments"]
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
 from noxprint import features as X
-from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss, confusion_matrix
+from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
 
 F = json.load(open("models/frozen.json"))
 A = pd.read_parquet("data/cache/sealed.parquet")

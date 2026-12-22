@@ -9,11 +9,17 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-sys.path[:0] = ["src", "experiments"]
+sys.path.insert(0, "experiments")
+sys.path.insert(0, "src")
 from noxprint.fast import rolling_median
 
 out = []
-say = lambda *t: (out.append(" ".join(map(str, t))), print(*t))
+
+
+def say(*t):
+    return (out.append(" ".join(map(str, t))), print(*t))
+
+
 g = np.random.default_rng(0)
 
 
@@ -44,9 +50,12 @@ def cylinders():
     gap = gap.dropna()
     for a, b in ((2023, 2024), (2024, 2025)):
         weeks = {y: [w[c].to_numpy() for _, w in gap[gap.year == y].groupby("week")] for y in (a, b)}
-        med = lambda y: np.median(
-            np.concatenate([weeks[y][i] for i in g.integers(len(weeks[y]), size=len(weeks[y]))]), axis=0
-        )
+
+        def med(y):
+            return np.median(
+                np.concatenate([weeks[y][i] for i in g.integers(len(weeks[y]), size=len(weeks[y]))]), axis=0
+            )
+
         B = np.array([med(b) - med(a) for _ in range(2000)])
         real = np.median(np.concatenate(weeks[b]), 0) - np.median(np.concatenate(weeks[a]), 0)
         low, high = np.quantile(B, [0.025, 0.975], axis=0)

@@ -1,2 +1,8 @@
 # Store every file byte for byte: the locked files are proven by their hashes.
 * -text
+
+/private export-ignore
+/data export-ignore
+/dist export-ignore
+/build export-ignore
+/powerbi/NOxPrint.SemanticModel/definition/expressions.tmdl export-ignore

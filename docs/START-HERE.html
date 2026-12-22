@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOxPrint 3.0.1 · Diesel engineering studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;font:16px/1.54 'Segoe UI',sans-serif;color:#182f44}
+main{max-width:1180px;padding:0 30px;margin:auto}header{background:#08192a;color:#eef9ff}
+nav,section,.grid{display:flex;align-items:center;gap:24px}nav{justify-content:space-between;padding:20px 0;border-bottom:1px solid #294051}
+nav b{font-size:24px;letter-spacing:-.5px}small{color:#61dfca;font-weight:650;letter-spacing:1.4px}
+h1{font-size:clamp(34px,4.2vw,54px);letter-spacing:-1px;line-height:1.1;margin:16px 0}
+h2,h3,p{margin:6px 0 12px}section{padding:36px 0}section>div{flex:1}section p{color:#c2d3e3}
+video{width:53%;border:1px solid #264351;border-radius:14px;background:#030e19}
+a{color:#006458;font-weight:650;text-decoration:none}a:hover{text-decoration:underline}
+.btn{display:inline-block;border-radius:7px;background:#71ead0;color:#0b2a32;padding:11px 17px;margin-top:9px}
+.grid{align-items:stretch;gap:16px;margin:26px 0}.grid article{flex:1;background:#fff;border:1px solid #dae4eb;border-radius:11px;padding:20px}
+.num{font-weight:650;letter-spacing:1px;color:#087768;font-size:13px}
+img{width:100%;border-radius:10px}details{background:white;border-radius:8px;padding:16px;margin:12px 0}
+summary{cursor:pointer;font-weight:650}footer{padding:18px 0 48px;color:#526b82}
+code{overflow-wrap:anywhere;font-size:14px}
+@media(max-width:840px){.grid,section{display:block}video{width:100%;margin-top:20px}article{margin:15px 0}main{padding:0 18px}}
+</style></head>
+<body><header><main><nav><b>NOxPrint</b><small>ENGINEERING STUDIO &nbsp;/&nbsp; 3.0.1</small></nav>
+<section><div><small>OFFLINE &nbsp; · &nbsp; WINDOWS</small><h1>Which run needs a second look?</h1>
+<p>Inspect a diesel exhaust recording, compare operating conditions and give the next engineer a specific question to answer.</p>
+<a class="btn" href="Engine-B-handoff.html">Open sample investigation →</a></div>
+<video controls muted playsinline preload="metadata" poster="../src/noxprint/atlas/engine.png" src="../film/NOxPrint-3.0.mp4">Open the Blender walkthrough in the film folder.</video></section>
+</main></header><main>
+<div class="grid">
+<article><div class="num">01 &nbsp; / &nbsp; OPEN</div><h3>Start with public data</h3><p>Extract the Windows package and open <b>NOxPrint.exe</b>. Keep the _internal directory beside it. All six examples run locally.</p><p>The Blender assembly is an illustration. Drag to rotate or choose a labeled part.</p></article>
+<article><div class="num">02 &nbsp; / &nbsp; INVESTIGATE</div><h3>Compare B and E</h3><p>Engine B triggers 28 of 141 checks. Inspect the diagnostic score and ask what changed in the operating conditions.</p><p>Engine E has a high peer reading despite no change alert. A quiet score can miss an existing problem.</p></article>
+<article><div class="num">03 &nbsp; / &nbsp; HAND OFF</div><h3>Record a decision</h3><p>Choose Investigations and assign an owner. Record a question, select Awaiting peer and save.</p><p>Export a portable HTML or PDF review in Reports. Check identifiers and notes before sharing.</p></article>
+</div>
+<h2>Inside the command center</h2>
+<img src="pictures/studio3.png" alt="NOxPrint dashboard with an interactive diesel illustration, a diagnostic score over time and a review queue">
+<details><summary>What should I bring to a trial?</summary><p>Use a dedicated approved folder with completed engine recordings. For CSV, start with the fields <code>time_s, nox_ppm, co2_pct, co2_gs, exhaust_c</code>. Supply one sample per second and at least 93 minutes of usable driving. CSV estimates mass and lacks regeneration and calibration flags.</p><p>Use Data studio to verify the columns. Enter an explicit engine ID and date for each run to compare the same engine over time.</p></details>
+<details><summary>What does the forecast tell me?</summary><p>Engine B’s estimated NOx per CO2 over the next 30 minutes is 0.91 times the baseline, with a range of 0.40–1.95. This describes an emissions ratio. Component lifetime requires independent failure and maintenance data.</p></details>
+<details><summary>How can another engineer reproduce a result?</summary><p>Choose Reports and export MATLAB inputs. Keep the unedited file outside the recording folder. From the matlab directory run <code>r = nox_diagnose('path_to_export.csv')</code> and <code>sum(r.flagged)</code>. Python handles raw signal eligibility and feature construction.</p></details>
+<details><summary>Where is the data kept?</summary><p>Local history, settings, derived signals and attachments are held in the Windows user profile. An input folder and a separate export directory must be chosen explicitly for automated reporting. There is no automatic server upload.</p></details>
+<footer>Independent student project by Raj Modi. For supervised engineering evaluation only. Confirm findings independently. No safety or compliance use.</footer>
+</main></body></html>

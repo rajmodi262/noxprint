@@ -1,5 +1,7 @@
 """Check every recording in a folder and write one table, so nobody has to open the files one by one."""
 
+import csv
+import os
 import re
 import sys
 import tempfile
@@ -27,7 +29,7 @@ COLUMNS = [
 ]
 
 
-def trips(path):
+def trips(path, mapping=None):
     """(trip name, table, note) for every trip in one file."""
     kind = path.suffix.lower()
     if kind == ".parquet":
@@ -35,25 +37,32 @@ def trips(path):
             d = pd.read_parquet(path)
         except Exception as e:
             raise ValueError("This Parquet file is damaged.") from e
-        if lost := {"nox_ppm", "nox_gs", "co2_gs", "co2_pct", "exhaust_c", "cold", "regen", "zero_check"} - set(
-            d.columns
-        ):
+        if lost := {
+            "time_s",
+            "nox_ppm",
+            "nox_gs",
+            "co2_gs",
+            "co2_pct",
+            "exhaust_c",
+            "cold",
+            "regen",
+            "zero_check",
+        } - set(d.columns):
             raise ValueError(f"This Parquet file was not made by NOxPrint. Missing: {', '.join(sorted(lost))}.")
-        yield path.stem, d, ""
+        yield path.stem, d, "Parquet with supplied mass and quality flags."
     elif kind == ".xlsx":
-        from .loader import build_cache
+        from .loader import read_workbook
 
-        with tempfile.TemporaryDirectory() as out:
-            build_cache(path, out)
-            for p in sorted(Path(out).glob("*.parquet")):
-                yield p.stem.split("__")[-1], pd.read_parquet(p), ""
+        for name, _, table, _ in read_workbook(path):
+            yield name, table, "EPA workbook."
     else:
         table = csv_input.read(path)
-        choice = csv_input.guess(list(table.columns))
+        choice = mapping or csv_input.guess(list(table.columns))
         yield (
             path.stem,
             csv_input.convert(table, choice),
-            "Columns matched automatically: "
+            "CSV estimates NOx mass and uses 250 C for cold operation. No zero-check or regeneration flags. "
+            + ("Saved mapping: " if mapping else "Columns matched automatically: ")
             + ", ".join(f"{csv_input.FIELDS[k][0]} = {c} ({u})" for k, (c, u) in choice.items()),
         )
 
@@ -72,7 +81,8 @@ def row(file, trip, r, note):
             *peer(r),
             "",
             "",
-            r["why_short"]
+            (note + " " if note else "")
+            + r["why_short"]
             + ("" if r["still"] else f" {r['windows']} usable windows, {r['needed']} needed.")
             + silence(r),
         ]
@@ -90,8 +100,18 @@ def row(file, trip, r, note):
         *peer(r),
         r["advice"] if found else "",
         round(r["top"], 3),
-        " ".join((note + silence(r) + " " + r.get("doubt", "") + also + " " + aside(r)).split()),
+        " ".join((note + silence(r) + " " + timing(r) + " " + r.get("doubt", "") + also + " " + aside(r)).split()),
     ]
+
+
+def timing(r):
+    spans = r["span_min"]
+    span = f"{spans.min():.0f}-{spans.max():.0f}" if spans.min() != spans.max() else f"{spans[0]:.0f}"
+    text = f"{len(spans)} checks of {span} min. {r['skipped_checks']} skipped for gaps."
+    if r["status"] == "pattern":
+        first = r["flagged"].argmax()
+        text += f" First alert covers minutes {r['check_start_h'][first] * 60:.0f} to {r['first_h'] * 60:.0f}."
+    return text
 
 
 def peer(r):
@@ -126,7 +146,7 @@ def silence(r):
 
 def safe(value):
     """A spreadsheet must not run a file name as a formula."""
-    return "'" + value if isinstance(value, str) and value[:1] in "=+-@" and value else value
+    return "'" + value if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")) else value
 
 
 def by_number(path):
@@ -134,16 +154,53 @@ def by_number(path):
     return [(0, int(t), "") if t.isdigit() else (1, 0, t) for t in re.split(r"(\d+)", path.name.lower()) if t]
 
 
-def check_folder(folder, model, step=lambda done, total: True):
-    """One row per trip. `step` is called before each file and may return False to stop. A file that cannot be read gets a row that says why, and the rest still run. One file is fine, too."""
-    files = sorted(
+def is_report(path):
+    """Recognize previous exports even under custom file names or another locale."""
+    if path.suffix.lower() != ".csv":
+        return False
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            header = f.readline(4096)
+        return any(next(csv.reader([header], delimiter=sep)) == COLUMNS for sep in (",", ";"))
+    except (OSError, UnicodeError, csv.Error):
+        return False
+
+
+def validate_output(source, path):
+    if not path.parent.is_dir():
+        raise ValueError("Choose an existing output folder.")
+    if path.is_symlink() or (
+        source.is_file() and (source.resolve() == path.resolve() or (path.exists() and source.samefile(path)))
+    ):
+        raise ValueError("Choose an output different from the input file.")
+    if path.exists() and not is_report(path):
+        raise ValueError("Choose a new CSV name. This file is not a NOxPrint report.")
+    log_path = path.with_name("NOxPrint log.txt")
+    if log_path.is_symlink() or (log_path.exists() and source.is_file() and source.samefile(log_path)):
+        raise ValueError("The log path conflicts with an input. Choose another output folder.")
+    if log_path.exists():
+        with log_path.open("rb") as f:
+            if f.readline(128).rstrip() != LOG_HEADER.strip().encode():
+                raise ValueError("The log path contains another file. Choose another output folder.")
+
+
+def recordings(folder):
+    return sorted(
         (
             p
             for p in ([Path(folder)] if Path(folder).is_file() else Path(folder).iterdir())
-            if p.suffix.lower() in KINDS and not p.name.startswith(("~$", "NOxPrint results", "NOxPrint log"))
+            if p.is_file()
+            and p.suffix.lower() in KINDS
+            and not p.name.startswith(("~$", "NOxPrint results", "NOxPrint log"))
+            and not is_report(p)
         ),
         key=by_number,
     )
+
+
+def check_folder(folder, model, step=lambda done, total: True):
+    """One row per trip. `step` is called before each file and may return False to stop. A file that cannot be read gets a row that says why, and the rest still run. One file is fine, too."""
+    files = recordings(folder)
     rows = []
     for i, p in enumerate(files):
         if step(i, len(files)) is False:
@@ -169,8 +226,20 @@ def excel_style():
 
 
 def save(table, path):
-    # the mark at the start lets Excel show every letter correctly
-    table.to_csv(path, index=False, encoding="utf-8-sig", **excel_style())
+    """Publish a complete file, never truncate an existing source or a partial report."""
+    path = Path(path)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, suffix=".tmp") as stream:
+        tmp = Path(stream.name)
+    try:
+        table.to_csv(tmp, index=False, encoding="utf-8-sig", **excel_style())
+        if path.is_symlink() or (path.exists() and not is_report(path)):
+            raise ValueError("Refusing to replace a file that is not a NOxPrint report.")
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+LOG_HEADER = "Time\tNOxPrint\tLimits\tFile\tTrip\tResult\tPattern\tHighest score\n"
 
 
 def log(table, path, version):
@@ -180,7 +249,7 @@ def log(table, path, version):
     new = not path.exists()
     with path.open("a", encoding="utf-8") as f:
         if new:
-            f.write("Time\tNOxPrint\tLimits\tFile\tTrip\tResult\tPattern\tHighest score\n")
+            f.write(LOG_HEADER)
         for r in table.itertuples(index=False):
             f.write(
                 f"{datetime.now():%Y-%m-%d %H:%M:%S}\t{version}\t{analyse.LIMITS_MARK}\t{r[0]}\t{r[1]}\t{r[2]}\t{r[3]}\t{r[-2]}\n"

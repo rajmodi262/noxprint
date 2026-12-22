@@ -1,15 +1,21 @@
 """Engines with a real catalyst code or a failed official NOx test, beside NOxPrint's two checks. Looked at after the recall test, so this is evidence to follow up, not a second sealed test."""
 
-import re, sys
+import re
+import sys
 from multiprocessing import Pool
 from pathlib import Path
-import numpy as np, pandas as pd
+import numpy as np
+import pandas as pd
 
 sys.path.insert(0, "experiments")
 import recall_test as T
 
 LIMIT = 0.5942
-key = lambda x: re.sub(r"1\s*hz|xml|test|[\s_\-.()]", "", str(x).lower())
+
+
+def key(x):
+    return re.sub(r"1\s*hz|xml|test|[\s_\-.()]", "", str(x).lower())
+
 
 if __name__ == "__main__":
     c = pd.read_csv("experiments/fault_codes.csv")
@@ -48,7 +54,10 @@ if __name__ == "__main__":
         return q.iloc[0] if len(q) else None
 
     x = [info(r) for r in t.itertuples()]
-    num = lambda v: pd.to_numeric(v, errors="coerce")
+
+    def num(v):
+        return pd.to_numeric(v, errors="coerce")
+
     t["family"] = [
         Path(f).stem.split("__")[0].split("_", 1)[1]
         if s == "recall"

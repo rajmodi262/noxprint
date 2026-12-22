@@ -100,7 +100,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#221F25'"
+                      "Value": "'#142938'"
                     }
                   }
                 }
@@ -131,7 +131,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#221F25'"
+                      "Value": "'#142938'"
                     }
                   }
                 }
@@ -216,7 +216,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "My tests were about",
+                    "value": "Test category",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#F3BF4C",

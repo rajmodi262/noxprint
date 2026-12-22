@@ -1,7 +1,9 @@
 """Do impossible exhaust temperatures (above 650 C) change any result? Same check with those seconds removed."""
 
-import pathlib, sys
-import numpy as np, pandas as pd
+import pathlib
+import sys
+import numpy as np
+import pandas as pd
 
 sys.path.insert(0, "src")
 from noxprint import analyse as A

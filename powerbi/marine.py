@@ -7,11 +7,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "experiments"), str(ROOT / "business")]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "business"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 import build_calculator as money
 import marine_test as bench
 import ship_test as ship
+
+ROOT = Path(__file__).resolve().parents[1]
 
 RED, CYAN, GREY, INK, DARK = "%23ff5a3c", "%2343d6e6", "%239fb4c0", "%23eaf2f6", "%23223642"
 
@@ -21,7 +23,10 @@ def label(x, y, s, size=15, c=GREY, anchor="middle", weight=400):
 
 
 SPOTS = json.loads((ROOT / "powerbi/pictures/ship_spots.json").read_text())
-AT = lambda scene, name: (SPOTS[scene][name][0] * 1280, SPOTS[scene][name][1] * 720)  # a page is 1280 by 720
+
+
+def AT(scene, name):
+    return (SPOTS[scene][name][0] * 1280, SPOTS[scene][name][1] * 720)  # a page is 1280 by 720
 
 
 def engine_rows(gap):
@@ -129,7 +134,8 @@ def engine_tests():
     return pd.DataFrame(out)
 
 
-NOX_X = lambda v: 330 + 560 * np.log10(v / 0.4) / np.log10(12 / 0.4)  # log scale from 0.4 to 12 g/kg
+def NOX_X(v):
+    return 330 + 560 * np.log10(v / 0.4) / np.log10(12 / 0.4)  # log scale from 0.4 to 12 g/kg
 
 
 def mtu_rows():
@@ -153,7 +159,10 @@ def mtu_rows():
 
 def raw():
     """The ship's records as they were typed: one table for the main engine, one for the two generators."""
-    book = lambda name: pd.read_excel(ROOT / f"data/ship/{name}.xlsx", sheet_name=None).items()
+
+    def book(name):
+        return pd.read_excel(ROOT / f"data/ship/{name}.xlsx", sheet_name=None).items()
+
     main = pd.concat([x.assign(year=y) for y, x in book("main_engine_2022_2025")])
     both = pd.concat(
         [x.assign(side=s, year=y) for s in ("port", "starboard") for y, x in book(f"{s}_generator_2021_2025")]

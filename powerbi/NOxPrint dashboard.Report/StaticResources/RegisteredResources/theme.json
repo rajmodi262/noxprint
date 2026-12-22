@@ -2,13 +2,13 @@
   "name": "theme.json",
   "dataColors": [
     "#F3BF4C",
-    "#D3D6DC",
-    "#3FD1A8",
+    "#AECDE0",
+    "#56DBBF",
     "#FF6B4A",
-    "#8C8791",
+    "#879EAE",
     "#6FB4E8"
   ],
-  "background": "#221F25",
+  "background": "#142938",
   "foreground": "#FFFFFF",
   "tableAccent": "#F3BF4C",
   "visualStyles": {
@@ -18,7 +18,7 @@
           {
             "backgroundColor": {
               "solid": {
-                "color": "#0C0B0D"
+                "color": "#07121D"
               }
             },
             "foregroundColor": {
@@ -28,7 +28,7 @@
             },
             "borderColor": {
               "solid": {
-                "color": "#4B4650"
+                "color": "#426073"
               }
             },
             "transparency": 0,
@@ -42,7 +42,7 @@
             "$id": "Available",
             "backgroundColor": {
               "solid": {
-                "color": "#221F25"
+                "color": "#142938"
               }
             },
             "foregroundColor": {
@@ -52,13 +52,13 @@
             },
             "inputBoxColor": {
               "solid": {
-                "color": "#2C2830"
+                "color": "#1B3345"
               }
             },
             "border": true,
             "borderColor": {
               "solid": {
-                "color": "#4B4650"
+                "color": "#426073"
               }
             },
             "transparency": 0,
@@ -69,7 +69,7 @@
             "$id": "Applied",
             "backgroundColor": {
               "solid": {
-                "color": "#4B4650"
+                "color": "#426073"
               }
             },
             "foregroundColor": {
@@ -79,13 +79,13 @@
             },
             "inputBoxColor": {
               "solid": {
-                "color": "#2C2830"
+                "color": "#1B3345"
               }
             },
             "border": true,
             "borderColor": {
               "solid": {
-                "color": "#4B4650"
+                "color": "#426073"
               }
             },
             "transparency": 0,

@@ -2,6 +2,11 @@
 a V engine in slices, a lorry and the machine that cleans the rows. engines_to_powerbi.py runs this file after ship_engine.py,
 whose shapes (box, lathe, pipe, ...) and materials it uses. All of it is an illustration, not a drawing of a real product."""
 
+import math
+import numpy as np
+from mathutils import Matrix, Vector
+from ship_engine import M, PARTS, bolts, box, frame, lathe, material, part, pipe, rod, solid, tube_faces
+
 FRONT = (0, -1, 0)  # the camera looks from here
 for k, v in {
     "copper": (10, (0.85, 0.36, 0.18), 1, 0.25, 0),
@@ -47,7 +52,10 @@ def spring(at, axis, r, wire, turns, length, mat="steel"):
 def blades(at, n, inner, outer, wrap, thick, mat, sign=1, worn=()):
     """Curved blades on a shaft along x. inner and outer: (x, radius) from the front to the back of the blade."""
     inner, outer, k = np.array(inner), np.array(outer), np.linspace(0, 1, 9)
-    line = lambda p: np.array([np.interp(k, np.linspace(0, 1, len(p)), p[:, i]) for i in (0, 1)]).T
+
+    def line(p):
+        return np.array([np.interp(k, np.linspace(0, 1, len(p)), p[:, i]) for i in (0, 1)]).T
+
     a, b = line(inner), line(outer)
     for i in range(n):
         tip = b if i not in worn else a + (b - a) * (0.45 + 0.35 * np.abs(np.sin(k * 9 + i)))[:, None]
@@ -178,7 +186,10 @@ def injector():
 # ---------- cleaning of the exhaust: the gas goes from left to right
 def exhaust():
     z, along = 1.7, (1, 0, 0)
-    can = lambda x0, x1, r: section((0, 0, z), along, [(x0 - 0.55, 0.44), (x0, r), (x1, r), (x1 + 0.55, 0.44), (x1 + 0.55, 0.38), (x1, r - 0.06), (x0, r - 0.06), (x0 - 0.55, 0.38)], "steel", 90, 45)  # fmt: skip
+
+    def can(x0, x1, r):
+        return section((0, 0, z), along, [(x0 - 0.55, 0.44), (x0, r), (x1, r), (x1 + 0.55, 0.44), (x1 + 0.55, 0.38), (x1, r - 0.06), (x0, r - 0.06), (x0 - 0.55, 0.38)], "steel", 90, 45)  # fmt: skip
+
     part("pipe_in")
     pipe(
         [(-7.2, 0, z + 1.5), (-6.7, 0, z + 1.35), (-6.3, 0, z + 0.5), (-5.9, 0, z + 0.06), (-5.35, 0, z)],
