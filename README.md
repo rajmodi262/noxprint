@@ -158,3 +158,13 @@ python run_app.py --check "C:\path\to\trips"
 ## Author
 
 **Raj Modi**, 2026. All rights reserved ([licence](LICENSE)). Libraries keep [their own licences](docs/REFERENCE.md#libraries-and-their-licences), and the data belongs to [its publishers](docs/PRIOR_WORK.md#data-from-others).
+
+## How the data flows
+
+```mermaid
+flowchart LR
+  C["Recording, CSV"] --> W["Five-minute windows"] --> L["Learn the engine's own normal"]
+  L --> H["Health alert"] & D["Fault pattern"] & F["Next 30 minutes"]
+  H & D & F --> S["Windows studio"] --> R["Review and handoff"]
+  T["22 CSV tables"] --> G[("PostgreSQL")] --> B["Power BI, 33 views"]
+```
