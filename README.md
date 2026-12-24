@@ -1,6 +1,6 @@
 <h1 align="center">NOxPrint</h1>
 
-**NOxPrint 3.0.1** is an offline Windows studio for reviewing diesel exhaust recordings. Engineers can inspect the signal behind an alert, compare matched operating periods on the same engine, test the forecast against subsequent measurements and hand a traceable case to the next shift.
+**NOxPrint 3.0.2** is an offline Windows studio for reviewing diesel exhaust recordings. Engineers can inspect the signal behind an alert, compare matched operating periods on the same engine, test the forecast against subsequent measurements and hand a traceable case to the next shift.
 
 [Pilot toolkit and recovery](docs/PILOT.md) · [Studio guide](docs/STUDIO_3.md) · [Product and pilot plan](docs/RELEASE_3_PLAN.md) · [Walkthrough](docs/START-HERE.html) · [Blender film](film/NOxPrint-3.0.mp4) · [Editable assembly](film/NOxPrint-Assembly.blend) · [MATLAB verification](matlab/README.md)
 
@@ -23,7 +23,7 @@ The analytics from **version 1.4** include gap-aware checks and a forecast with 
 <img alt="MATLAB" src="https://img.shields.io/badge/MATLAB-R2026b_verified-F3BF4C?style=flat-square&labelColor=2C2830">
 <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-33_views-F3BF4C?style=flat-square&logo=postgresql&logoColor=white&labelColor=2C2830">
 <img alt="Power BI" src="https://img.shields.io/badge/Power_BI-8_%2B_17_pages-F3BF4C?style=flat-square&logo=powerbi&logoColor=white&labelColor=2C2830">
-<img alt="Tests" src="https://img.shields.io/badge/tests-177_passing-3FD1A8?style=flat-square&labelColor=2C2830">
+<img alt="Tests" src="https://img.shields.io/badge/tests-178_passing-3FD1A8?style=flat-square&labelColor=2C2830">
 <img alt="Rules" src="https://img.shields.io/badge/rules_written_first-20_of_29_passed-F3BF4C?style=flat-square&labelColor=2C2830">
 </p>
 
@@ -93,7 +93,7 @@ Student prototype. It supports a technician's check and must not be used for saf
 ```text
 raw public data ──► PostgreSQL ──► clean tables + 33 views ──► Power BI (8 + 17 pages)
                         │
-                        └──► Python method ──► desktop app · folder check · 151 tests
+                        └──► Python method ──► desktop app · folder check · 178 tests
                                     │
                                     └──► MATLAB functions, checked number by number
 ```
@@ -110,9 +110,9 @@ raw public data ──► PostgreSQL ──► clean tables + 33 views ──►
 
 ## Run it
 
-**Version 3.0.1** is a local build. Open the extracted Windows folder and launch NOxPrint.exe. The packaged guide is START-HERE.html. See the [operator and release guide](docs/STUDIO_3.md).
+**[Download NOxPrint 3.0.2 for Windows](https://github.com/rajmodi262/noxprint/releases/tag/v3.0.2)** (175 MB, Windows 10 or 11, 64-bit). Unzip everything, then open `NOxPrint.exe`. The installer on the same page adds a Start menu entry. No Python or internet needed. Neither file is signed, so Windows may show a warning. See the [operator guide](docs/STUDIO_3.md).
 
-**Earlier Windows release** [NOxPrint 1.3](https://github.com/rajmodi262/noxprint/releases/latest) (133 MB). Unzip it, open `NOxPrint.exe`, choose Engine C and press "Follow the exhaust". No Python or internet needed.
+Third-party licences are in the `licenses` folder of the download. [What changed in 3.0.2](docs/STUDIO_3.md#changed-in-302).
 
 From source, on Windows:
 
@@ -128,7 +128,7 @@ Check a whole folder of trips without a window:
 python run_app.py --check "C:\path\to\trips"
 ```
 
-- **The Windows program:** Build 3.0.1 with 64-bit Python 3.11 and PyInstaller 6.22.3. [Build instructions](docs/STUDIO_3.md#rebuild-and-check).
+- **The Windows program:** Build 3.0.2 with 64-bit Python 3.11 and PyInstaller 6.22.3. [Build instructions](docs/STUDIO_3.md#rebuild-and-check).
 - **The Power BI reports:** Run `python powerbi/configure_files.py` to connect the local exports. Then open `powerbi/NOxPrint dashboard.pbip` and press Refresh. Details in [using the report](docs/USING_IT.md#the-power-bi-report).
 - **MATLAB:** open `matlab/test_nox_score.m` and press Run. Steps in [matlab/README.md](matlab/README.md).
 

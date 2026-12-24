@@ -7,6 +7,8 @@ import time
 
 import numpy as np
 import pytest
+from PySide6.QtCore import QEvent, Qt
+from PySide6.QtGui import QMouseEvent
 from PySide6.QtWidgets import QApplication
 
 from noxprint import app as UI
@@ -41,7 +43,7 @@ def test_title_names_the_trip_and_the_result_can_be_copied(window):
 
 def test_a_kept_line_stays_for_the_next_engine(window):
     def names():
-        return [s.name() for s in window.line.chart().series()]
+        return window.line.names()
 
     window.pin()
     first = window.trip.currentText()
@@ -50,6 +52,18 @@ def test_a_kept_line_stays_for_the_next_engine(window):
     assert f"Kept: {first}" in names()
     window.pin(False)
     assert not any(n.startswith("Kept") for n in names())
+
+
+def test_the_chart_names_the_reading_under_the_mouse(window, monkeypatch):
+    said = []
+    monkeypatch.setattr(UI.QToolTip, "showText", lambda at, text, *_: said.append(text))
+    chart = window.line
+    chart.resize(700, 400)
+    name, xs, ys, *_ = chart.series[0]
+    k = int(np.flatnonzero(np.isfinite(ys))[0])
+    at = chart.place(chart.places()[1], xs[k], ys[k])
+    chart.mouseMoveEvent(QMouseEvent(QEvent.MouseMove, at, at, Qt.NoButton, Qt.NoButton, Qt.NoModifier))
+    assert said and said[0].startswith(name) and "g/kg" in said[0]
 
 
 def test_the_game_counts(window):

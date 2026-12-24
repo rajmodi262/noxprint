@@ -68,7 +68,7 @@ def manifest(pilot=False):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=ROOT / "dist/3.0.1/NOxPrint-3.0.1-Source.zip")
+    parser.add_argument("--out", type=Path, default=ROOT / "dist/3.0.2/NOxPrint-3.0.2-Source.zip")
     parser.add_argument("--pilot", action="store_true", help="Include the reviewed pilot companion files.")
     args = parser.parse_args()
     dest = args.out

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import analyse, batch, intelligence
 
-VERSION = "3.0.1"
+VERSION = "3.0.2"
 # Keep cached case IDs and team snapshots stable across UI patches.
 ANALYSIS_VERSION = "3.0"
 DEMO = (analyse.HOME / "samples").resolve()

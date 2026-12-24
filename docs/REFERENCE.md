@@ -117,7 +117,7 @@ Typeface: Bahnschrift, or Segoe UI. Red is never decoration, and every red mark 
 
 | Library | Licence |
 |---|---|
-| Qt for Python (PySide6, shiboken6) 6.12.1 | LGPL 3.0. It is used as separate files, so it can be replaced |
+| Qt for Python (PySide6, shiboken6) 6.12.1 | LGPL 3.0. It is used as separate files, so it can be replaced. Qt Charts and Qt Virtual Keyboard are GPL-only and are not shipped |
 | NumPy 2.2.6, pandas 2.2.3, SciPy 1.17.1, scikit-learn 1.7.2, joblib 1.3.2, threadpoolctl 3.8.0, python-dateutil 4.0.0 | BSD, 3 clauses |
 | Apache Arrow (pyarrow) 22.0.0 | Apache 2.0 |
 | python-calamine 0.8.3, pytz 2026.6 | MIT |

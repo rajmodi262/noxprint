@@ -13,9 +13,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from PySide6.QtCharts import QChart, QChartView, QLineSeries, QScatterSeries, QValueAxis
-from PySide6.QtCore import QBuffer, QMargins, QObject, QPointF, QRunnable, Qt, QThreadPool, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPalette, QPen, QShortcut
+from PySide6.QtCore import QBuffer, QObject, QPointF, QRectF, QRunnable, Qt, QThreadPool, QTimer, Signal
+from PySide6.QtGui import QColor, QFont, QFontMetricsF, QIcon, QPainter, QPalette, QPen, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QComboBox,
@@ -218,67 +217,114 @@ def png(picture):
     return base64.b64encode(bytes(b.data())).decode()
 
 
-class Chart(QChartView):
+class Chart(QWidget):
+    """A small line and dot plot, painted here because Qt Charts is GPL-only."""
+
     def __init__(self, x_title, y_title):
-        super().__init__(QChart())
-        self.setRenderHint(QPainter.Antialiasing)
-        self.setFrameShape(QFrame.NoFrame)
+        super().__init__()
         self.setMinimumHeight(150)
-        c = self.chart()
-        c.setTheme(QChart.ChartThemeDark)
-        c.setBackgroundBrush(QColor(PAGE))
-        c.setBackgroundRoundness(0)
-        self.setBackgroundBrush(QColor(PAGE))
-        c.setMargins(QMargins(0, 4, 8, 0))
-        c.legend().setAlignment(Qt.AlignTop)
-        c.legend().setFont(QFont("Bahnschrift", 9))
-        c.legend().setLabelColor(QColor(INK))
-        self.axes = []
-        for title, side in ((x_title, Qt.AlignBottom), (y_title, Qt.AlignLeft)):
-            a = QValueAxis()
-            a.setTitleText(title)
-            a.setTitleFont(QFont("Bahnschrift", 10))
-            a.setLabelsFont(QFont("Bahnschrift", 9))
-            a.setTitleBrush(QColor(SOFT))
-            a.setLabelsColor(QColor(SOFT))
-            a.setGridLineColor(QColor(GRID))
-            a.setLinePenColor(QColor("#5b6c86"))
-            a.setLabelFormat("%g")
-            c.addAxis(a, side)
-            self.axes.append(a)
+        self.setMouseTracking(True)
+        self.titles, self.tip = (x_title, y_title), None
+        self.clear()
+
+    def clear(self):
+        self.series, self.spans = [], ((0, 1, 1), (0, 1, 1))
+        self.update()
 
     def draw(self, series, x, y, tip):
-        c = self.chart()
-        c.removeAllSeries()
-        for a, (lo, hi, step) in zip(self.axes, (x, y)):
-            a.setRange(lo, hi)
-            a.setTickType(QValueAxis.TicksDynamic)
-            a.setTickAnchor(0)
-            a.setTickInterval(step)
-        for name, xs, ys, colour, style in series:
-            for k, (p, q) in enumerate(self.parts(xs, ys) if style != "dots" else [(xs, ys)]):
-                s = QScatterSeries() if style == "dots" else QLineSeries()
-                s.append([QPointF(float(a), float(b)) for a, b in zip(p, q)])
-                s.setName(name)
-                if style == "dots":
-                    s.setMarkerSize(9)
-                    s.setColor(QColor(colour))
-                    s.setBorderColor(QColor(PAGE))
+        self.series, self.spans, self.tip = series, (x, y), tip
+        self.update()
+
+    def names(self):
+        return list(dict.fromkeys(s[0] for s in self.series))
+
+    def places(self):
+        """Legend rows that fit the width, and the plot area under them."""
+        f, rows, x = QFontMetricsF(QFont("Bahnschrift", 9)), [[]], 0
+        for name in self.names():
+            w = f.horizontalAdvance(name) + 24
+            if rows[-1] and x + w > self.width() - 16:
+                rows.append([])
+                x = 0
+            rows[-1].append((name, w))
+            x += w
+        top = 14 + 18 * len(rows)
+        return rows, QRectF(56, top, max(self.width() - 72, 1), max(self.height() - top - 52, 1))
+
+    def place(self, area, x, y):
+        (x0, x1, _), (y0, y1, _) = self.spans
+        return QPointF(
+            area.left() + area.width() * (float(x) - x0) / (x1 - x0),
+            area.bottom() - area.height() * (float(y) - y0) / (y1 - y0),
+        )
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
+        p.fillRect(self.rect(), QColor(PAGE))
+        rows, area = self.places()
+        small = QFont("Bahnschrift", 9)
+        p.setFont(small)
+        colours = {s[0]: s[3] for s in reversed(self.series)}
+        for k, row in enumerate(rows):
+            x = (self.width() - sum(w for _, w in row)) / 2
+            for name, w in row:
+                p.fillRect(QRectF(x, 15 + 18 * k, 7, 7), QColor(colours[name]))
+                p.setPen(QColor(INK))
+                p.drawText(QRectF(x + 12, 9 + 18 * k, w, 18), Qt.AlignLeft | Qt.AlignVCenter, name)
+                x += w
+        for n, (lo, hi, step) in enumerate(self.spans):
+            for v in np.arange(np.ceil(lo / step - 1e-9), hi / step + 1e-9) * step + 0.0:
+                at = self.place(area, *((v, self.spans[1][0]) if n == 0 else (self.spans[0][0], v)))
+                p.setPen(QColor(GRID))
+                if n == 0:
+                    p.drawLine(QPointF(at.x(), area.top()), QPointF(at.x(), area.bottom()))
                 else:
-                    pen = QPen(QColor(colour), 2.5 if style == "bold" else 2)
-                    if style == "dash":
-                        pen.setStyle(Qt.DashLine)
-                    s.setPen(pen)
-                c.addSeries(s)
-                s.attachAxis(self.axes[0])
-                s.attachAxis(self.axes[1])
-                s.hovered.connect(
-                    lambda pt, on, name=name: (
-                        QToolTip.showText(self.cursor().pos(), f"{name}\n{tip(pt)}") if on else QToolTip.hideText()
-                    )
-                )
-                if k or (s.name() == "Forecast" and style == "dots"):
-                    c.legend().markers(s)[0].setVisible(False)
+                    p.drawLine(QPointF(area.left(), at.y()), QPointF(area.right(), at.y()))
+                p.setPen(QColor(SOFT))
+                box = QRectF(at.x() - 30, at.y() + 5, 60, 16) if n == 0 else QRectF(at.x() - 40, at.y() - 8, 34, 16)
+                p.drawText(box, Qt.AlignCenter if n == 0 else Qt.AlignRight | Qt.AlignVCenter, f"{v:g}")
+        p.setPen(QColor("#5b6c86"))
+        p.drawLine(area.bottomLeft(), area.bottomRight())
+        p.drawLine(area.topLeft(), area.bottomLeft())
+        p.setPen(QColor(SOFT))
+        p.setFont(QFont("Bahnschrift", 10))
+        p.drawText(QRectF(area.left(), self.height() - 28, area.width(), 20), Qt.AlignCenter, self.titles[0])
+        p.save()
+        p.translate(12, area.center().y())
+        p.rotate(-90)
+        p.drawText(QRectF(-area.height() / 2 - 30, -10, area.height() + 60, 20), Qt.AlignCenter, self.titles[1])
+        p.restore()
+        p.setClipRect(area.adjusted(-6, -6, 6, 1))
+        for _name, xs, ys, colour, style in self.series:
+            if style == "dots":
+                p.setPen(QPen(QColor(PAGE), 1))
+                p.setBrush(QColor(colour))
+                for x, y in zip(xs, ys):
+                    if np.isfinite(y):
+                        p.drawEllipse(self.place(area, x, y), 4.5, 4.5)
+                continue
+            pen = QPen(QColor(colour), 2.5 if style == "bold" else 2)
+            if style == "dash":
+                pen.setStyle(Qt.DashLine)
+            p.setPen(pen)
+            for part in self.parts(xs, ys):
+                p.drawPolyline([self.place(area, x, y) for x, y in zip(*part)])
+        p.end()
+
+    def mouseMoveEvent(self, e):
+        """Name the nearest reading within 12 pixels."""
+        area, at, best = self.places()[1], e.position(), (12, None)
+        for name, xs, ys, _, _ in self.series:
+            for x, y in zip(xs, ys):
+                if np.isfinite(y):
+                    d = (self.place(area, x, y) - at).manhattanLength()
+                    if d < best[0]:
+                        best = d, f"{name}\n{self.tip(QPointF(float(x), float(y)))}"
+        if best[1]:
+            QToolTip.showText(e.globalPosition().toPoint(), best[1], self)
+        else:
+            QToolTip.hideText()
 
     @staticmethod
     def parts(xs, ys):
@@ -954,7 +1000,7 @@ class Window(QMainWindow):
             w.setEnabled(r["status"] != "short")
         if r["status"] == "short":
             for c in (self.curve, self.line):
-                c.chart().removeAllSeries()
+                c.clear()
             self.curve_note.setText("")
             self.line_note.setText("")
             return

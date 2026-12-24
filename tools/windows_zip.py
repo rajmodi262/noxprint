@@ -9,8 +9,8 @@ root = Path(__file__).resolve().parents[1]
 
 def main():
     opt = argparse.ArgumentParser()
-    opt.add_argument("--dir", type=Path, default=root / "dist/3.0.1/NOxPrint")
-    opt.add_argument("--out", type=Path, default=root / "dist/3.0.1/NOxPrint-3.0.1-Windows.zip")
+    opt.add_argument("--dir", type=Path, default=root / "dist/3.0.2/NOxPrint")
+    opt.add_argument("--out", type=Path, default=root / "dist/3.0.2/NOxPrint-3.0.2-Windows.zip")
     args = opt.parse_args()
     folder = args.dir.resolve()
     names = {
@@ -24,8 +24,13 @@ def main():
         "Engine-B-handoff.html",
         "samples/example.csv",
         "schedule_scan.ps1",
+        "licenses/NOTICE.txt",
+        "licenses/LGPL-3.0.txt",
+        "licenses/GPL-3.0.txt",
     }
     assert all((folder / name).is_file() for name in names)
+    gpl_only = [p.name for p in folder.rglob("*") if "Charts" in p.name or "virtualkeyboard" in p.name.lower()]
+    assert not gpl_only, gpl_only
     assert len(list((folder / "_internal/noxprint/atlas").glob("*.jpg"))) == 57
     for path in ["models/frozen.json", "models/noxprint.joblib", "samples/example.csv"]:
         assert (folder / "_internal" / path).read_bytes() == (root / path).read_bytes()

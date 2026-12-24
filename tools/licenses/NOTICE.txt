@@ -1,0 +1,18 @@
+NOxPrint third-party notices
+
+NOxPrint is copyright (c) 2026 Raj Modi. Its own terms are in LICENSE. The libraries below keep their own licences.
+Their texts are in this folder.
+
+Qt 6.12.1 and Qt for Python (PySide6, shiboken6) 6.12.1
+  Copyright (C) The Qt Company Ltd. and other contributors. Used under the GNU Lesser General Public License,
+  version 3 (LGPL-3.0.txt, which refers to GPL-3.0.txt).
+  NOxPrint does not change them. They are separate files in _internal\PySide6 and _internal\shiboken6.
+  You may replace them with your own modified, compatible versions, and you may reverse engineer NOxPrint to debug
+  such changes. This permission takes priority over LICENSE.
+  Source code: https://download.qt.io/official_releases/qt/6.12/6.12.1/
+               https://download.qt.io/official_releases/QtForPython/
+  Notices for code inside Qt: https://doc.qt.io/qt-6/licenses-used-in-qt.html
+  Qt Charts and Qt Virtual Keyboard, which are GPL-only, are not included.
+
+Python and the Python packages
+  See the file named after each package.
