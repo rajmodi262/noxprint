@@ -1,0 +1,20 @@
+Exam on EPA's 2017 recordings, opened once: 33 recordings, 13 judged. All faults are simulated.
+
+                     recordings  today  new
+case
+healthy 0                    13      1    1
+less NOx removed 5           13     11   10
+less NOx removed 10          13     12   12
+sensor drift 10              13     12   10
+sensor stuck 0               13     13   12
+
+Unchanged recordings by engine family
+              judged  today  new
+family
+CFMXH06.7B23       1      0    0
+EDDXH12.8FED       2      0    0
+EPCRH12.9M01       1      0    0
+FVPTH10.8G01       4      0    0
+GFPXH03.0F1B       5      1    1
+
+Fewer than 15 judged: no result

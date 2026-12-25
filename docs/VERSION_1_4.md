@@ -8,7 +8,7 @@ Each usable five-minute window needs at least 200 eligible seconds. Window start
 
 A check combines 30 windows spanning 34–45 elapsed minutes. A step over five minutes between window starts restarts the check. Gaps can therefore produce an insufficient-data result even after 89 windows. Details, exported reports and batch notes include the check duration and skipped groups. A single eligible alert flags the trip. Unknowns should never be counted as clean trips.
 
-EPA files and Parquet recordings must represent consecutive seconds. Align irregular recordings before use. The CSV importer aligns time, estimates NOx mass, substitutes a 250 °C threshold and lacks zero-check and regeneration flags. Record the input format when comparing results.
+EPA files and Parquet recordings need one row per second. After version 3.0.2, seconds missing after a forward clock jump become blank rows, and a clock that runs backwards is refused. Earlier versions refuse both. The CSV importer aligns time, estimates NOx mass, substitutes a 250 °C threshold and lacks zero-check and regeneration flags. Record the input format when comparing results.
 
 ## Reanalysis of the 77 previously studied engines
 

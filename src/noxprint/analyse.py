@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 import sklearn.ensemble  # noqa: F401  the saved model needs it, and the packager cannot see inside the model file
 from . import coldkey, features, method
+from .csv_input import MAX_HOURS
 from .outlook import forecast
 
 HOME = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
@@ -99,12 +100,27 @@ def checks(starts):
     return np.flatnonzero(keep), spans[keep]
 
 
-def check_clock(trip):
-    """EPA and cached rows must represent consecutive seconds. CSV has already been aligned."""
-    if "time_s" in trip and len(trip):
-        t = trip.time_s.to_numpy(dtype=float)
-        if not np.isfinite(t).all() or not np.allclose(t - t[0], np.arange(len(t)), rtol=0, atol=0.5):
-            raise ValueError("Expected one row per second. Check timestamps and fill missing seconds with blank rows.")
+BAD_CLOCK = "The clock runs backwards or does not show one row per second. Check the timestamps."
+
+
+def fill_clock(trip):
+    """One row per second. Where the clock jumps forward the missing seconds become blank rows, as in the CSV import."""
+    if "time_s" not in trip or not len(trip):
+        return trip
+    t = trip.time_s.to_numpy(dtype=float)
+    if not np.isfinite(t).all():
+        raise ValueError(BAD_CLOCK)
+    if np.allclose(t - t[0], np.arange(len(t)), rtol=0, atol=0.5):
+        return trip
+    second = np.floor(t - t[0] + 0.5)
+    step = np.diff(second)
+    if (step < 1).any() or np.median(step) > 1:
+        raise ValueError(BAD_CLOCK)
+    if second[-1] > MAX_HOURS * 3600:
+        raise ValueError(f"This recording covers more than {MAX_HOURS} hours. Split it into single trips.")
+    full = trip.set_index(second).reindex(np.arange(second[-1] + 1))
+    full["time_s"] = t[0] + full.index
+    return full.reset_index(drop=True)
 
 
 def short(trip, windows, silent, reason=None):
@@ -137,7 +153,7 @@ def analyse(trip, model, fault="healthy", size=0.0, start_min=0, *, include_feat
     `start_min` minutes after the second half begins."""
     classifier, columns, limit = model
     try:
-        check_clock(trip)
+        trip = fill_clock(trip)
     except ValueError as error:
         return {**short(trip, 0, 0, str(error)), "peer": None}
     seen = np.flatnonzero(trip.nox_ppm.notna())

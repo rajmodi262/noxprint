@@ -9,8 +9,8 @@ root = Path(__file__).resolve().parents[1]
 
 def main():
     opt = argparse.ArgumentParser()
-    opt.add_argument("--dir", type=Path, default=root / "dist/3.0.2/NOxPrint")
-    opt.add_argument("--out", type=Path, default=root / "dist/3.0.2/NOxPrint-3.0.2-Windows.zip")
+    opt.add_argument("--dir", type=Path, default=root / "dist/3.0.3/NOxPrint")
+    opt.add_argument("--out", type=Path, default=root / "dist/3.0.3/NOxPrint-3.0.3-Windows.zip")
     args = opt.parse_args()
     folder = args.dir.resolve()
     names = {

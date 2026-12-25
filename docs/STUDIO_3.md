@@ -1,10 +1,14 @@
-# NOxPrint 3.0.2 | Diesel engineering studio
+# NOxPrint 3.0.3 | Diesel engineering studio
 
 ## Choose the right build
 
 The Windows ZIP is portable. Extract everything before starting NOxPrint.exe. The optional x64 installer uses the same payload and asks before writing the current user's Programs directory and Start menu shortcut. It will not replace an existing version. Both builds are unsigned prototypes. Follow your IT team's software policy. No service, administrator role, network connection, database server or MATLAB installation is required for desktop evaluation. The application's own setup does not install a scheduler.
 
-For removal, close NOxPrint and any manually registered scan tasks. Remove the version-specific program folder and the NOxPrint 3.0.2 Start menu shortcut. Local case history is stored separately. Retain or dispose of it according to the data owner's policy. Version 3.0.2 reuses version 3.0 history for the same recording folder, content and mapping. The bundled demo folder has its own queue in each installation.
+For removal, close NOxPrint and any manually registered scan tasks. Remove the version-specific program folder and the NOxPrint 3.0.3 Start menu shortcut. Local case history is stored separately. Retain or dispose of it according to the data owner's policy. Version 3.0.3 reuses version 3.0 history for the same recording folder, content and mapping. The bundled demo folder has its own queue in each installation.
+
+## Changed in 3.0.3
+
+A recording is no longer refused because its clock jumps forward. The missing seconds become blank rows, and the source note says how many there were. A clock that runs backwards is still refused. Recordings refused earlier for a jump are analysed again and keep their reviews. The model, limits and forecast are unchanged.
 
 ## Changed in 3.0.2
 
@@ -72,6 +76,6 @@ Use a dedicated 64-bit Python 3.11 environment on Windows with requirements.txt,
 2. Run python experiments/diagnose_check.py with GNU Octave available. For MathWorks MATLAB follow matlab/README.md and run test_nox_diagnose. Record software versions separately.
 3. Run .\tools\build_app.ps1 for the directory build. The script refuses to overwrite an existing build. Pass a separate release suffix when testing. Keep NOxPrint.exe with its _internal directory.
 4. In an isolated Windows profile, run NOxPrint.exe --studio-check NEW_DIRECTORY with QT_QPA_PLATFORM=offscreen and QT_QPA_FONTDIR pointing to Windows Fonts. Verify nine images and six reports. Check import, review and replay interactively before a supervised trial.
-5. Run python tools/windows_zip.py followed by .\tools\build_installer.ps1 for the 3.0.2 distribution and extraction self-test. A certificate holder must approve and sign a production build. Never bypass Windows protections. Run python tools/source_zip.py from an indexed checkout for the separate public source archive.
+5. Run python tools/windows_zip.py followed by .\tools\build_installer.ps1 for the 3.0.3 distribution and extraction self-test. A certificate holder must approve and sign a production build. Never bypass Windows protections. Run python tools/source_zip.py from an indexed checkout for the separate public source archive.
 
 The optional desktop test uses the bundled samples. Do not use a profile containing private review notes for screenshots or shared exports. See RELEASE_3_PLAN.md for field evaluation and external sign-off.

@@ -15,7 +15,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtWidgets import QApplication, QMessageBox, QFileDialog
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtTest import QTest
-from noxprint import workflow as wf, intelligence as iq, reports, studio
+from noxprint import batch, workflow as wf, intelligence as iq, reports, studio
 from noxprint.workbench import Workbench, Review
 
 
@@ -312,6 +312,21 @@ def test_csv_dialog_mapping_identity_and_reset_stay_on_selected_file(app, logs):
     settle(w, app)
     assert w.item["id"] == csv["id"] and not w.item["asset"]
     w.close()
+
+
+def test_old_clock_refusal_is_analysed_again_with_its_review(logs):
+    path = logs / "Engine B.parquet"
+    df = pd.read_parquet(path)
+    df = df.drop(index=range(3000, 3040)).reset_index(drop=True)
+    df.to_parquet(path)
+    first = next(i for i in wf.scan(logs)[0] if i["file"] == path.name)
+    assert "40 missing seconds" in first["source"] and first["title"] != "Unable to score"
+    assert "40 missing seconds" in batch.check_folder(logs, wf.analyse.load_model()).Note[0]
+    with wf.database(logs) as db:
+        old = json.dumps([dict(first, title="Unable to score", action=wf.OLD_CLOCK + " Check timestamps.")])
+        db.execute("UPDATE files SET payload=? WHERE name=?", (old, path.name))
+    again = next(i for i in wf.scan(logs)[0] if i["file"] == path.name)
+    assert again["id"] == first["id"] and again["title"] == first["title"]
 
 
 def test_invalid_clock_cannot_present_false_minutes(app, logs):

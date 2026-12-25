@@ -6,12 +6,12 @@ using System.Reflection;
 using System.Windows.Forms;
 using System.Drawing;
 using System.Threading.Tasks;
-[assembly: AssemblyTitle("NOxPrint 3.0.2 Setup")]
-[assembly: AssemblyVersion("3.0.2.0")]
+[assembly: AssemblyTitle("NOxPrint 3.0.3 Setup")]
+[assembly: AssemblyVersion("3.0.3.0")]
 [assembly: AssemblyCompany("Raj Modi")]
 
 class Setup {
-    const string Name = "NOxPrint 3.0.2";
+    const string Name = "NOxPrint 3.0.3";
     static void Expand(string dest, IProgress<int> progress) {
         if (Directory.Exists(dest) || File.Exists(dest)) throw new IOException("This release already exists. Keep the existing installation or choose the portable ZIP.");
         string staging = dest + ".installing-" + Guid.NewGuid().ToString("N");
@@ -54,7 +54,7 @@ class Setup {
         form.Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         var banner=new Label {Text="  NOxPrint   /   Engineering studio",Font=new Font("Segoe UI",19,FontStyle.Bold),
                              Size=new Size(555,69),BackColor=Color.FromArgb(14,34,50),ForeColor=Color.White,TextAlign=ContentAlignment.MiddleLeft};
-        string dest=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","NOxPrint","3.0.2");
+        string dest=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","NOxPrint","3.0.3");
         var info=new Label {Location=new Point(24,87),Size=new Size(508,82),Text="Install the offline evaluation build for your Windows account and add a Start menu shortcut.\r\n\r\n"+dest};
         var bar=new ProgressBar {Location=new Point(24,179),Size=new Size(506,10)};
         var ok=new Button {Text="Install",Location=new Point(390,216),Size=new Size(139,44),BackColor=Color.Teal,ForeColor=Color.White,FlatStyle=FlatStyle.Flat};
@@ -78,7 +78,7 @@ class Setup {
                     shortcut.WorkingDirectory=dest;
                     shortcut.Save();
                 }
-                info.Text="Installed. Open NOxPrint 3.0.2 from Start or run NOxPrint.exe in\r\n"+dest;
+                info.Text="Installed. Open NOxPrint 3.0.3 from Start or run NOxPrint.exe in\r\n"+dest;
             } catch (Exception problem) { info.Text=problem.Message; }
             finally { installing=false; cancel.Text="Close";cancel.Enabled=true;ok.Visible=false; }
         };

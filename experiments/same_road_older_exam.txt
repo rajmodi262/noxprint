@@ -1,0 +1,13 @@
+Exam: eight EPA workbooks of 2011 to 2015, never opened before
+42 recordings, 8 engine families, 7569 five-minute windows
+
+O1 FAIL: mean gap 1.32x -> 1.31x, 3% smaller
+O2 FAIL: mean change -0.010 (95% range over 7 engine families -0.029 to 0.008)
+O3 PASS: recordings with a gap more than 1.1 times larger: 5% of 42
+
+closer in 62% of recordings; change by family: {'CEXH0912XAP': -0.047, 'FMXH067A24': -0.0, 'FMXH067B23': -0.009, 'FPXH030F1B': 0.021, 'HMXH051JTP': -0.006, 'NVXH07570SB': -0.02, 'SZXH0523FA': -0.01}
+
+typical gap, before and after
+cool / hot exhaust  1.29x 1.20x   rank agreement 0.92 0.91
+light / heavy work  1.23x 1.18x   rank agreement 0.95 0.94
+slow / fast         1.18x 1.22x   rank agreement 0.94 0.93

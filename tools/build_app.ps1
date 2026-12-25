@@ -1,7 +1,7 @@
 # Run in a dedicated 64-bit Python 3.11 environment with requirements.txt and PyInstaller.
-param([string]$Python = 'python', [string]$Release = '3.0.2')
+param([string]$Python = 'python', [string]$Release = '3.0.3')
 $ErrorActionPreference = 'Stop'
-if ($Release -notmatch '^\d+\.\d+([.-][a-z0-9]+)*$') { throw 'Use a version such as 3.0.2.' }
+if ($Release -notmatch '^\d+\.\d+([.-][a-z0-9]+)*$') { throw 'Use a version such as 3.0.3.' }
 $r = Split-Path $PSScriptRoot
 $t = Join-Path $r ("build\" + [guid]::NewGuid().ToString('N'))
 $output = Join-Path $r "dist\$Release"

@@ -1,0 +1,17 @@
+Exam on 2017, 2019 and 2021, opened once for this question
+91 recordings, 20 engine families, 17802 five-minute windows
+
+R1 FAIL: typical cool / hot gap 1.21x -> 1.21x, 2% smaller
+R2 FAIL: mean change over three ways -0.021 (95% range over families -0.051 to 0.002)
+R3 PASS: recordings with a gap more than 1.1 times larger: 8% of 91
+
+closer in 56% of recordings and in 11 of 20 families
+
+way                        raw  score
+cool / hot exhaust x     1.213  1.209
+light / heavy work x     1.183  1.152
+slow / fast x            1.215  1.182
+cool / hot exhaust rank  0.868  0.883
+light / heavy work rank  0.861  0.886
+slow / fast rank         0.868  0.906
+all x                    1.229  1.229

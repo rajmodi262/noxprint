@@ -1,6 +1,6 @@
-param([string]$Release = '3.0.2')
+param([string]$Release = '3.0.3')
 $ErrorActionPreference = 'Stop'
-if ($Release -ne '3.0.2') { throw 'Update the embedded version in Setup.cs before building a different release.' }
+if ($Release -ne '3.0.3') { throw 'Update the embedded version in Setup.cs before building a different release.' }
 $root = Split-Path $PSScriptRoot
 $folder = Join-Path $root "dist\$Release"
 $zip = Join-Path $folder "NOxPrint-$Release-Windows.zip"

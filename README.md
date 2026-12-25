@@ -1,170 +1,165 @@
-<h1 align="center">NOxPrint</h1>
-
-**NOxPrint 3.0.2** is an offline Windows studio for reviewing diesel exhaust recordings. Engineers can inspect the signal behind an alert, compare matched operating periods on the same engine, test the forecast against subsequent measurements and hand a traceable case to the next shift.
-
-[Pilot toolkit and recovery](docs/PILOT.md) · [Studio guide](docs/STUDIO_3.md) · [Product and pilot plan](docs/RELEASE_3_PLAN.md) · [Walkthrough](docs/START-HERE.html) · [Blender film](film/NOxPrint-3.0.mp4) · [Editable assembly](film/NOxPrint-Assembly.blend) · [MATLAB verification](matlab/README.md)
-
-![NOxPrint 3.0.1 command center](docs/pictures/studio3.png)
-
-The nine views share one selected case. Use **Engine explorer** for a Blender-rendered turntable, separation slider, cutaways and synchronized signals. For **Diagnostics**, the model response to feature substitutions, peer measurements and data gaps remain visible. **Reports** produces English or German handoffs in HTML, PDF and Excel. A separate [optional review API](service/README.md) supports explicit publication to a team workspace. No shared backend is required to run locally.
-
-![Component inspection and linked elapsed time plots](docs/pictures/explorer3.png)
-
-The generic six-cylinder mechanism and illustrated flow are separate from measured sensor data. NOxPrint cannot authorize repairs or estimate component life. A recording with no change alert can still contain a fault.
-
-The analytics from **version 1.4** include gap-aware checks and a forecast with non-overlapping targets. [Read the changes, evaluation and limits](docs/VERSION_1_4.md). The original 1.3 benchmark and report pages remain available for comparison.
-
-<p align="center"><b>Every diesel engine has its own normal.<br>NOxPrint learns it from the engine's own recording, flags a lasting change and says what to check first.</b></p>
-
-<p align="center"><a href="docs/STUDIO_3.md"><b>Run the Windows studio</b></a></p>
+<p align="center">
+<img src="docs/pictures/readme_hero.webp" width="100%" alt="NOxPrint. Every diesel engine has its own normal. It learns that normal, flags a lasting change and says what to check first. Beside it, a six-cylinder engine turns.">
+</p>
 
 <p align="center">
-<img alt="Python" src="https://img.shields.io/badge/Python-3.10-F3BF4C?style=flat-square&logo=python&logoColor=white&labelColor=2C2830">
-<img alt="MATLAB" src="https://img.shields.io/badge/MATLAB-R2026b_verified-F3BF4C?style=flat-square&labelColor=2C2830">
-<img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-33_views-F3BF4C?style=flat-square&logo=postgresql&logoColor=white&labelColor=2C2830">
-<img alt="Power BI" src="https://img.shields.io/badge/Power_BI-8_%2B_17_pages-F3BF4C?style=flat-square&logo=powerbi&logoColor=white&labelColor=2C2830">
-<img alt="Tests" src="https://img.shields.io/badge/tests-178_passing-3FD1A8?style=flat-square&labelColor=2C2830">
-<img alt="Rules" src="https://img.shields.io/badge/rules_written_first-20_of_29_passed-F3BF4C?style=flat-square&labelColor=2C2830">
+<a href="https://github.com/rajmodi262/noxprint/releases/latest"><img alt="Download for Windows" src="https://img.shields.io/badge/Download_for_Windows-3.0.3-F3BF4C?style=for-the-badge&labelColor=1D1A20"></a>
+<a href="film/NOxPrint-3.0.mp4"><img alt="Watch the film" src="https://img.shields.io/badge/Watch-the_film-F3BF4C?style=for-the-badge&labelColor=1D1A20"></a>
+<a href="docs/ONE_PAGE.md"><img alt="Read one page" src="https://img.shields.io/badge/Read-one_page-F3BF4C?style=for-the-badge&labelColor=1D1A20"></a>
 </p>
+
+<p align="center">
+Python &nbsp;•&nbsp; scikit-learn &nbsp;•&nbsp; PostgreSQL &nbsp;•&nbsp; Power BI &nbsp;•&nbsp; MATLAB &nbsp;•&nbsp; PySide6 &nbsp;•&nbsp; Blender
+</p>
+
+## Why it exists
+
+Diesel engines make NOx, a group of harmful gases. A catalyst in the exhaust removes most of it, and a sensor watches the rest. Both wear out slowly.
+
+One fixed limit for every engine misses that, because every engine has a different normal level. **NOxPrint compares each engine with itself.** It learns from the first half of a recording and looks for a lasting change in the second half.
+
+<img src="docs/pictures/readme_faults.svg" width="100%" alt="Checks flagged out of 100, NOxPrint against one fixed limit. Nothing added: 1 against 2. Catalyst loses 5 points: 57 against 6. Catalyst loses 10 points: 80 against 22. Sensor drifts 10 ppm an hour: 84 against 17. Sensor stuck: 97 against 2.">
+
+The model, limits and rules were frozen before the test files were opened. This is the original 1.3 benchmark. The present app is stricter about gaps and judged [47 of 77 recordings](docs/VERSION_1_4.md): it raised an alert on 35 of those 47 with a simulated five-point loss, and on 3 of 47 with nothing added.
+
+## The Windows app
+
+Open a folder of recordings, see which engine changed, look at the signal behind the alert and hand the case to the next shift. It works offline and writes reports in English and German.
+
+![Command center: six recordings, one change alert, a 3D engine and the review queue](docs/pictures/studio3.png)
+
+<details>
+<summary><b>See the engine explorer</b></summary>
+<br>
+
+Turn the engine, pull its parts apart and move through the signals. The engine is an illustration. The curves belong to the recording.
+
+![Engine explorer: a 3D engine above two linked curves](docs/pictures/explorer3.png)
+
+</details>
+
+| It can | How |
+|---|---|
+| **Watch** | Scores NOx, CO2 and exhaust temperature in five-minute windows against the engine's own normal |
+| **Explain** | Says which pattern fits best: the catalyst removes less, the sensor drifts, or the sensor is stuck |
+| **Look ahead** | Estimates the next 30 minutes when the recent history is good enough |
+| **Hand over** | Keeps a review queue, notes and reports in HTML, PDF and Excel |
+
+## The Power BI report
+
+PostgreSQL cleans the raw files and gives a written reason for every row it drops. Power BI turns the result into eight linked pages, each with a machine that runs in 3D and changes with the filters.
 
 ![The eight report pages: ship engine, injector, exhaust, faults, workshop, mtu engines, SQL and proof](powerbi/eight_pages.png)
 
-<p align="center"><i>The Power BI report: eight pages, each with a machine that runs in 3D and changes with every filter.</i></p>
+A second report has [17 pages with all the details](docs/USING_IT.md#seventeen-pages-with-all-details).
 
----
+## A NOx sensor made of software
 
-## The problem in three lines
+The same idea, tried on other machines. When a power plant's NOx analyser goes silent, how well can software say what it would have read? It was tested in one state, then in a second one with nothing changed.
 
-1. Diesel engines make NOx, two harmful gases. A catalyst in the exhaust removes most of it.
-2. When the catalyst or its NOx sensor slowly gets worse, **one fixed limit for all engines misses it**, because every engine has a different normal level.
-3. So NOxPrint compares each engine **with itself**. It learns from the first half of usable windows and looks for a lasting change in the second half. Checks restart after long gaps.
+<img src="docs/pictures/readme_sensor.svg" width="100%" alt="Average error with the machine's own recent level against the software sensor. Oklahoma: 6.47% down to 5.01%. Texas: 8.28% down to 6.45%.">
 
-## What it does
+The readings are real and nothing is simulated. About half of the machines gained and none got clearly worse. This is a separate study and not part of the app. [Read the study and its limits](docs/NOX_SENSOR.md).
 
-| | |
-|---|---|
-| **Monitors health** | Reads one value per second of NOx, CO2 and exhaust temperature, and scores every five-minute window against the engine's own normal |
-| **Diagnoses faults** | Says which pattern fits best: the catalyst removes less, the sensor drifts, or the sensor is stuck. It also compares the engine with 146 others at the same exhaust temperature |
-| **Forecasts** | Estimates the next 30 minutes when recent history qualifies. The updated evaluation covers eight test trucks |
-| **Windows tool** | An incremental folder scanner, review queue, handoffs, scheduled scans and a separate engine lab |
-| **SQL and Power BI** | PostgreSQL loads 22 CSV tables with 36,197 records, including 10,227 main-engine rounds. Two reports use 33 views and two supporting tables |
-| **MATLAB** | [MATLAB Online R2026b verification](matlab/README.md) with 728 Python comparisons, plus baseline and forecast arithmetic tests |
+## What worked and what did not
 
-![The desktop app with a sample engine](docs/pictures/app.png)
+I wrote the pass marks first, then opened the data. The failures stay here.
 
-## Current application results
+<img src="docs/pictures/readme_rules.svg" width="100%" alt="50 rules written before the results, 34 passed and 16 failed. Engines, ships and trucks: 20 of 29. Software NOx sensor: 7 of 7. Expected NOx and short trips: 5 of 8. Same Road score: 2 of 6.">
 
-Version 1.4 scored 47 of 77 previously studied EPA recordings. With a simulated five-point loss, 58.11% of eligible checks flagged and 35 of 47 engines had an alert. With nothing added, 2.59% of checks flagged and 3 of 47 engines had an alert. The other 30 recordings did not support a judgment. [See the comparison with five-column CSV files](docs/VERSION_1_4.md).
+- **Finding a fault works better than naming it.** On a marine diesel test bench, real damage raised an alarm in 10 of 13 runs, but the right part was named in only 6. [Why nine rules failed](docs/ENGINE_TESTS.md#why-nine-rules-failed-and-what-came-of-it).
+- **A truck fleet.** Among 5,045 trucks with real repair records, the 5% with the highest scores had 3.4 times the average repair rate.
+- **Ideas that failed stay out of the app:** [expected NOx and short trips](docs/EXPECTED_NOX.md), and the [Same Road score](docs/SAME_ROAD.md). A test of a [calmer alarm](docs/ALARM_LIMIT.md) had too few recordings to give a result.
 
-## Original 1.3 research benchmark
+> [!IMPORTANT]
+> **Know this before you trust it**
+> - The faults in the first chart are **simulated**. Real ones will probably be harder to find.
+> - Faults that come and go are mostly missed. A sensor that slowly reads too low is never found.
+> - No running customer engine and no running mtu engine was tested. The mtu page uses official EPA type tests.
+> - No saving has been measured.
+>
+> This is a student prototype. It supports a technician's check and must not be used for safety or emissions compliance.
 
-The model, limits and rules were **frozen before the test files were opened**: 61 truck engines the model had never seen. The faults were simulated on real recordings.
+## How it fits together
 
-| Share of 30-window checks flagged | NOxPrint | Own normal only | Fixed limit |
-|---|---:|---:|---:|
-| Nothing added | **1%** | 2% | 2% |
-| Catalyst loses 5 points | **57%** | 32% | 6% |
-| Catalyst loses 10 points | **80%** | 56% | 22% |
-| Sensor drifts 10 ppm per hour | **84%** | 40% | 17% |
-| Sensor stuck | **97%** | 7% | 2% |
-
-- **A real recall.** 57% of engines from families recalled for worn catalysts are above the limit, against 2% of the others. This does not prove that one engine was bad.
-- **A marine diesel test bench.** Real damage raised an alarm in 10 of 13 runs.
-- **A truck fleet.** In 5,045 trucks with real repair records, the 5% with the highest scores have 3.4 times the average repair rate.
-
-### 29 rules, written before the results: 20 passed, 9 failed
-
-The failures stay in the report. The biggest one: **finding a fault works better than naming it.** The right part was named in only 6 of 13 runs. [Why each rule failed, and what came of it](docs/ENGINE_TESTS.md#why-nine-rules-failed-and-what-came-of-it).
-
-![Seven of the nine failed rules, with what each rule asked for and what came out](docs/pictures/failed_rules.png)
-
-## Know this before you trust it
-
-- The faults in the main table are **simulated**. Real ones will probably be harder to find.
-- Faults that come and go are mostly missed, and a sensor that slowly reads too low is never found.
-- **No mtu engine and no running customer engine was tested.** The mtu page uses official EPA type tests only.
-- On the ship engine, a cylinder runs hotter or cooler than the others, but the cause is not known.
-- **No saving has been measured.**
-
-Student prototype. It supports a technician's check and must not be used for safety or emissions compliance.
-
-## How it was built
-
-```text
-raw public data ──► PostgreSQL ──► clean tables + 33 views ──► Power BI (8 + 17 pages)
-                        │
-                        └──► Python method ──► desktop app · folder check · 178 tests
-                                    │
-                                    └──► MATLAB functions, checked number by number
+```mermaid
+flowchart LR
+  A["Public engine data"] --> B[("PostgreSQL<br>33 views")]
+  B --> C["Power BI<br>8 + 17 pages"]
+  A --> D["Python<br>learn the engine's normal"]
+  D --> E["Windows app"]
+  D --> F["Folder check"]
+  D <-->|"728 values compared"| G["MATLAB"]
+  classDef gold fill:#F3BF4C,stroke:#F3BF4C,color:#1D1A20
+  classDef dark fill:#2C2830,stroke:#F3BF4C,color:#F6F3EC
+  class D gold
+  class A,B,C,E,F,G dark
 ```
 
-| Part | Tools |
-|---|---|
-| Analysis and app | Python, pandas, NumPy, scikit-learn, PySide6 |
-| Data | PostgreSQL: CTEs, window functions, and views with a written reason for every dropped row |
-| Report | Power BI (DAX, star model, drill-down, linked filters) and a custom WebGL visual for the 3D machines |
-| MATLAB | `nox_score.m`, `nox_outlook.m`, their tests and a demo, run in MATLAB R2026b (MATLAB Online) and GNU Octave |
-| 3D models | Blender, modelled part by part. They are illustrations |
+## Try it
 
-<p align="center"><img alt="The MATLAB demo scoring a real truck trip in MATLAB Online" src="matlab/matlab_online_demo.jpg" width="560"></p>
+**On Windows 10 or 11 (64-bit):** [download NOxPrint 3.0.3](https://github.com/rajmodi262/noxprint/releases/latest), unzip everything and open `NOxPrint.exe`. Choose Engine B and press **Inspect**. You need no Python and no internet. The files are not signed, so Windows may show a warning.
 
-## Run it
-
-**[Download NOxPrint 3.0.2 for Windows](https://github.com/rajmodi262/noxprint/releases/tag/v3.0.2)** (175 MB, Windows 10 or 11, 64-bit). Unzip everything, then open `NOxPrint.exe`. The installer on the same page adds a Start menu entry. No Python or internet needed. Neither file is signed, so Windows may show a warning. See the [operator guide](docs/STUDIO_3.md).
-
-Third-party licences are in the `licenses` folder of the download. [What changed in 3.0.2](docs/STUDIO_3.md#changed-in-302).
-
-From source, on Windows:
+**From source:**
 
 ```powershell
 python -m pip install -r requirements.txt
 python run_app.py
+```
+
+<details>
+<summary><b>Tests, folder check, Power BI and MATLAB</b></summary>
+<br>
+
+Run the 199 tests. They need no raw recordings:
+
+```powershell
+python -m pip install -r requirements-dev.txt
 python -m pytest -q tests
 ```
 
-Check a whole folder of trips without a window:
+Check a whole folder without opening a window:
 
 ```powershell
 python run_app.py --check "C:\path\to\trips"
 ```
 
-- **The Windows program:** Build 3.0.2 with 64-bit Python 3.11 and PyInstaller 6.22.3. [Build instructions](docs/STUDIO_3.md#rebuild-and-check).
-- **The Power BI reports:** Run `python powerbi/configure_files.py` to connect the local exports. Then open `powerbi/NOxPrint dashboard.pbip` and press Refresh. Details in [using the report](docs/USING_IT.md#the-power-bi-report).
-- **MATLAB:** open `matlab/test_nox_score.m` and press Run. Steps in [matlab/README.md](matlab/README.md).
+- **Power BI:** run `python powerbi/configure_files.py`, open `powerbi/NOxPrint dashboard.pbip` and press Refresh. [More](docs/USING_IT.md#the-power-bi-report)
+- **MATLAB:** open `matlab/test_nox_score.m` and press Run. It was checked in MATLAB R2026b. [More](matlab/README.md)
+- **Build the Windows program:** [steps](docs/STUDIO_3.md#rebuild-and-check)
 
-## Where things are
+</details>
 
-| Folder | What is in it |
+## Find your way
+
+| Read | To learn |
 |---|---|
-| `src/`, `tests/`, `tools/` | The method and the app, automatic tests, build and start scripts |
+| [One page](docs/ONE_PAGE.md) ([Deutsch](docs/ONE_PAGE_DE.md)) | What it is, in five minutes |
+| [Studio guide](docs/STUDIO_3.md) and [using it](docs/USING_IT.md) | How to use the app and the reports |
+| [Method](docs/METHOD.md) | How it works and how it was tested |
+| [Engine tests](docs/ENGINE_TESTS.md) | What happened on ships, test benches and trucks |
+| [Limits](docs/LIMITS_AND_VALIDATION.md) | Where it fails and what would prove it |
+| [Decisions](docs/DECISIONS.md) | Why it is built like this |
+| [Pilot toolkit](docs/PILOT.md) | How a team could try it safely |
+| [Earlier work](docs/PRIOR_WORK.md) | What others have done, and whose data this is |
+
+<details>
+<summary><b>What is in each folder</b></summary>
+<br>
+
+| Folder | Content |
+|---|---|
+| `src/`, `tests/`, `tools/` | The method and the app, automatic tests, build scripts |
 | `experiments/`, `models/` | Every test with its output, and the frozen model |
-| `powerbi/` | The SQL, the database builder and both Power BI reports |
+| `powerbi/` | SQL, the database builder and both reports |
 | `matlab/` | The classifier, score and forecast in MATLAB |
+| `service/` | An optional review service for a team |
 | `business/` | A downtime calculator that takes your own costs |
-| `film/` | The Blender scripts, a short film and a print for a 3D printer |
-| `samples/` | Sample engines to try the app with |
-| `docs/` | The documents below |
+| `film/` | Blender scripts, a short film and a model for a 3D printer |
+| `samples/` | Sample engines to try |
 
-| Document | Question it answers |
-|---|---|
-| [One page](docs/ONE_PAGE.md) ([Deutsch](docs/ONE_PAGE_DE.md)) | What is it, in five minutes? |
-| [Using it](docs/USING_IT.md) | How do I use the app and the report? |
-| [Method](docs/METHOD.md) | How does it work, and how was it tested? |
-| [Engine tests](docs/ENGINE_TESTS.md) | What happened on ships, test benches and trucks? |
-| [Limits](docs/LIMITS_AND_VALIDATION.md) | Where does it fail, and what would prove it? |
-| [Decisions](docs/DECISIONS.md) | Why is it built like this? |
-| [Earlier work](docs/PRIOR_WORK.md) | What have others done, and whose data is this? |
+</details>
 
 ## Author
 
-**Raj Modi**, 2026. All rights reserved ([licence](LICENSE)). Libraries keep [their own licences](docs/REFERENCE.md#libraries-and-their-licences), and the data belongs to [its publishers](docs/PRIOR_WORK.md#data-from-others).
-
-## How the data flows
-
-```mermaid
-flowchart LR
-  C["Recording, CSV"] --> W["Five-minute windows"] --> L["Learn the engine's own normal"]
-  L --> H["Health alert"] & D["Fault pattern"] & F["Next 30 minutes"]
-  H & D & F --> S["Windows studio"] --> R["Review and handoff"]
-  T["22 CSV tables"] --> G[("PostgreSQL")] --> B["Power BI, 33 views"]
-```
+Made by **Raj Modi**, 2026. All rights reserved ([licence](LICENSE)). Libraries keep [their own licences](docs/REFERENCE.md#libraries-and-their-licences), and the data belongs to [its publishers](docs/PRIOR_WORK.md#data-from-others).

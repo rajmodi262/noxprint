@@ -1,0 +1,11 @@
+years, recordings, typical cool / hot gap, NOx at exhaust below 200 C against 250 to 300 C in one recording (middle recording)
+2011 to 2015       110  1.25x  1.98x (n=52)  time below 200 C 0%
+2016 and 2018       75  1.65x  2.00x (n=41)  time below 200 C 0%
+2017, 2019, 2021    91  1.21x  1.38x (n=40)  time below 200 C 0%
+
+exam recordings, model from all years: typical cool / hot gap 1.21x -> 1.21x, 2% smaller; mean change over three ways -0.021 (95% range over families -0.051 to 0.002)
+  small gap before: 1.09x -> 1.11x, 31 recordings
+  middle gap before: 1.23x -> 1.23x, 30 recordings
+  large gap before: 1.65x -> 1.53x, 30 recordings
+
+exam recordings, model from 2016 and 2018 only: typical cool / hot gap 1.21x -> 1.19x, 11% smaller; mean change over three ways -0.031 (95% range over families -0.063 to -0.001)

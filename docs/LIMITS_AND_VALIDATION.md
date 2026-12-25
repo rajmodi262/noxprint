@@ -9,13 +9,13 @@ The historical results below describe version 1.3. [Version 1.4 coverage and lim
 - **Finding works better than naming.** On real marine damage, the right fault was named in 6 of 13 and in 11 of 40 runs. Later methods look better, but on runs that had been seen ([engine tests](ENGINE_TESTS.md)).
 - **The recall test is not proof of wear.** NOx did not clearly rise with mileage. All recalled engines come from one maker. Later engines of that maker are low, which speaks against a pure maker effect.
 - **A high level is not proof of a failure.** 15% of the recordings above the limit failed the official NOx test, against 2% of those below. 4 of the 11 failed recordings were below the limit.
-- **Older engines raise more alarms.** The [saved comparison table](../experiments/recall_result.csv) has alerts in 7 of 38 scored comparison recordings from 2011 to 2015. Another 17 were unscored.
+- **Older engines raise more alarms.** The [saved comparison table](../experiments/recall_result.csv) has alerts in 7 of 38 scored comparison recordings from 2011 to 2015. Another 17 were unscored. Version 1.4 flagged 18 of 64 unchanged recordings from the same years, 4 of 27 outside the recalled families ([details](EXPECTED_NOX.md)). A calmer alarm was tried on new recordings, but [too few could be judged](ALARM_LIMIT.md).
 - **One dead recording is inside the recall result.** Engine 147 of 2012 reads 0 ppm all day, and its maker called the test invalid. Without it, 31 of 53 engines are above the limit instead of 31 of 54. The app now refuses dead NOx, exhaust and CO2 sensors.
 - **Six training engines are probably not diesel.** They behave like gas engines and hold 17% of the training rows. The model stays frozen. They were left out when the limit was set.
 - **The trucks are not a random sample.** Their makers tested them, so badly kept ones may be missing.
 - **A normal from the recent past has a blind spot.** A slow change becomes part of it.
 
-Twenty-nine rules were locked before their results, and none was dropped. Everything else was looked at later. Among twenty useless things checked at the usual 5% level, one will look real by chance. So treat the shortlist, the ship's cylinders, the weather and the tables below as ideas.
+Twenty-nine rules were locked before their results, and none was dropped. Five more followed on 24 December 2026: [three passed and two failed](EXPECTED_NOX.md). Seven more on 25 December, for [a NOx sensor made of software](NOX_SENSOR.md) tested in two states, all passed. Of six for [a Same Road score](SAME_ROAD.md), tested twice, two passed and four failed. Of three for [a second exam of short trips](EXPECTED_NOX.md#short-trips-second-exam-missed-one-rule-again), two passed and one failed. Everything else was looked at later. Among twenty useless things checked at the usual 5% level, one will look real by chance. So treat the shortlist, the ship's cylinders, the weather and the tables below as ideas.
 
 ## What a worse recording does
 

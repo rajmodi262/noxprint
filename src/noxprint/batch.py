@@ -67,6 +67,16 @@ def trips(path, mapping=None):
         )
 
 
+def fill_clock(table, note):
+    """(table, note, True if the clock can be used). The note says how many seconds were missing."""
+    try:
+        full = analyse.fill_clock(table)
+    except ValueError:
+        return table, note, False
+    blank = len(full) - len(table)
+    return full, note + (f" The clock jumped: {blank} missing seconds were left blank." if blank else ""), True
+
+
 def row(file, trip, r, note):
     if r["status"] == "short":
         return [
@@ -206,7 +216,9 @@ def check_folder(folder, model, step=lambda done, total: True):
         if step(i, len(files)) is False:
             break
         try:
-            rows += [row(p.name, trip, analyse.analyse(d, model), note) for trip, d, note in trips(p)]
+            for trip, d, note in trips(p):
+                d, note, _ = fill_clock(d, note)
+                rows.append(row(p.name, trip, analyse.analyse(d, model), note))
         except Exception as e:  # one damaged file must not stop the folder
             rows.append(
                 [p.name, "", "Could not be read", "", "", "", "", "", "", "", "", "", str(e) or type(e).__name__]

@@ -13,9 +13,10 @@ from pathlib import Path
 
 from . import analyse, batch, intelligence
 
-VERSION = "3.0.2"
+VERSION = "3.0.3"
 # Keep cached case IDs and team snapshots stable across UI patches.
 ANALYSIS_VERSION = "3.0"
+OLD_CLOCK = "Expected one row per second."
 DEMO = (analyse.HOME / "samples").resolve()
 STATES = (
     "Open",
@@ -250,11 +251,10 @@ def export_features(item, path):
 def analyse_file(path, mark, model, demo, mapping=None):
     cases = []
     for number, (name, data, note) in enumerate(batch.trips(path, mapping)):
+        data, note, clock = batch.fill_clock(data, note)
         raw = analyse.analyse(data, model, include_features=True)
         result = evidence(raw, model[2])
-        try:
-            analyse.check_clock(data)
-        except ValueError:
+        if not clock:
             # Row offsets cannot be presented as elapsed minutes on a broken time base.
             result.update(signals={}, bands={})
         else:
@@ -307,6 +307,9 @@ def scan(folder, progress=lambda done, total: None):
                     "studio-v3", ANALYSIS_VERSION, analyse.LIMITS_MARK, path.name, original, demo, mapping
                 )
                 hit = db.execute("SELECT payload FROM files WHERE name=? AND mark=?", (path.name, mark)).fetchone()
+                # Until 3.0.2 any jump in the clock was refused. Such a stored result is analysed again under the same id.
+                if hit and OLD_CLOCK in hit[0]:
+                    hit = None
                 if hit:
                     cases = json.loads(hit[0])
                     reused += 1
@@ -349,8 +352,6 @@ def scan(folder, progress=lambda done, total: None):
                     "INSERT OR REPLACE INTO files VALUES (?,?,?)", (path.name, mark, json.dumps(cases, allow_nan=False))
                 )
             for item in cases:
-                if item["action"].startswith("Expected one row per second."):
-                    item.update(signals={}, bands={})  # previously cached invalid time bases
                 item["history"] = history(db, item["id"])
                 meta = db.execute("SELECT asset,day,service FROM metadata WHERE id=?", (item["id"],)).fetchone()
                 item["asset"], item["date"], item["service"] = meta or ("", "", "")

@@ -1,0 +1,41 @@
+Nothing added to any recording. Until 3.0.2 only a regular clock was accepted.
+                recordings  judged  alarm
+set    clock
+2016   filled            7       5      0
+       refused           3       0      0
+       regular          36      25      1
+2017   filled            4       4      1
+       refused           2       0      0
+       regular          27      13      1
+2018   regular          41      30      1
+recall filled            7       5      2
+       refused           2       0      0
+       regular         106      64     18
+sealed regular          78      48      3
+
+   set                                  file   clock  blank  judged  alarm                                                          why
+  2016 2016-EDDXH14.8EAD_2016F0101 2016F0101  filled    808    True  False
+  2016 2016-EDDXH14.8EAD_2016F0102 2016F0102  filled   2479   False  False Gaps prevent a 30-window check within 45 minutes. Record a c
+  2016 2016-EDDXH14.8EAD_2016F0103 2016F0103  filled     67    True  False
+  2016 2016-EDDXH14.8EAD_2016F0104 2016F0104  filled   5457    True  False
+  2016 2016-EDDXH14.8EAD_2016F0105 2016F0105  filled    689    True  False
+  2016            ECEXH0912XAT_195 12XAT_195  filled      1    True  False
+  2016     FGMXH06.6590_2015GMX004 015GMX004  filled     24   False  False The catalyst was cold in 69% of the recording, and cold driv
+  2016     FNVXH05700SA_NVX0616161 VX0616161 refused      0   False  False The clock runs backwards or does not show one row per second
+  2016     FNVXH05700SA_NVX0616163 VX0616163 refused      0   False  False The clock runs backwards or does not show one row per second
+  2016     FNVXH05700SA_NVX0616164 VX0616164 refused      0   False  False The clock runs backwards or does not show one row per second
+  2017      CFMXH06.7B23_FMX180628 FMX180628  filled     19    True  False
+  2017      CFMXH06.7B23_FMX180727 FMX180727 refused      0   False  False The clock runs backwards or does not show one row per second
+  2017      CFMXH06.7B23_FMX180911 FMX180911 refused      0   False  False The clock runs backwards or does not show one row per second
+  2017       EDDXH12.8FED_2017F101 _2017F101  filled    846    True   True
+  2017       EDDXH12.8FED_2017F102 _2017F102  filled     19    True  False
+  2017       EDDXH12.8FED_2017F104 _2017F104  filled     34    True  False
+recall                 2011_ACEXH0408BAL 125  filled   9189   False  False NOx readings are missing in 37% of the recording. Each five-
+recall            2011_BGMXH066590 GMX2261_5  filled   5145    True  False
+recall            2011_BGMXH066590 GMX5506_4 refused      0   False  False The clock runs backwards or does not show one row per second
+recall            2011_BGMXH066590 GMX8829_2  filled    725    True   True
+recall            2011_BGMXH066590 GMX9199_1 refused      0   False  False The clock runs backwards or does not show one row per second
+recall            2011_BGMXH066590 GMX9246_3  filled    561    True   True
+recall             2012_ADDXH148EED 2012F105  filled    543    True  False
+recall             2015_CFMXH067B23 20160817  filled    183    True  False
+recall             2015_CFMXH067B23 20160922  filled     17   False  False                                  Record a longer warm drive.

@@ -1,8 +1,8 @@
 VSVersionInfo(
-  ffi=FixedFileInfo(filevers=(3, 0, 2, 0), prodvers=(3, 0, 2, 0)),
+  ffi=FixedFileInfo(filevers=(3, 0, 3, 0), prodvers=(3, 0, 3, 0)),
   kids=[StringFileInfo([StringTable('040904B0', [
     StringStruct('FileDescription', 'NOxPrint, a student prototype'),
     StringStruct('CompanyName', 'Raj Modi'), StringStruct('LegalCopyright', 'Copyright 2026 Raj Modi. All rights reserved.'),
-    StringStruct('ProductName', 'NOxPrint'), StringStruct('FileVersion', '3.0.2'), StringStruct('ProductVersion', '3.0.2'),
+    StringStruct('ProductName', 'NOxPrint'), StringStruct('FileVersion', '3.0.3'), StringStruct('ProductVersion', '3.0.3'),
     StringStruct('OriginalFilename', 'NOxPrint.exe')])]), VarFileInfo([VarStruct('Translation', [1033, 1200])])]
 )

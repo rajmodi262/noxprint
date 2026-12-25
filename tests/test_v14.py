@@ -63,12 +63,36 @@ def test_gap_detection_is_reported_and_not_counted_as_normal(model):
     assert "First alert covers" in batch.timing(r)
 
 
-def test_clock_jump_is_not_a_normal_result(model):
+def test_forward_clock_jump_becomes_blank_rows(model):
+    d = trip(18000)
+    d["time_s"] = np.arange(len(d)) + 50000.0
+    assert analyse.fill_clock(d) is d
+    gap = d.drop(index=range(4000, 4600)).reset_index(drop=True)
+    gap.loc[4000:, "time_s"] += 0.3  # real files jump by parts of a second, too
+    full = analyse.fill_clock(gap)
+    assert len(full) == len(d) and list(np.diff(full.time_s)) == [1] * (len(d) - 1)
+    assert full.nox_ppm[4000:4599].isna().all() and full.nox_ppm[4600] == d.nox_ppm[4600]
+    blank = d.copy()
+    blank.loc[4000:4599, blank.columns.drop("time_s")] = np.nan
+    a, b = analyse.analyse(gap, model), analyse.analyse(blank, model)
+    assert a["status"] != "short"
+    assert np.array_equal(a["scores"], b["scores"]) and np.array_equal(a["flag_h"], b["flag_h"])
+
+
+@pytest.mark.parametrize("fault", ["backwards", "repeated", "every second row", "missing", "days"])
+def test_unusable_clock_is_refused(model, fault):
     d = trip(10000)
-    d["time_s"] = np.arange(len(d))
-    d.loc[4000:, "time_s"] += 600
+    t = np.arange(len(d), dtype=float)
+    if fault == "every second row":
+        t *= 2
+    elif fault == "missing":
+        t[4000] = np.nan
+    else:
+        t[4000:] += {"backwards": -15, "repeated": -1, "days": 3 * 86400}[fault]
+    d["time_s"] = t
     r = analyse.analyse(d, model)
-    assert r["status"] == "short" and "timestamps" in r["why_short"]
+    assert r["status"] == "short" and r["windows"] == 0
+    assert ("hours" if fault == "days" else "timestamps") in r["why_short"]
 
 
 def test_forecast_target_never_overlaps_history():

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 412" role="img" aria-label="34 of 50 rules passed and 16 failed" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<rect width="1200" height="412" rx="18" fill="#1D1A20"/>
+<text x="48" y="62" font-size="30" fill="#F6F3EC" font-weight="700" text-anchor="start">50 rules written before the results: 34 passed, 16 failed</text>
+<text x="48" y="96" font-size="19" fill="#B4AEBB" font-weight="400" text-anchor="start">Each mark is one rule. No rule was changed after its result.</text>
+<text x="330" y="160" font-size="19" fill="#F6F3EC" font-weight="400" text-anchor="end">Engines, ships and trucks</text>
+<circle cx="366" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="390" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="414" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="438" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="462" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="486" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="510" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="534" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="558" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="582" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="606" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="630" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="654" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="678" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="702" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="726" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="750" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="774" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="798" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="822" cy="154" r="8.5" fill="#F3BF4C"/>
+<circle cx="846" cy="154" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="870" cy="154" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="894" cy="154" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="918" cy="154" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="942" cy="154" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="966" cy="154" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="990" cy="154" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="1014" cy="154" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="1038" cy="154" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<text x="1066" y="160" font-size="19" fill="#B4AEBB" font-weight="400" text-anchor="start">20 of 29</text>
+<text x="330" y="214" font-size="19" fill="#F6F3EC" font-weight="400" text-anchor="end">Software NOx sensor</text>
+<circle cx="366" cy="208" r="8.5" fill="#F3BF4C"/>
+<circle cx="390" cy="208" r="8.5" fill="#F3BF4C"/>
+<circle cx="414" cy="208" r="8.5" fill="#F3BF4C"/>
+<circle cx="438" cy="208" r="8.5" fill="#F3BF4C"/>
+<circle cx="462" cy="208" r="8.5" fill="#F3BF4C"/>
+<circle cx="486" cy="208" r="8.5" fill="#F3BF4C"/>
+<circle cx="510" cy="208" r="8.5" fill="#F3BF4C"/>
+<text x="538" y="214" font-size="19" fill="#B4AEBB" font-weight="400" text-anchor="start">7 of 7</text>
+<text x="330" y="268" font-size="19" fill="#F6F3EC" font-weight="400" text-anchor="end">Expected NOx and short trips</text>
+<circle cx="366" cy="262" r="8.5" fill="#F3BF4C"/>
+<circle cx="390" cy="262" r="8.5" fill="#F3BF4C"/>
+<circle cx="414" cy="262" r="8.5" fill="#F3BF4C"/>
+<circle cx="438" cy="262" r="8.5" fill="#F3BF4C"/>
+<circle cx="462" cy="262" r="8.5" fill="#F3BF4C"/>
+<circle cx="486" cy="262" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="510" cy="262" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="534" cy="262" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<text x="562" y="268" font-size="19" fill="#B4AEBB" font-weight="400" text-anchor="start">5 of 8</text>
+<text x="330" y="322" font-size="19" fill="#F6F3EC" font-weight="400" text-anchor="end">Same Road score</text>
+<circle cx="366" cy="316" r="8.5" fill="#F3BF4C"/>
+<circle cx="390" cy="316" r="8.5" fill="#F3BF4C"/>
+<circle cx="414" cy="316" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="438" cy="316" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="462" cy="316" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<circle cx="486" cy="316" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<text x="514" y="322" font-size="19" fill="#B4AEBB" font-weight="400" text-anchor="start">2 of 6</text>
+<circle cx="57" cy="376" r="8.5" fill="#F3BF4C"/>
+<text x="76" y="382" font-size="18" fill="#F6F3EC" font-weight="400" text-anchor="start">Passed</text>
+<circle cx="169" cy="376" r="7" fill="none" stroke="#FF6A45" stroke-width="3"/>
+<text x="188" y="382" font-size="18" fill="#F6F3EC" font-weight="400" text-anchor="start">Failed</text>
+</svg>

@@ -23,7 +23,8 @@ def target_mask(starts, origin):
 
 
 def examples(name, trip, group):
-    analyse.check_clock(trip)
+    if analyse.fill_clock(trip) is not trip:  # the published fit left out every recording with a jump
+        raise ValueError("not one row per second")
     w = features.window_table(trip)
     if len(w) < analyse.MIN_TOTAL:
         return

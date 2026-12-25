@@ -32,6 +32,8 @@ The same marine runs were also studied in [turbocharger-test-bench-diagnostics](
 | [Gloria ship records](https://zenodo.org/records/18307281), [ship sensors](https://zenodo.org/records/18330661) | CC BY 4.0 |
 | [Marine engine faults](https://zenodo.org/records/19857425), arXiv 2607.19444 | CC BY 4.0 |
 | [Scania Component X](https://researchdata.se/en/catalogue/dataset/2024-34) | CC BY 4.0 |
+| [Gas turbine CO and NOx](https://doi.org/10.24432/C5WC95), UCI | CC BY 4.0 |
+| [EPA power plant files](https://campd.epa.gov/data/bulk-data-files), hourly | Public US government data, not republished |
 | Second marine diesel: Xie, Mo and Jia, [Scientific Data 2026](https://www.nature.com/articles/s41597-026-07924-7), [files](https://doi.org/10.6084/m9.figshare.31998342) | None stated, so the files stay local |
 | Petrol engine: [LiU diagnostic competition](https://vehsys.gitlab-pages.liu.se/diagnostic_competition/) | Not republished |
 | Generator outages: [INL/RPT-23-73954](https://www.osti.gov/biblio/2301185) | Public report |

@@ -1,0 +1,17 @@
+Seen data, 2011 to 2016 and 2018, five parts by engine family
+185 recordings, 33 engine families, 47314 five-minute windows
+
+R1 (seen data): typical cool / hot gap 1.40x -> 1.26x, 32% smaller
+R2 (seen data): mean change over three ways -0.156 (95% range over families -0.270 to -0.066)
+R3 (seen data): recordings with a gap more than 1.1 times larger: 11% of 185
+
+closer in 61% of recordings and in 22 of 33 families
+
+way                        raw  model  heat model  heat curve
+cool / hot exhaust x     1.400  1.257       1.277       1.348
+light / heavy work x     1.241  1.222       1.214       1.249
+slow / fast x            1.325  1.255       1.285       1.330
+cool / hot exhaust rank  0.748  0.836       0.799       0.759
+light / heavy work rank  0.833  0.882       0.851       0.834
+slow / fast rank         0.834  0.881       0.864       0.837
+all x                    1.328  1.297       1.296       1.320

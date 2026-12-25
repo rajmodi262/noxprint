@@ -1,0 +1,5 @@
+fb2c784fec4a2f88bb2ebe70cf257f8523e3115ab6310d8c315e1428761a0d4d *docs/EXPECTED_NOX_RULE.md
+after building, before the exam
+d3f33c7a4213b85c6ee00374abb9f4d98a2530070a44f8f3bbe562d3acb3f3cf *docs/EXPECTED_NOX_RULE.md
+a15698d90b68be1ab6fe781810bc679b9983f1a8481a57443a9363fdb920de08 *experiments/expected_nox.py
+17236990991ed9a67e2a9b4531d929b7017965bee55dcb5b17614ac52582e5e7 *data/cache/expected_frozen.pkl

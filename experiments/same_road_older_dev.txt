@@ -1,0 +1,13 @@
+Seen data: recordings of 2011 to 2015, model from other engine families
+110 recordings, 18 engine families, 28191 five-minute windows
+
+O1 (seen data): mean gap 1.53x -> 1.42x, 17% smaller
+O2 (seen data): mean change -0.073 (95% range over 18 engine families -0.139 to -0.026)
+O3 (seen data): recordings with a gap more than 1.1 times larger: 5% of 110
+
+closer in 65% of recordings; change by family: {'CEXH0408BAH': -0.014, 'CEXH0408BAL': -0.034, 'CEXH0505CAC': 0.031, 'CEXH0540LAQ': -0.038, 'CEXH0540LAR': 0.008, 'CEXH0729XAC': -0.05, 'CEXH0912XAQ': -0.076, 'DDXH128FED': -0.017, 'DDXH148EAD': -0.023, 'DDXH148EED': 0.033, 'FMXH067B23': -0.015, 'GMXH066590': -0.564, 'HMXH077JVC': -0.248, 'PCRH129M01': -0.258, 'SZXH0523FA': -0.056, 'VPTH108S01': -0.047, 'VPTH128S01': -0.051, 'VPTH161S01': -0.006}
+
+typical gap, before and after
+cool / hot exhaust  1.25x 1.23x   rank agreement 0.84 0.86
+light / heavy work  1.21x 1.21x   rank agreement 0.86 0.87
+slow / fast         1.26x 1.21x   rank agreement 0.87 0.89

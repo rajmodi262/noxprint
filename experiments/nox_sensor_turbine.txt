@@ -1,0 +1,5 @@
+UCI gas turbine: 22191 rows to learn from, 14542 rows from 2014 and 2015
+mean error in mg/m3 and R2
+model, never corrected   10.89  -0.35
+own recent level only     5.40   0.37
+model and own normal      3.64   0.72

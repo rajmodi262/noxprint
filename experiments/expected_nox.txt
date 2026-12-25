@@ -1,0 +1,40 @@
+Exam on 115 recordings of 2011 to 2015, opened once. All faults are simulated.
+30-window checks: 71 recordings of 15 families. Short checks: 21 more recordings.
+
+Frozen limits, 30-window checks
+                       app 1.4                     A                     B              B, few signals
+                      checks % recordings % checks % recordings % checks % recordings %       checks % recordings %
+kind             size
+healthy          0.0       9.7         29.6      1.6         11.3      2.0          8.5            1.7          8.5
+less NOx removed 5.0      48.4         84.5     19.3         53.5     22.4         56.3           22.6         57.7
+                 10.0     61.8         90.1     30.9         63.4     37.8         67.6           40.1         70.4
+sensor drift     10.0     69.0         93.0     48.3         73.2     47.8         73.2           47.6         74.6
+                 30.0     80.9         97.2     66.1         84.5     66.6         85.9           68.5         87.3
+sensor stuck     0.0      93.0         93.0     82.3         83.1     84.0         85.9           83.4         84.5
+
+Checks found % at equal false flag rates
+                      app 1.4                       A                       B                   B, few signals
+                           1%    2%    3%    5%    1%    2%    3%    5%    1%    2%    3%    5%             1%    2%    3%    5%
+less NOx removed 5.0     21.3  26.3  31.9  36.8  13.0  22.5  26.9  32.7  18.7  22.5  29.4  40.4           18.8  26.2  31.8  40.2
+                 10.0    31.2  38.9  46.1  49.1  20.7  34.0  37.7  42.6  33.0  37.8  46.4  58.0           34.4  43.0  49.6  56.4
+sensor drift     10.0    46.2  50.3  54.1  57.4  43.0  50.4  52.3  56.1  44.0  47.8  52.4  59.1           43.5  49.6  53.5  59.8
+                 30.0    66.1  68.5  70.9  72.8  60.5  67.2  68.8  71.2  64.3  66.6  71.3  75.8           65.9  69.7  72.4  74.4
+sensor stuck     0.0     85.7  88.7  88.7  88.7  70.1  87.8  89.2  93.0  81.5  84.0  91.4  94.1           77.9  87.8  93.0  93.0
+
+Frozen limits, recordings that A cannot judge
+                             C              C, today's features              C, all signals
+                      checks % recordings %            checks % recordings %       checks % recordings %
+kind             size
+healthy          0.0       2.2          4.8                 2.7          9.5            2.7          9.5
+less NOx removed 5.0      17.9         28.6                18.2         28.6           20.7         33.3
+                 10.0     37.5         66.7                38.8         81.0           42.0         71.4
+sensor drift     10.0     44.8         61.9                50.5         61.9           48.2         61.9
+                 30.0     76.6         90.5                82.9         95.2           79.3         90.5
+sensor stuck     0.0     100.0        100.0               100.0        100.0          100.0        100.0
+
+Rules
+E1 FAIL  B minus A +3.3 points, 95% range +1.1 to +5.8. At equal false flags +3.7
+E2 PASS  unchanged recordings with an alarm: B 6 and A 8 of 71
+E3 PASS  judged 80% of all recordings, by A alone 62%
+E4 PASS  unchanged recordings with an alarm: C 1 of 21, A 8 of 71
+E5 FAIL  10-point loss: C raises an alarm on 14 of 21
