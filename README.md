@@ -71,7 +71,7 @@ I wrote the pass marks first, then opened the data. The failures stay here.
 - **A truck fleet.** Among 5,045 trucks with real repair records, the 5% with the highest scores had 3.4 times the average repair rate.
 - **Ideas that failed stay out of the app:** [expected NOx and short trips](docs/EXPECTED_NOX.md), and the [Same Road score](docs/SAME_ROAD.md). A test of a [calmer alarm](docs/ALARM_LIMIT.md) had too few recordings to give a result.
 
-> [!IMPORTANT]
+> [!WARNING]
 > **Know this before you trust it**
 > - The faults in the first chart are **simulated**. Real ones will probably be harder to find.
 > - Faults that come and go are mostly missed. A sensor that slowly reads too low is never found.
