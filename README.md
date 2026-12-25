@@ -82,19 +82,7 @@ I wrote the pass marks first, then opened the data. The failures stay here.
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-  A["Public engine data"] --> B[("PostgreSQL<br>33 views")]
-  B --> C["Power BI<br>8 + 17 pages"]
-  A --> D["Python<br>learn the engine's normal"]
-  D --> E["Windows app"]
-  D --> F["Folder check"]
-  D <-->|"728 values compared"| G["MATLAB"]
-  classDef gold fill:#F3BF4C,stroke:#F3BF4C,color:#1D1A20
-  classDef dark fill:#2C2830,stroke:#F3BF4C,color:#F6F3EC
-  class D gold
-  class A,B,C,E,F,G dark
-```
+<img src="docs/pictures/readme_flow.svg" width="100%" alt="Public engine data goes to PostgreSQL and on to Power BI. It also goes to Python, which learns the engine's normal and feeds the Windows app and the folder check. MATLAB repeats the calculation, with 728 values compared.">
 
 ## Try it
 

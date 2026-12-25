@@ -117,6 +117,34 @@ def rules():
     save("readme_rules.svg", 412, "34 of 50 rules passed and 16 failed", parts)
 
 
+def flow():
+    """How the parts are connected."""
+    boxes = [
+        (48, 152, "Public engine data", "trucks, ships, test benches", False),
+        (440, 60, "PostgreSQL", "clean tables, 33 views", False),
+        (832, 60, "Power BI", "8 + 17 pages", False),
+        (440, 244, "Python", "learns the engine's normal", True),
+        (832, 152, "Windows app", "alerts, review, reports", False),
+        (832, 244, "Folder check", "many trips at once", False),
+        (832, 336, "MATLAB", "728 values compared", False),
+    ]
+    parts = []
+    for x1, y1, x2, y2 in [
+        (368, 188, 440, 96), (368, 188, 440, 280), (760, 96, 832, 96),
+        (760, 280, 832, 188), (760, 280, 832, 280), (760, 280, 832, 372),
+    ]:  # fmt: skip
+        parts.append(
+            f'<path d="M{x1} {y1}C{x1 + 36} {y1} {x2 - 36} {y2} {x2} {y2}" fill="none" stroke="{GOLD}" stroke-width="2.5"/>'
+        )
+    for x, y, name, note, main in boxes:
+        parts += [
+            f'<rect x="{x}" y="{y}" width="320" height="72" rx="10" fill="{GOLD if main else LINE}"/>',
+            words(x + 22, y + 31, name, 21, CARD if main else WHITE, 700),
+            words(x + 22, y + 56, note, 17, CARD if main else SOFT),
+        ]
+    save("readme_flow.svg", 460, "Public data feeds PostgreSQL and Power BI, and Python with the app and MATLAB", parts)
+
+
 def hero():
     """The rendered turntable from the app, with the title beside it."""
     face = "C:/Windows/Fonts/bahnschrift.ttf"
@@ -150,4 +178,5 @@ if __name__ == "__main__":
     faults()
     sensor()
     rules()
+    flow()
     hero()

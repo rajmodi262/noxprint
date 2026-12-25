@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-label="Public data feeds PostgreSQL and Power BI, and Python with the app and MATLAB" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<rect width="1200" height="460" rx="18" fill="#1D1A20"/>
+<path d="M368 188C404 188 404 96 440 96" fill="none" stroke="#F3BF4C" stroke-width="2.5"/>
+<path d="M368 188C404 188 404 280 440 280" fill="none" stroke="#F3BF4C" stroke-width="2.5"/>
+<path d="M760 96C796 96 796 96 832 96" fill="none" stroke="#F3BF4C" stroke-width="2.5"/>
+<path d="M760 280C796 280 796 188 832 188" fill="none" stroke="#F3BF4C" stroke-width="2.5"/>
+<path d="M760 280C796 280 796 280 832 280" fill="none" stroke="#F3BF4C" stroke-width="2.5"/>
+<path d="M760 280C796 280 796 372 832 372" fill="none" stroke="#F3BF4C" stroke-width="2.5"/>
+<rect x="48" y="152" width="320" height="72" rx="10" fill="#37323D"/>
+<text x="70" y="183" font-size="21" fill="#F6F3EC" font-weight="700" text-anchor="start">Public engine data</text>
+<text x="70" y="208" font-size="17" fill="#B4AEBB" font-weight="400" text-anchor="start">trucks, ships, test benches</text>
+<rect x="440" y="60" width="320" height="72" rx="10" fill="#37323D"/>
+<text x="462" y="91" font-size="21" fill="#F6F3EC" font-weight="700" text-anchor="start">PostgreSQL</text>
+<text x="462" y="116" font-size="17" fill="#B4AEBB" font-weight="400" text-anchor="start">clean tables, 33 views</text>
+<rect x="832" y="60" width="320" height="72" rx="10" fill="#37323D"/>
+<text x="854" y="91" font-size="21" fill="#F6F3EC" font-weight="700" text-anchor="start">Power BI</text>
+<text x="854" y="116" font-size="17" fill="#B4AEBB" font-weight="400" text-anchor="start">8 + 17 pages</text>
+<rect x="440" y="244" width="320" height="72" rx="10" fill="#F3BF4C"/>
+<text x="462" y="275" font-size="21" fill="#1D1A20" font-weight="700" text-anchor="start">Python</text>
+<text x="462" y="300" font-size="17" fill="#1D1A20" font-weight="400" text-anchor="start">learns the engine's normal</text>
+<rect x="832" y="152" width="320" height="72" rx="10" fill="#37323D"/>
+<text x="854" y="183" font-size="21" fill="#F6F3EC" font-weight="700" text-anchor="start">Windows app</text>
+<text x="854" y="208" font-size="17" fill="#B4AEBB" font-weight="400" text-anchor="start">alerts, review, reports</text>
+<rect x="832" y="244" width="320" height="72" rx="10" fill="#37323D"/>
+<text x="854" y="275" font-size="21" fill="#F6F3EC" font-weight="700" text-anchor="start">Folder check</text>
+<text x="854" y="300" font-size="17" fill="#B4AEBB" font-weight="400" text-anchor="start">many trips at once</text>
+<rect x="832" y="336" width="320" height="72" rx="10" fill="#37323D"/>
+<text x="854" y="367" font-size="21" fill="#F6F3EC" font-weight="700" text-anchor="start">MATLAB</text>
+<text x="854" y="392" font-size="17" fill="#B4AEBB" font-weight="400" text-anchor="start">728 values compared</text>
+</svg>
